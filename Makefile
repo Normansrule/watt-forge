@@ -54,7 +54,7 @@ desktop-dev:        ## run the desktop app without installing it
 
 check-generated:    ## fail if committed generated files are stale
 	$(MAKE) data site
-	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest
+	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest hardware/flagship/loss_model.xlsx hardware/flagship/spice notebooks
 
 zip:                ## repository ZIP without caches (what the publish script expects)
 	$(PY) scripts/make_zip.py

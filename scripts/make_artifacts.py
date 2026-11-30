@@ -5,7 +5,9 @@ and the ngspice cross-check netlist.
 """
 from __future__ import annotations
 
+import re
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,7 +141,27 @@ def spreadsheet(path: Path, vin=56.0, vout=48.0, pout=400.0, fs=75e3):
     ws.column_dimensions["B"].width = 18
     ws.column_dimensions["C"].width = 16
     wb.save(path)
+    _make_xlsx_deterministic(path)
     return {"first": first, "terms": [t for t, _ in terms], "total_row": r - 1}
+
+
+FIXED_STAMP = "2026-01-01T00:00:00Z"  # constant so `make data` rewrites nothing when inputs are unchanged
+
+
+def _make_xlsx_deterministic(path: Path) -> None:
+    """openpyxl stamps dcterms:created/modified with now() and the ZIP entries with the
+    current time. Pin both so the committed workbook only changes when its content does."""
+    with zipfile.ZipFile(path) as z:
+        entries = [(i.filename, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in entries:
+            if name == "docProps/core.xml":
+                data = re.sub(rb"(<dcterms:(?:created|modified)[^>]*>)[^<]*(<)",
+                              rb"\g<1>" + FIXED_STAMP.encode() + rb"\g<2>", data)
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
 
 
 def notebook(path: Path):
@@ -154,8 +176,10 @@ def notebook(path: Path):
         ("md", "## Change a parameter and watch the budget move\nTry `p.switch = 'EPC2302'`, `p.t_dead = 20e-9` or `p.l = 2.2e-6` and re-run."),
         ("code", "from dataclasses import replace\nfor dev in ['EPC2361', 'EPC2302', 'EPC2088', 'ISC030N10NM6']:\n    q = replace(p, switch=dev)\n    r = model.best(36.0, 48.0, 300.0, q)\n    print(dev, round(100*r['eta'], 3), {k: round(v, 3) for k, v in group_losses(r['losses'])})"),
     ]
-    for kind, src in cells:
-        nb.cells.append(nbformat.v4.new_markdown_cell(src) if kind == "md" else nbformat.v4.new_code_cell(src))
+    for i, (kind, src) in enumerate(cells):
+        cell = nbformat.v4.new_markdown_cell(src) if kind == "md" else nbformat.v4.new_code_cell(src)
+        cell.id = f"cell-{i:02d}"  # nbformat otherwise draws random ids on every run
+        nb.cells.append(cell)
     nbformat.write(nb, str(path))
 
 

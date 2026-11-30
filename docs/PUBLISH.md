@@ -26,7 +26,7 @@ GH_USER="Normansrule"                    # your GitHub username
 REPO="watt-forge"                        # repository name
 GIT_NAME="Aleksander Norman"             # name for the commit
 GIT_EMAIL="aleksanderjnorman@gmail.com"  # email for the commit
-VERSION="v0.2.0"                         # release tag; bump it to ship a new desktop build
+VERSION="v0.2.1"                         # release tag; bump it to ship a new desktop build
 (
 set -euo pipefail
 # 1. Install git, the GitHub CLI and unzip (the only sudo in this script)
@@ -88,7 +88,7 @@ The `.deb` declares ngspice as a dependency, so apt installs it too. On WSL2, Wi
 ```bash
 GH_USER="Normansrule"                    # your GitHub username
 REPO="watt-forge"                        # repository name
-VERSION="v0.2.0"                         # release tag to install from
+VERSION="v0.2.1"                         # release tag to install from
 (
 set -euo pipefail
 # 1. System packages: ngspice, plus what a local build would need (the only sudo, apart from installing the .deb)
@@ -104,9 +104,9 @@ else
   command -v cargo >/dev/null 2>&1 || [ -x "$HOME/.cargo/bin/cargo" ] || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
   . "$HOME/.cargo/env"
   # 5. The Tauri CLI, if missing (about 10 minutes the first time)
-  cargo tauri --version >/dev/null 2>&1 || cargo install tauri-cli --version "^2" --locked
+  cargo tauri --version >/dev/null 2>&1 || cargo install tauri-cli --version "=2.12.4" --locked
   # 6. Build the .deb from the project folder Block 1 created
-  cd "$HOME/projects/$REPO/desktop/src-tauri" && cargo tauri build --bundles deb
+  cd "$HOME/projects/$REPO/desktop/src-tauri" && rm -f target/release/bundle/deb/*.deb && cargo tauri build --bundles deb
   cp target/release/bundle/deb/*_amd64.deb "$WORK"/
 fi
 # 7. Install it (apt also pulls in its dependencies)

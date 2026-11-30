@@ -10,3 +10,5 @@ desktop/src-tauri/gen/
 .ipynb_checkpoints/
 .DS_Store
 *.zip
+.venv/
+venv/

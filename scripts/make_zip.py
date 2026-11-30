@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "node_modules", "__pycache__", ".pytest_cache", "target", "build", "dist", ".ipynb_checkpoints", "gen"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", "target", "build", "dist", ".ipynb_checkpoints", "gen"}
 SKIP_SUFFIX = {".pyc", ".zip"}
 
 

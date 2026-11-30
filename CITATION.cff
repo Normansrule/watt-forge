@@ -6,8 +6,8 @@ type: software
 authors:
   - given-names: Aleksander
     family-names: Norman
-version: 0.2.0
-date-released: 2026-10-04
+version: 0.2.1
+date-released: 2026-11-29
 license: MIT
 repository-code: "https://github.com/Normansrule/watt-forge"
 url: "https://normansrule.github.io/watt-forge/"

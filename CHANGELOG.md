@@ -2,6 +2,21 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-11-29
+
+Maintenance release. No change to any model, figure or page content.
+
+### Changed
+- Desktop: tauri 2.12.1 → 2.12.7 and tauri-build 2.7.1 → 2.7.6 (moved together, `Cargo.lock` rebuilt), serde_json 1.0.151 → 1.0.154. The release workflow and `docs/PUBLISH.md` Block 2 now install tauri-cli pinned to 2.12.4 instead of any `^2`.
+- GitHub Actions, still pinned by full commit SHA: setup-node v4.4.0 → v7.0.0, gitleaks-action v2.3.9 → v3.0.0, action-gh-release v2.3.2 → v3.0.3, attest-build-provenance v2.4.0 → v4.2.2, sbom-action v0.20.5 → v0.24.3. The majors move these actions to the Node 24 runtime; none changes an input this repository uses. gitleaks-action v2 no longer runs on GitHub-hosted runners since Node 20 was removed (2026-09-16).
+- `requires-python` is now `>=3.11`, matching the lockfile (numpy 2.4 needs 3.11). This fixes the weekly Dependabot pip job, which had failed since 2026-10-16.
+- CI checks every generated file with `make check-generated`, which now includes the flagship spreadsheet, notebook and ngspice netlist.
+
+### Fixed
+- `make data` rewrote `loss_model.xlsx` (timestamps) and `loss_model.ipynb` (random cell ids) on every run. Both are now byte-for-byte reproducible.
+- `.venv/` and `venv/` are ignored by git and left out of the release ZIP, so a local virtual environment can no longer be committed.
+- `docs/PUBLISH.md` Block 2 deletes a stale `.deb` before a local `cargo tauri build`, so it cannot install an older build.
+
 ## [0.2.0] - 2026-10-04
 
 ### Added
@@ -27,5 +42,6 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - Desktop app (Tauri 2) with a sandboxed ngspice runner, and installers for Linux, Windows and macOS on every release.
 - Installable offline web app, signed releases with SBOM, checksums and Sigstore provenance.
 
+[0.2.1]: https://github.com/Normansrule/watt-forge/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Normansrule/watt-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Normansrule/watt-forge/releases/tag/v0.1.0
