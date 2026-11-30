@@ -10,6 +10,7 @@ Maintenance release. No change to any model, figure or page content.
 - Desktop: tauri 2.12.1 → 2.12.7 and tauri-build 2.7.1 → 2.7.6 (moved together, `Cargo.lock` rebuilt), serde_json 1.0.151 → 1.0.154. The release workflow and `docs/PUBLISH.md` Block 2 now install tauri-cli pinned to 2.12.4 instead of any `^2`.
 - GitHub Actions, still pinned by full commit SHA: setup-node v4.4.0 → v7.0.0, gitleaks-action v2.3.9 → v3.0.0, action-gh-release v2.3.2 → v3.0.3, attest-build-provenance v2.4.0 → v4.2.2, sbom-action v0.20.5 → v0.24.3. The majors move these actions to the Node 24 runtime; none changes an input this repository uses. gitleaks-action v2 no longer runs on GitHub-hosted runners since Node 20 was removed (2026-09-16).
 - `requires-python` is now `>=3.11`, matching the lockfile (numpy 2.4 needs 3.11). This fixes the weekly Dependabot pip job, which had failed since 2026-10-16.
+- The macOS desktop build runs on `macos-15`; GitHub retired the `macos-14` runner image.
 - CI checks every generated file with `make check-generated`, which now includes the flagship spreadsheet, notebook and ngspice netlist.
 
 ### Fixed
