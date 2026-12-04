@@ -1,6 +1,6 @@
 # Direct dependencies. requirements.lock (exact versions + hashes) is generated from this file:
 #   pip-compile --generate-hashes --allow-unsafe -o requirements.lock requirements.in
-numpy==2.4.4
+numpy==2.4.6
 scipy==1.17.1
 pytest==9.1.1
 matplotlib==3.10.9
