@@ -1,0 +1,797 @@
+{
+ "_about": "Converter library catalog. One entry per library converter. Specs are design targets, not measured results; no efficiency figure lives here (those go in data/references.json with sources). REFERENCE ONLY.",
+ "_units": {
+  "vin_v": "V (a pair is a range; AC entries say so in application)",
+  "vout_v": "V (number or range)",
+  "pout_w": "W"
+ },
+ "fields": [
+  "id",
+  "name",
+  "topology",
+  "family",
+  "application",
+  "vin_v",
+  "vout_v",
+  "pout_w",
+  "semiconductors",
+  "mcu",
+  "hazard",
+  "wave",
+  "model"
+ ],
+ "entries": [
+  {
+   "id": "solar-12v-mppt",
+   "name": "Solar MPPT charger, synchronous buck",
+   "topology": "buck",
+   "family": "non_isolated",
+   "application": "Solar panel to 12 V battery charger with maximum power point tracking (off-grid lighting, camper vans, boats)",
+   "vin_v": [
+    8,
+    22
+   ],
+   "vout_v": [
+    12,
+    14.6
+   ],
+   "pout_w": 100,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:buck"
+  },
+  {
+   "id": "gan-48v-12v-bus",
+   "name": "48 V to 12 V GaN buck",
+   "topology": "buck",
+   "family": "non_isolated",
+   "application": "48 V to 12 V intermediate bus on telecom and server boards",
+   "vin_v": [
+    36,
+    60
+   ],
+   "vout_v": 12,
+   "pout_w": 300,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:buck"
+  },
+  {
+   "id": "vrm-4ph-12v-1v",
+   "name": "4-phase processor core regulator",
+   "topology": "multiphase_buck",
+   "family": "non_isolated",
+   "application": "12 V to 1 V processor core rail (voltage regulator module)",
+   "vin_v": [
+    10.8,
+    13.2
+   ],
+   "vout_v": 1.0,
+   "pout_w": 120,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "led-buck-24v",
+   "name": "Constant-current LED buck",
+   "topology": "buck",
+   "family": "non_isolated",
+   "application": "24 V constant-current driver for architectural LED strings",
+   "vin_v": [
+    20,
+    28
+   ],
+   "vout_v": [
+    12,
+    18
+   ],
+   "pout_w": 18,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:buck"
+  },
+  {
+   "id": "powerbank-boost-5v",
+   "name": "Li-ion to 5 V USB boost",
+   "topology": "boost",
+   "family": "non_isolated",
+   "application": "Single Li-ion cell to 5 V USB power bank",
+   "vin_v": [
+    3.0,
+    4.2
+   ],
+   "vout_v": 5.0,
+   "pout_w": 10,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:boost"
+  },
+  {
+   "id": "fuelcell-boost-2ph",
+   "name": "Interleaved boost, fuel cell",
+   "topology": "interleaved_boost",
+   "family": "non_isolated",
+   "application": "Fuel-cell stack to 400 V DC bus (two-phase interleaved)",
+   "vin_v": [
+    24,
+    48
+   ],
+   "vout_v": 400,
+   "pout_w": 1500,
+   "semiconductors": [
+    "SiC"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "pv-string-boost-sic",
+   "name": "PV string boost, SiC",
+   "topology": "boost",
+   "family": "non_isolated",
+   "application": "Photovoltaic string boost stage with MPPT ahead of a string inverter",
+   "vin_v": [
+    200,
+    600
+   ],
+   "vout_v": 800,
+   "pout_w": 5000,
+   "semiconductors": [
+    "SiC"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 2,
+   "model": "existing:boost"
+  },
+  {
+   "id": "neg-rail-12v",
+   "name": "Inverting buck-boost, -12 V rail",
+   "topology": "inverting_buck_boost",
+   "family": "non_isolated",
+   "application": "-12 V analog rail for op-amps and audio from a 12 V supply",
+   "vin_v": [
+    10,
+    14
+   ],
+   "vout_v": -12,
+   "pout_w": 6,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:buck_boost"
+  },
+  {
+   "id": "usbpd-4sw-port",
+   "name": "Four-switch buck-boost, USB PD port",
+   "topology": "four_switch_buck_boost",
+   "family": "non_isolated",
+   "application": "USB Power Delivery 3.3-21 V port from a 2S-4S Li-ion pack",
+   "vin_v": [
+    6,
+    16.8
+   ],
+   "vout_v": [
+    3.3,
+    21
+   ],
+   "pout_w": 100,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:four_switch"
+  },
+  {
+   "id": "auto-led-sepic",
+   "name": "SEPIC automotive LED driver",
+   "topology": "sepic",
+   "family": "non_isolated",
+   "application": "Automotive LED lamp driver that rides through cold crank and load dump",
+   "vin_v": [
+    6,
+    18
+   ],
+   "vout_v": [
+    9,
+    15
+   ],
+   "pout_w": 15,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:sepic"
+  },
+  {
+   "id": "cuk-low-noise-5v",
+   "name": "Cuk low-ripple negative rail",
+   "topology": "cuk",
+   "family": "non_isolated",
+   "application": "Low-ripple -5 V rail for an ADC or RF front end from 12 V",
+   "vin_v": [
+    10,
+    14
+   ],
+   "vout_v": -5,
+   "pout_w": 2,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:cuk"
+  },
+  {
+   "id": "zeta-3v3",
+   "name": "Zeta 3.3 V rail",
+   "topology": "zeta",
+   "family": "non_isolated",
+   "application": "3.3 V rail from one Li-ion cell, stepping up or down (non-inverting)",
+   "vin_v": [
+    2.8,
+    4.2
+   ],
+   "vout_v": 3.3,
+   "pout_w": 3,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "bidir-48v-12v-auto",
+   "name": "Bidirectional 48 V/12 V, 4 phase",
+   "topology": "bidirectional_buck",
+   "family": "non_isolated",
+   "application": "48 V / 12 V bidirectional converter for mild-hybrid vehicles",
+   "vin_v": [
+    36,
+    52
+   ],
+   "vout_v": [
+    11,
+    15
+   ],
+   "pout_w": 3000,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "pv-dpp-submodule",
+   "name": "Differential power processor",
+   "topology": "differential_power_processing",
+   "family": "non_isolated",
+   "application": "PV submodule differential power processing to recover partial-shading losses",
+   "vin_v": [
+    0,
+    25
+   ],
+   "vout_v": [
+    0,
+    25
+   ],
+   "pout_w": 30,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "flagship-3lfc-48v",
+   "name": "Hybrid 3-level flying-capacitor GaN buck-boost (existing flagship)",
+   "topology": "three_level_flying_capacitor_buck_boost",
+   "family": "hybrid_switched_capacitor",
+   "application": "12-60 V solar panel to 48 V battery (the existing 400 W flagship)",
+   "vin_v": [
+    12,
+    60
+   ],
+   "vout_v": 48,
+   "pout_w": 400,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:flagship"
+  },
+  {
+   "id": "phone-charge-pump-2to1",
+   "name": "2:1 series-parallel charge pump",
+   "topology": "series_parallel_2to1",
+   "family": "switched_capacitor",
+   "application": "Smartphone direct charging: USB PD programmable supply into one Li-ion cell",
+   "vin_v": [
+    7,
+    10
+   ],
+   "vout_v": [
+    3.5,
+    5
+   ],
+   "pout_w": 25,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 1,
+   "model": "existing:switched_cap"
+  },
+  {
+   "id": "dickson-bias-15v",
+   "name": "Dickson step-up charge pump",
+   "topology": "dickson",
+   "family": "switched_capacitor",
+   "application": "3.3 V to 15 V bias for gate drivers and MEMS sensors",
+   "vin_v": [
+    3.0,
+    3.6
+   ],
+   "vout_v": 15,
+   "pout_w": 0.2,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "ladder-cell-balancer",
+   "name": "Switched-capacitor ladder balancer",
+   "topology": "ladder",
+   "family": "switched_capacitor",
+   "application": "Cell balancer for a 4S Li-ion pack",
+   "vin_v": [
+    12,
+    16.8
+   ],
+   "vout_v": [
+    3,
+    4.2
+   ],
+   "pout_w": 5,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "resc-54v-13v5-dcx",
+   "name": "4:1 resonant switched-capacitor bus converter",
+   "topology": "resonant_switched_capacitor",
+   "family": "hybrid_switched_capacitor",
+   "application": "54 V to 13.5 V unregulated intermediate bus converter for data-center boards",
+   "vin_v": [
+    40,
+    60
+   ],
+   "vout_v": 13.5,
+   "pout_w": 500,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "hybrid-dickson-48v-1v",
+   "name": "Hybrid Dickson 48 V to 1 V",
+   "topology": "hybrid_dickson",
+   "family": "hybrid_switched_capacitor",
+   "application": "48 V direct to 1 V for AI accelerators and processors",
+   "vin_v": [
+    40,
+    60
+   ],
+   "vout_v": 1.0,
+   "pout_w": 100,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "series-cap-buck-12v-1v",
+   "name": "2-phase series-capacitor buck",
+   "topology": "series_capacitor_buck",
+   "family": "hybrid_switched_capacitor",
+   "application": "12 V to 1 V memory or processor rail with halved switch stress",
+   "vin_v": [
+    10.8,
+    13.2
+   ],
+   "vout_v": 1.0,
+   "pout_w": 30,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 2,
+   "model": "new"
+  },
+  {
+   "id": "fcml-4l-400v-48v",
+   "name": "4-level flying-capacitor multilevel buck",
+   "topology": "flying_capacitor_multilevel_buck",
+   "family": "hybrid_switched_capacitor",
+   "application": "400 V DC bus to 48 V for data-center power shelves",
+   "vin_v": [
+    380,
+    420
+   ],
+   "vout_v": 48,
+   "pout_w": 1000,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "high_voltage",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "usb-flyback-10w",
+   "name": "Quasi-resonant flyback, 5 V 10 W",
+   "topology": "flyback",
+   "family": "isolated",
+   "application": "5 V 10 W USB charger from universal mains",
+   "vin_v": [
+    120,
+    375
+   ],
+   "vout_v": 5,
+   "pout_w": 10,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "controller-ic",
+   "hazard": "mains",
+   "wave": 3,
+   "model": "existing:flyback"
+  },
+  {
+   "id": "acf-gan-65w",
+   "name": "Active-clamp flyback, GaN 65 W",
+   "topology": "active_clamp_flyback",
+   "family": "isolated",
+   "application": "65 W USB-C PD laptop charger",
+   "vin_v": [
+    120,
+    375
+   ],
+   "vout_v": [
+    5,
+    20
+   ],
+   "pout_w": 65,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "mains",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "poe-forward-12v",
+   "name": "Active-clamp forward, PoE",
+   "topology": "active_clamp_forward",
+   "family": "isolated",
+   "application": "Power over Ethernet powered device: 37-57 V to 12 V",
+   "vin_v": [
+    37,
+    57
+   ],
+   "vout_v": 12,
+   "pout_w": 50,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "sic-gate-bias-pushpull",
+   "name": "Push-pull isolated gate-driver bias",
+   "topology": "push_pull",
+   "family": "isolated",
+   "application": "Isolated +15/-4 V gate-driver bias for SiC half bridges",
+   "vin_v": [
+    11,
+    13
+   ],
+   "vout_v": 19,
+   "pout_w": 2,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "rp2040",
+   "hazard": "SELV",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "psfb-400v-12v",
+   "name": "Phase-shifted full bridge 1 kW",
+   "topology": "phase_shifted_full_bridge",
+   "family": "isolated",
+   "application": "400 V to 12 V for server power supplies and EV auxiliary rails",
+   "vin_v": [
+    380,
+    420
+   ],
+   "vout_v": 12,
+   "pout_w": 1000,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "dab-48v-400v-storage",
+   "name": "Dual active bridge, home storage",
+   "topology": "dual_active_bridge",
+   "family": "isolated",
+   "application": "Home battery storage: 48 V battery to 400 V DC link, bidirectional",
+   "vin_v": [
+    40,
+    58
+   ],
+   "vout_v": 400,
+   "pout_w": 3000,
+   "semiconductors": [
+    "Si",
+    "SiC"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "llc-400v-24v",
+   "name": "Half-bridge LLC 300 W",
+   "topology": "llc",
+   "family": "resonant",
+   "application": "400 V PFC bus to 24 V for LED TVs and industrial supplies",
+   "vin_v": [
+    370,
+    410
+   ],
+   "vout_v": 24,
+   "pout_w": 300,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "llc-gan-48v-12v-dcx",
+   "name": "1 MHz GaN LLC DC transformer",
+   "topology": "llc",
+   "family": "resonant",
+   "application": "48 V to 12 V fixed-ratio bus converter at 1 MHz",
+   "vin_v": [
+    40,
+    60
+   ],
+   "vout_v": 12,
+   "pout_w": 500,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 3,
+   "model": "new"
+  },
+  {
+   "id": "cllc-ev-obc",
+   "name": "CLLC bidirectional on-board charger stage",
+   "topology": "cllc",
+   "family": "resonant",
+   "application": "EV on-board charger DC-DC stage, vehicle-to-grid capable",
+   "vin_v": [
+    380,
+    420
+   ],
+   "vout_v": [
+    250,
+    450
+   ],
+   "pout_w": 6600,
+   "semiconductors": [
+    "SiC"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "high_voltage",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "class-e-wpt-6m78",
+   "name": "Class-E 6.78 MHz wireless power transmitter",
+   "topology": "class_e_inverter",
+   "family": "resonant",
+   "application": "6.78 MHz inductive wireless charging pad transmitter (output is 6.78 MHz AC into the transmit coil)",
+   "vin_v": [
+    10,
+    14
+   ],
+   "vout_v": null,
+   "pout_w": 10,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "totem-pole-pfc-gan",
+   "name": "Bridgeless totem-pole PFC",
+   "topology": "totem_pole_pfc",
+   "family": "ac_front_end",
+   "application": "Power factor correction front end for a 1 kW server power supply (input in V AC rms)",
+   "vin_v": [
+    90,
+    264
+   ],
+   "vout_v": 400,
+   "pout_w": 1000,
+   "semiconductors": [
+    "GaN",
+    "Si"
+   ],
+   "mcu": "c2000-f280049c",
+   "hazard": "mains",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "piezo-resonator-dcdc",
+   "name": "Piezoelectric-resonator DC-DC",
+   "topology": "piezoelectric_resonator",
+   "family": "piezoelectric",
+   "application": "Magnetics-free low-profile step-down, e.g. 100 V to 50 V auxiliary supply",
+   "vin_v": [
+    80,
+    120
+   ],
+   "vout_v": 50,
+   "pout_w": 5,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "high_voltage",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "piezo-transformer-hv",
+   "name": "Rosen piezoelectric transformer",
+   "topology": "piezoelectric_transformer",
+   "family": "piezoelectric",
+   "application": "Compact high-voltage bias for ionizers and plasma sources",
+   "vin_v": [
+    12,
+    24
+   ],
+   "vout_v": 1500,
+   "pout_w": 3,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "high_voltage",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "piezo-harvester-sshi",
+   "name": "SSHI piezoelectric harvester interface",
+   "topology": "sshi_interface",
+   "family": "piezoelectric",
+   "application": "Vibration energy harvesting for a battery-free wireless sensor node",
+   "vin_v": [
+    1,
+    10
+   ],
+   "vout_v": 3.3,
+   "pout_w": 0.001,
+   "semiconductors": [
+    "Si"
+   ],
+   "mcu": "stm32u0",
+   "hazard": "SELV",
+   "wave": 4,
+   "model": "new"
+  },
+  {
+   "id": "cpt-agv-dock",
+   "name": "Capacitive wireless power transfer",
+   "topology": "capacitive_power_transfer",
+   "family": "capacitive",
+   "application": "Capacitive wireless charging dock for an automated guided vehicle",
+   "vin_v": [
+    44,
+    52
+   ],
+   "vout_v": 24,
+   "pout_w": 200,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "high_voltage",
+   "wave": 4,
+   "model": "new"
+  }
+ ]
+}

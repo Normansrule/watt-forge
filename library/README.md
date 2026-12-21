@@ -1,0 +1,49 @@
+# Converter library (plan stage)
+
+A plug-and-play library of DC-DC, AC-DC and DC-AC converters. Every entry is tied to one named
+application and ships the same six artifacts, so a user can pick an entry, change the spec, and get
+a consistent design package. REFERENCE ONLY: design and simulation aids, not build-and-energize
+guides (see SAFETY.md). Nothing here has been built and measured unless its manifest says so.
+
+`catalog.json` is the single source of truth (37 entries). `watt_forge/library/catalog.py` loads and
+validates it; `tests/test_library.py` enforces the rules.
+
+## One folder per entry
+
+```
+library/<id>/
+  manifest.json        links the six artifacts below and gives each a status:
+                       planned | in_progress | simulated | built | measured
+  README.md            application, spec, why this topology, safety tier, known limits
+  hardware/            KiCad 9: <id>.kicad_sch, <id>.kicad_pcb, BOM.csv (prices as dated snapshots)
+  sim/                 ngspice netlist(s); run only through the existing netlist guard
+  firmware/
+    core/              portable integer C (no hardware calls): control law, MPPT, protection
+    hal/<mcu>/         thin port per microcontroller: PWM, ADC, timers, interrupts
+    host/              host harness for the C-versus-Python parity test
+```
+
+The canonical model for each entry lives in Python under `watt_forge/library/` (Python stays
+canonical, as for the rest of the project). JavaScript ports for the browser and C ports for the
+firmware match it decision for decision, with parity tests.
+
+## Microcontroller targets
+
+| key | board | why |
+|---|---|---|
+| stm32g474 | NUCLEO-G474RE | high-resolution timer for GaN and multi-phase; GCC toolchain builds in CI; the existing flagship already targets it |
+| c2000-f280049c | LAUNCHXL-F280049C | industry-standard digital power for mains and high-voltage entries |
+| rp2040 | Raspberry Pi Pico | cheapest target for slow, low-power entries |
+| stm32u0 | NUCLEO-U031R8 | ultra-low-power harvesting entries |
+| controller-ic | none | entries where a dedicated controller chip is the honest choice |
+
+## Hazard tiers
+
+`SELV` (at most 60 V DC), `high_voltage` (above 60 V DC), `mains`. Higher tiers carry stronger
+warnings on every page and never ship a "first power-up" procedure.
+
+## Flagship worked example
+
+`solar-12v-mppt`: generic 36-cell ~100 W panel to a 12 V battery through a synchronous buck,
+integer perturb-and-observe on an STM32G474. Model and tests are in place; the perturb-and-observe
+step (`watt_forge/library/solar_12v.py::po_step`) is deliberately left for the author to write.

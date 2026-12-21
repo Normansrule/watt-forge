@@ -1,0 +1,16 @@
+{
+ "id": "solar-12v-mppt",
+ "topology": "buck",
+ "application": "Solar panel to 12 V battery charger with maximum power point tracking (off-grid lighting, camper vans, boats)",
+ "mcu": "stm32g474",
+ "model": "watt_forge/library/solar_12v.py",
+ "artifacts": {
+  "model":      {"path": "watt_forge/library/solar_12v.py", "status": "in_progress"},
+  "firmware":   {"path": "firmware/", "status": "planned", "note": "portable integer core (po.c, charge.c) + STM32G474 HAL"},
+  "schematic":  {"path": "hardware/solar-12v-mppt.kicad_sch", "status": "planned"},
+  "layout":     {"path": "hardware/solar-12v-mppt.kicad_pcb", "status": "planned", "note": "DRC-clean only until someone builds and measures it"},
+  "simulation": {"path": "sim/solar-12v-mppt.cir", "status": "planned", "note": "ngspice, runs behind the netlist guard"},
+  "tests":      {"path": "tests/test_library.py", "status": "in_progress"}
+ },
+ "verification": "unbuilt: simulation and model only"
+}
