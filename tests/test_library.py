@@ -76,3 +76,193 @@ def test_po_is_deterministic():
     a = s12.run([G_FULL] * 80, bench=s12.Bench(noise_lsb=2.0))
     b = s12.run([G_FULL] * 80, bench=s12.Bench(noise_lsb=2.0))
     assert [r["duty_q15"] for r in a] == [r["duty_q15"] for r in b]
+
+
+# ---------------------------------------------------------------- charge stages
+import dataclasses  # noqa: E402
+import random  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+from watt_forge import spice  # noqa: E402
+from watt_forge.library import charge as C  # noqa: E402
+
+FW = ROOT / "library/solar-12v-mppt/firmware"
+AGM, LFP = C.LEAD_ACID_AGM, C.LIFEPO4_4S
+
+
+def _po_written() -> bool:
+    try:
+        s12.po_step(s12.PoState(), 1000, 1000, s12.PoConfig())
+        return True
+    except NotImplementedError:
+        return False
+
+
+needs_po = pytest.mark.skipif(not _po_written(), reason="waiting for Alek's po_step")
+
+
+@pytest.mark.parametrize("a,b", [(7, 2), (-7, 2), (7, -2), (-7, -2), (-18, 10), (0, 3)])
+def test_tdiv_truncates_like_c(a, b):
+    assert C._tdiv(a, b) == int(a / b)
+
+
+def test_temperature_compensation_lowers_lead_acid_target_when_hot():
+    assert C.target_mv(AGM, C.BULK, 250) == 14400
+    assert C.target_mv(AGM, C.BULK, 400) == 14400 - 18 * 15
+    assert C.target_mv(AGM, C.FLOAT, 0) == 13600 + 18 * 25
+    assert C.target_mv(AGM, C.BULK, 900) == C.target_mv(AGM, C.BULK, 500)   # clamped at 50 C
+    assert C.target_mv(LFP, C.BULK, 400) == 14200
+
+
+def test_bulk_absorb_float_rebulk():
+    cs = C.ChargeState()
+    assert C.charge_step(cs, AGM, 13000, 7000, 250) == 14400 and cs.state == C.BULK
+    C.charge_step(cs, AGM, 14400, 7000, 250)
+    assert cs.state == C.ABSORB
+    for _ in range(AGM.tail_ticks - 1):
+        C.charge_step(cs, AGM, 14400, 900, 250)
+    assert cs.state == C.ABSORB
+    C.charge_step(cs, AGM, 14400, 1100, 250)                 # a current spike restarts the count
+    for _ in range(AGM.tail_ticks):
+        tgt = C.charge_step(cs, AGM, 14400, 900, 250)
+    assert cs.state == C.FLOAT and tgt == 13600
+    for _ in range(AGM.rebulk_ticks):
+        C.charge_step(cs, AGM, 12600, 0, 250)
+    assert cs.state == C.BULK
+
+
+def test_absorption_time_limit():
+    p = dataclasses.replace(AGM, absorb_max_ticks=50)
+    cs = C.ChargeState(state=C.ABSORB)
+    for _ in range(50):
+        C.charge_step(cs, p, 14400, 5000, 250)
+    assert cs.state == C.FLOAT
+
+
+def test_lifepo4_will_not_charge_below_freezing_and_resumes_with_hysteresis():
+    cs = C.ChargeState(state=C.ABSORB, ticks=10)
+    assert C.charge_step(cs, LFP, 13300, 3000, -5) == 0 and cs.state == C.INHIBIT
+    assert C.charge_step(cs, LFP, 13300, 0, 10) == 0           # inside the 2 C hysteresis
+    assert C.charge_step(cs, LFP, 13300, 0, 25) > 0 and cs.state == C.ABSORB
+
+
+def test_over_voltage_stops_charging():
+    cs = C.ChargeState()
+    assert C.charge_step(cs, AGM, 15600, 0, 250) == 0 and cs.state == C.INHIBIT
+    assert C.charge_step(cs, AGM, 14500, 0, 250) == 0           # stays off until below absorption
+    assert C.charge_step(cs, AGM, 13000, 0, 250) == 14400
+
+
+# ---------------------------------------------------------------- control tick (paths that need no po_step)
+def _adc(v, fs):
+    return s12.to_adc(v, fs)
+
+
+def test_tick_sleeps_without_sun_and_stops_on_inhibit():
+    cfg, c = s12.CtrlConfig(), s12.Ctrl()
+    vb = _adc(12.5, s12.VB_FULL_SCALE)
+    assert s12.tick(c, _adc(13.0, s12.V_FULL_SCALE), 0, vb, 0, 250, cfg) == s12.SLEEP
+    assert s12.tick(c, _adc(20.0, s12.V_FULL_SCALE), 0, vb, 0, 700, cfg) == s12.OFF   # 70 C
+
+
+def test_tick_backs_off_when_battery_is_at_its_limit():
+    cfg, c = s12.CtrlConfig(), s12.Ctrl()
+    vb = _adc(14.6, s12.VB_FULL_SCALE)
+    assert s12.tick(c, _adc(21.0, s12.V_FULL_SCALE), 100, vb, 100, 250, cfg) == s12.RUN
+    assert c.limiting == 1 and c.po.duty_q15 == cfg.po.duty_min_q15 and c.po.p_prev == -1
+
+
+@needs_po
+def test_charger_runs_bulk_absorb_float_on_a_small_battery():
+    prof = dataclasses.replace(AGM, tail_ticks=30)
+    batt = s12.Battery(capacity_ah=0.2, soc=0.6)                     # tiny, to compress hours
+    recs = s12.run_charger([G_FULL] * 12000, batt, cfg=s12.CtrlConfig(profile=prof))
+    states = [r["state"] for r in recs]
+    assert C.ABSORB in states and states[-1] == C.FLOAT
+    assert max(r["vbat"] for r in recs) <= 14.4 + 0.05             # limiter holds the target
+
+
+# ---------------------------------------------------------------- NTC
+def test_ntc_table_within_half_a_degree_from_minus_20_to_60_c():
+    for code in range(0, s12.ADC_MAX + 1):
+        t = s12.ntc_celsius(code)
+        if -20.0 <= t <= 60.0:
+            assert abs(s12.ntc_dc(code) / 10.0 - t) < 0.5, code
+
+
+# ---------------------------------------------------------------- C == Python
+@pytest.fixture(scope="module")
+def host(tmp_path_factory):
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    exe = tmp_path_factory.mktemp("s12") / "s12_host"
+    subprocess.run(["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-Wconversion",
+                    "-I", str(FW / "core"), "-o", str(exe), *map(str, sorted((FW / "core").glob("*.c"))),
+                    str(FW / "host/s12_host.c")], check=True)
+    return exe
+
+
+def _host(exe, *args, stdin=""):
+    r = subprocess.run([str(exe), *args], input=stdin, capture_output=True, text=True)
+    return r.returncode, [list(map(int, ln.split())) for ln in r.stdout.splitlines()]
+
+
+def test_c_profiles_match_python(host):
+    rc, rows = _host(host, "profiles")
+    for row, p in zip(rows, (AGM, LFP)):
+        assert row == [getattr(p, f.name) for f in dataclasses.fields(p) if f.name != "key"]
+
+
+def test_c_ntc_matches_python_on_every_code(host):
+    rc, rows = _host(host, "ntc")
+    assert [r[0] for r in rows] == [s12.ntc_dc(c) for c in range(s12.ADC_MAX + 1)]
+
+
+@pytest.mark.parametrize("prof,key", [(AGM, "agm"), (LFP, "lfp")])
+def test_c_charge_stages_match_python(host, prof, key):
+    rng = random.Random(7)
+    seq = [(12500 + 2 * k, 6000, 250) for k in range(1000)]           # bulk up to absorption
+    seq += [(prof.absorb_mv, 500, 250)] * (prof.tail_ticks + 5)       # tail current -> float
+    seq += [(12000, 0, 250)] * (prof.rebulk_ticks + 5)                # deep discharge -> bulk
+    seq += [(13000, 3000, t) for t in (-250, -5, 5, 25, 250, 460, 520, 470, 250)]
+    seq += [(15600, 0, 250), (14500, 0, 250), (13000, 0, 250)]        # over-voltage and recovery
+    v = 12500
+    for k in range(6000):                                             # then wander
+        v = min(16000, max(11500, v + rng.randint(-60, 70)))
+        t = rng.choice([-250, -5, 5, 25, 250, 440, 460, 520]) if k % 97 == 0 else 250
+        seq.append((v, rng.choice([200, 900, 2400, 6000]), t))
+    rc, rows = _host(host, "charge", key, stdin="".join(f"{a} {b} {c}\n" for a, b, c in seq))
+    cs = C.ChargeState()
+    for (vv, ii, tt), row in zip(seq, rows):
+        tgt = C.charge_step(cs, prof, vv, ii, tt)
+        assert row == [tgt, cs.state, cs.ticks, cs.count, cs.prev]
+    assert len(rows) == len(seq)
+    assert {r[1] for r in rows} == {0, 1, 2, 3}
+
+
+def test_c_po_step_is_still_waiting_for_the_python_one(host):
+    rc, _ = _host(host, "tick", "agm", stdin=f"{_adc(20.0, 33.0)} 2000 {_adc(12.8, 20.0)} 2000 250\n")
+    if _po_written():
+        assert rc == 0, "Python po_step exists: port it to firmware/core/s12_po.c"
+    else:
+        assert rc == 3
+
+
+# ---------------------------------------------------------------- ngspice
+def test_netlist_is_fresh_and_passes_the_guard():
+    path = ROOT / "library/solar-12v-mppt/sim/solar_12v_buck.cir"
+    text = path.read_text()
+    duty = float(text.split("duty=")[1].split()[0])
+    assert text == s12.spice_netlist(duty)
+    spice.check_netlist(text)
+
+
+def test_ngspice_panel_matches_python_model():
+    if not spice.ngspice_available():
+        pytest.skip("ngspice not installed")
+    text = (ROOT / "library/solar-12v-mppt/sim/solar_12v_buck.cir").read_text()
+    r = spice.run(text)
+    p_model = r["vpv"] * pv.panel_current(r["vpv"], G_FULL, 25.0, s12.panel())
+    assert r["ppv"] == pytest.approx(p_model, rel=0.005)
+    assert 0.0 < r["pbat"] < r["ppv"]

@@ -1,0 +1,24 @@
+* solar-12v-mppt power stage, duty=0.726800 G=1000 W/m2 Vbat=13 V (REFERENCE ONLY)
+.options temp=25 tnom=25
+.model SWM SW(VT=0.5 VH=0 RON=6.000000e-03 ROFF=1e8)
+.model DPV D(IS=6.709981e-08 N=46.800000)
+IPH 0 pvj DC 6.003000e+00
+DPV pvj 0 DPV
+RSH pvj 0 3.000000e+02
+RS pvj pvs 1.500000e-01
+VIPV pvs pv DC 0
+CIN pv 0 6.000e-05 IC=17.886626
+S1 pv sw g1 0 SWM
+S2 sw 0 g2 0 SWM
+VG1 g1 0 PULSE(0 1 0 1e-10 1e-10 7.267800e-06 1.000000e-05)
+VG2 g2 0 PULSE(1 0 0 1e-10 1e-10 7.267800e-06 1.000000e-05)
+L1 sw lx 1.500e-05
+RL lx out 8.000e-03
+COUT out 0 4.700e-05 IC=13.000000
+RB out bt 3.000e-02
+VBAT bt 0 DC 13.000000
+.tran 5.000000e-08 3.000000e-03 0 1.000000e-07 uic
+.meas tran ppv AVG par('v(pv)*i(VIPV)') FROM=2.500000e-03 TO=3.000000e-03
+.meas tran vpv AVG v(pv) FROM=2.500000e-03 TO=3.000000e-03
+.meas tran pbat AVG par('v(bt)*i(VBAT)') FROM=2.500000e-03 TO=3.000000e-03
+.end

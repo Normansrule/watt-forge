@@ -1,7 +1,7 @@
 # Watt Forge -- one entry point for building and checking everything.
 PY ?= python3
 
-.PHONY: all install data control tune spice icons figures site test test-py test-js test-rust desktop desktop-dev check-generated zip clean
+.PHONY: firmware all install data control tune spice icons figures site test test-py test-js test-rust desktop desktop-dev check-generated zip clean
 
 all: data figures site test
 
@@ -13,6 +13,7 @@ data:               ## run the design exploration, regenerate data/*.json, web d
 	$(PY) -m watt_forge.flagship.design
 	$(PY) scripts/make_web_data.py
 	$(PY) scripts/make_artifacts.py
+	$(PY) scripts/make_library.py
 
 control:            ## MPPT benchmark, efficiency controls, daily energy, parity fixture (~10 min, 2 cores)
 	$(PY) scripts/make_control_data.py
@@ -54,7 +55,10 @@ desktop-dev:        ## run the desktop app without installing it
 
 check-generated:    ## fail if committed generated files are stale
 	$(MAKE) data site
-	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest hardware/flagship/loss_model.xlsx hardware/flagship/spice notebooks
+	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest hardware/flagship/loss_model.xlsx hardware/flagship/spice notebooks library/*/sim
+
+firmware:           ## cross-compile the converter library firmware (needs arm-none-eabi-gcc)
+	$(MAKE) -C library/solar-12v-mppt/firmware
 
 zip:                ## repository ZIP without caches (what the publish script expects)
 	$(PY) scripts/make_zip.py

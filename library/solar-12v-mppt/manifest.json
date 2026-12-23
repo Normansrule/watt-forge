@@ -5,12 +5,40 @@
  "mcu": "stm32g474",
  "model": "watt_forge/library/solar_12v.py",
  "artifacts": {
-  "model":      {"path": "watt_forge/library/solar_12v.py", "status": "in_progress"},
-  "firmware":   {"path": "firmware/", "status": "planned", "note": "portable integer core (po.c, charge.c) + STM32G474 HAL"},
-  "schematic":  {"path": "hardware/solar-12v-mppt.kicad_sch", "status": "planned"},
-  "layout":     {"path": "hardware/solar-12v-mppt.kicad_pcb", "status": "planned", "note": "DRC-clean only until someone builds and measures it"},
-  "simulation": {"path": "sim/solar-12v-mppt.cir", "status": "planned", "note": "ngspice, runs behind the netlist guard"},
-  "tests":      {"path": "tests/test_library.py", "status": "in_progress"}
+  "model": {
+   "path": "watt_forge/library/solar_12v.py",
+   "status": "in_progress",
+   "note": "po_step left for Alek; charge stages, control tick, NTC, battery bench done"
+  },
+  "charge": {
+   "path": "watt_forge/library/charge.py",
+   "status": "simulated",
+   "note": "lead-acid AGM (default) and LiFePO4 4S profiles, typical values"
+  },
+  "firmware": {
+   "path": "firmware/",
+   "status": "in_progress",
+   "note": "integer core matches Python bit for bit except s12_po.c (waits for po_step); STM32G474 layer compile-checked only"
+  },
+  "simulation": {
+   "path": "sim/solar_12v_buck.cir",
+   "status": "simulated",
+   "note": "fixed-duty ngspice cross-check of panel + synchronous buck, runs behind the netlist guard"
+  },
+  "schematic": {
+   "path": "hardware/solar-12v-mppt.kicad_sch",
+   "status": "planned"
+  },
+  "layout": {
+   "path": "hardware/solar-12v-mppt.kicad_pcb",
+   "status": "planned",
+   "note": "DRC-clean only until someone builds and measures it"
+  },
+  "tests": {
+   "path": "tests/test_library.py",
+   "status": "in_progress"
+  }
  },
- "verification": "unbuilt: simulation and model only"
+ "verification": "unbuilt: simulation and model only",
+ "battery_default": "lead_acid_agm"
 }
