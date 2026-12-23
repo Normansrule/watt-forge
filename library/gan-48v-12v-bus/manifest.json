@@ -1,0 +1,27 @@
+{
+ "id": "gan-48v-12v-bus",
+ "topology": "buck",
+ "application": "48 V to 12 V intermediate bus on telecom and server boards",
+ "mcu": "stm32g474",
+ "model": "watt_forge/library/wave1.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/gan-48v-12v-bus.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}

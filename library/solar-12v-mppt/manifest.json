@@ -27,12 +27,13 @@
   },
   "schematic": {
    "path": "hardware/solar-12v-mppt.kicad_sch",
-   "status": "planned"
+   "status": "drawn",
+   "note": "KiCad 9 ERC 0 errors 0 warnings; generated from hardware/circuit.py"
   },
   "layout": {
    "path": "hardware/solar-12v-mppt.kicad_pcb",
-   "status": "planned",
-   "note": "DRC-clean only until someone builds and measures it"
+   "status": "drawn",
+   "note": "4 layers, KiCad 9 DRC 0 violations; unbuilt, DRC-clean only until someone builds and measures it"
   },
   "tests": {
    "path": "tests/test_library.py",

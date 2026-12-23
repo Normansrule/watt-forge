@@ -266,3 +266,57 @@ def test_ngspice_panel_matches_python_model():
     p_model = r["vpv"] * pv.panel_current(r["vpv"], G_FULL, 25.0, s12.panel())
     assert r["ppv"] == pytest.approx(p_model, rel=0.005)
     assert 0.0 < r["pbat"] < r["ppv"]
+
+
+# ---------------------------------------------------------------- wave 1
+from watt_forge.library import wave1  # noqa: E402
+
+WAVE1 = [e["id"] for e in catalog.load() if e["wave"] == 1]
+
+
+def test_every_wave1_entry_has_a_manifest_and_model():
+    assert len(WAVE1) == 10
+    for cid in WAVE1:
+        m = json.loads((ROOT / "library" / cid / "manifest.json").read_text())
+        assert m["id"] == cid and m["topology"] == catalog.by_id(cid)["topology"]
+        assert cid in wave1.SPECS or cid in wave1.EXISTING or cid in wave1.SC_SPEC
+
+
+@pytest.mark.parametrize("cid", sorted(wave1.SPECS))
+def test_wave1_netlist_is_fresh_and_guarded(cid):
+    text = (ROOT / "library" / cid / "sim" / f"{cid}.cir").read_text()
+    assert text == wave1.spice_netlist(cid)
+    spice.check_netlist(text)
+    d = wave1.design(cid)
+    assert 0.5 < d["eta"] < 1.0 and d["ccm"]
+
+
+@pytest.mark.parametrize("cid", sorted(wave1.SPECS))
+def test_wave1_switching_simulation_matches_the_designer(cid):
+    if not spice.ngspice_available():
+        pytest.skip("ngspice not installed")
+    r = spice.run(wave1.spice_netlist(cid))
+    assert r["vout"] == pytest.approx(wave1.expected_vout(cid), rel=0.01)
+
+
+def test_charge_pump_point():
+    cp = wave1.charge_pump()
+    assert cp["vout"] < 4.5 and 0.9 < cp["eta_intrinsic"] < 1.0
+
+
+# ---------------------------------------------------------------- flagship hardware
+def _refs(text):
+    import re
+    return set(re.findall(r'\(property "Reference" "([A-Z]+[0-9]+)"', text))
+
+
+def test_hardware_files_carry_every_part_of_circuit_py():
+    import importlib.util
+    hw = ROOT / "library/solar-12v-mppt/hardware"
+    spec = importlib.util.spec_from_file_location("s12_circuit", hw / "circuit.py")
+    circuit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(circuit)
+    want = {p[0] for p in circuit.PARTS}
+    assert want <= _refs((hw / "solar-12v-mppt.kicad_sch").read_text())
+    assert want == _refs((hw / "solar-12v-mppt.kicad_pcb").read_text()) - {""}
+    assert (hw / "BOM.csv").read_text() == circuit.bom_csv()

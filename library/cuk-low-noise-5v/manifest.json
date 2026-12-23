@@ -1,0 +1,27 @@
+{
+ "id": "cuk-low-noise-5v",
+ "topology": "cuk",
+ "application": "Low-ripple -5 V rail for an ADC or RF front end from 12 V",
+ "mcu": "rp2040",
+ "model": "watt_forge/library/wave1.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/cuk-low-noise-5v.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}

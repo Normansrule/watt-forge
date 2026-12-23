@@ -1,0 +1,45 @@
+{
+ "spec": {
+  "topology": "cuk",
+  "vin": 12.0,
+  "vout": 5.0,
+  "pout": 2.0,
+  "fs": 300000.0,
+  "device": "ISC030N10NM6"
+ },
+ "design": {
+  "topology": "cuk",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.294118,
+  "m": 0.416667,
+  "fs": 300000.0,
+  "vin": 12.0,
+  "vout": 5.0,
+  "pout": 2.0,
+  "iin": 0.245923,
+  "iout": 0.4,
+  "il": 0.245921,
+  "delta_i": 0.0737763,
+  "l": 0.000159464,
+  "l2": 9.80392e-05,
+  "c_out": 7.84314e-06,
+  "v_switch": 17.0,
+  "losses": {
+   "cond_switch": 0.00188524,
+   "coss_hard": 0.300352,
+   "overlap": 0.0289972,
+   "dead_time": 0.00210005,
+   "reverse_recovery": 0.2856,
+   "gate": 0.33,
+   "inductor_dcr": 0.000888523,
+   "inductor_core": 0.00123723,
+   "cap_esr": 1.25164e-05
+  },
+  "total_loss": 0.951073,
+  "eta": 0.67772,
+  "k": 7.65429,
+  "ccm": true
+ },
+ "notes": []
+}

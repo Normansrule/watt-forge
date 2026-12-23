@@ -21,7 +21,7 @@ control tick sleeps whenever V_panel < V_bat + 0.5 V and wakes above V_bat + 1.5
 | Firmware core (integer C) | `firmware/core/` | matches Python bit for bit; `s12_po.c` waits for `po_step` |
 | STM32G474 layer (NUCLEO-G474RE) | `firmware/hal/stm32g474/` | compile-checked in CI only |
 | ngspice power stage | `sim/solar_12v_buck.cir` | panel power within 0.5 % of the Python model (test) |
-| KiCad schematic and layout | `hardware/` | planned |
+| KiCad schematic and layout | `hardware/` | drawn: ERC and DRC clean, unbuilt (see `hardware/README.md`) |
 
 **Control.** 100 kHz high-resolution PWM (HRTIM timer A, 100 ns dead time), ADC triggered in the
 middle of each on-time, five channels averaged over 1000 periods, control tick at 100 Hz. Each tick:
@@ -33,8 +33,8 @@ compensation. LiFePO4 4S is one line away (`S12_LIFEPO4_4S` / `charge.LIFEPO4_4S
 charging below 0 C. Both are typical chemistry values; use the battery maker's datasheet.
 
 **Missing before any real power-up.** Hardware over-current trip (comparator into an HRTIM fault
-input), watchdog, reverse-polarity protection on both ports, panel reverse-current protection at
-night, and a low-voltage bench bring-up procedure.
+input), watchdog, battery reverse-polarity protection, and a low-voltage bench bring-up procedure.
+The board's series Schottky (D1) blocks panel reverse polarity and night-time reverse current.
 
 Build: `make firmware` (needs `gcc-arm-none-eabi`; headers are fetched pinned by tag and SHA-256).
 Tests: `python -m pytest tests/test_library.py`.

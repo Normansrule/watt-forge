@@ -1,0 +1,45 @@
+{
+ "spec": {
+  "topology": "sepic",
+  "vin": 12.0,
+  "vout": 12.0,
+  "pout": 15.0,
+  "fs": 400000.0,
+  "device": "ISC030N10NM6"
+ },
+ "design": {
+  "topology": "sepic",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.5,
+  "m": 1.0,
+  "fs": 400000.0,
+  "vin": 12.0,
+  "vout": 12.0,
+  "pout": 15.0,
+  "iin": 1.4121,
+  "iout": 1.25,
+  "il": 1.41209,
+  "delta_i": 0.423626,
+  "l": 3.54086e-05,
+  "l2": 4e-05,
+  "c_out": 1.30208e-05,
+  "v_switch": 24.0,
+  "losses": {
+   "cond_switch": 0.0320222,
+   "coss_hard": 0.671759,
+   "overlap": 0.224957,
+   "dead_time": 0.0115401,
+   "reverse_recovery": 0.5376,
+   "gate": 0.44,
+   "inductor_dcr": 0.0143326,
+   "inductor_core": 0.00929205,
+   "cap_esr": 0.00366279
+  },
+  "total_loss": 1.94517,
+  "eta": 0.885208,
+  "k": 2.95072,
+  "ccm": true
+ },
+ "notes": []
+}

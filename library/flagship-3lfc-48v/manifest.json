@@ -1,0 +1,15 @@
+{
+ "id": "flagship-3lfc-48v",
+ "topology": "three_level_flying_capacitor_buck_boost",
+ "application": "12-60 V solar panel to 48 V battery (the existing 400 W flagship)",
+ "mcu": "stm32g474",
+ "model": "watt_forge/flagship/",
+ "artifacts": {
+  "model": {
+   "path": "watt_forge/flagship/",
+   "status": "simulated",
+   "note": "the existing 400 W flagship; its schematic, SPICE, HDL and C controller live in hardware/flagship/"
+  }
+ },
+ "verification": "unbuilt: model and simulation only"
+}

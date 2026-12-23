@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "topology": "four_switch",
+  "vin": 12.0,
+  "vout": 20.0,
+  "pout": 60.0,
+  "fs": 400000.0,
+  "device": "ISC030N10NM6"
+ },
+ "design": {
+  "topology": "four_switch",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.40336,
+  "m": 1.66667,
+  "fs": 400000.0,
+  "vin": 12.0,
+  "vout": 20.0,
+  "pout": 60.0,
+  "iin": 5.18042,
+  "iout": 3.0,
+  "il": 5.18045,
+  "delta_i": 1.55414,
+  "l": 7.78619e-06,
+  "l2": null,
+  "c_out": 1.5126e-05,
+  "v_switch": 20.0,
+  "losses": {
+   "cond_switch": 0.242534,
+   "coss_hard": 0.511024,
+   "overlap": 0.364807,
+   "dead_time": 0.0224573,
+   "reverse_recovery": 0.448,
+   "gate": 0.44,
+   "inductor_dcr": 0.108153,
+   "inductor_core": 0.0147754,
+   "cap_esr": 0.0133363
+  },
+  "total_loss": 2.16509,
+  "eta": 0.965172,
+  "k": 0.934342,
+  "ccm": true
+ },
+ "notes": [
+  "four-switch operating in boost mode"
+ ]
+}

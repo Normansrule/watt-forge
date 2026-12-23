@@ -1,0 +1,27 @@
+{
+ "id": "usbpd-4sw-port",
+ "topology": "four_switch_buck_boost",
+ "application": "USB Power Delivery 3.3-21 V port from a 2S-4S Li-ion pack",
+ "mcu": "stm32g474",
+ "model": "watt_forge/library/wave1.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/usbpd-4sw-port.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}

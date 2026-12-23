@@ -13,7 +13,7 @@ validates it; `tests/test_library.py` enforces the rules.
 ```
 library/<id>/
   manifest.json        links the six artifacts below and gives each a status:
-                       planned | in_progress | simulated | built | measured
+                       planned | in_progress | drawn | simulated | built | measured
   README.md            application, spec, why this topology, safety tier, known limits
   hardware/            KiCad 9: <id>.kicad_sch, <id>.kicad_pcb, BOM.csv (prices as dated snapshots)
   sim/                 ngspice netlist(s); run only through the existing netlist guard

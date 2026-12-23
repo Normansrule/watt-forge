@@ -1,0 +1,15 @@
+* gan-48v-12v-bus: buck open loop, duty=0.253356, fs=500000 Hz (REFERENCE ONLY)
+.model SWM SW(VT=0.5 VH=0 RON=2.443500e-03 ROFF=1e8)
+VIN in 0 DC 48.000000
+VG1 g1 0 PULSE(0 1 0 1e-10 1e-10 5.065120e-07 2.000000e-06)
+VG2 g2 0 PULSE(1 0 0 1e-10 1e-10 5.065120e-07 2.000000e-06)
+COUT out 0 1.562500e-05 IC=12.000000
+RLOAD out 0 4.800000e-01
+S1 in sw g1 0 SWM
+S2 sw 0 g2 0 SWM
+L1 sw lx 2.432218e-06 IC=25.000000
+RL lx out 0.004
+.tran 1.000000e-08 1.200000e-03 0 2.000000e-08 uic
+.meas tran vout AVG v(out) FROM=1.000000e-03 TO=1.200000e-03
+.meas tran pin AVG par('-v(in)*i(VIN)') FROM=1.000000e-03 TO=1.200000e-03
+.end

@@ -1,0 +1,45 @@
+{
+ "spec": {
+  "topology": "buck",
+  "vin": 48.0,
+  "vout": 12.0,
+  "pout": 300.0,
+  "fs": 500000.0,
+  "device": "EPC2302"
+ },
+ "design": {
+  "topology": "buck",
+  "sync": true,
+  "device": "EPC2302",
+  "d": 0.253356,
+  "m": 0.25,
+  "fs": 500000.0,
+  "vin": 48.0,
+  "vout": 12.0,
+  "pout": 300.0,
+  "iin": 6.42655,
+  "iout": 25.0,
+  "il": 25.0,
+  "delta_i": 7.5,
+  "l": 2.43222e-06,
+  "l2": null,
+  "c_out": 1.5625e-05,
+  "v_switch": 48.0,
+  "losses": {
+   "cond_switch": 1.53864,
+   "coss_hard": 1.9891,
+   "overlap": 1.31896,
+   "dead_time": 0.584242,
+   "reverse_recovery": 0.0,
+   "gate": 0.115,
+   "inductor_dcr": 2.51875,
+   "inductor_core": 0.161594,
+   "cap_esr": 0.248209
+  },
+  "total_loss": 8.47449,
+  "eta": 0.972528,
+  "k": 5.06712,
+  "ccm": true
+ },
+ "notes": []
+}

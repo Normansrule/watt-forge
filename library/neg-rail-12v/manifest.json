@@ -1,0 +1,27 @@
+{
+ "id": "neg-rail-12v",
+ "topology": "inverting_buck_boost",
+ "application": "-12 V analog rail for op-amps and audio from a 12 V supply",
+ "mcu": "rp2040",
+ "model": "watt_forge/library/wave1.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/neg-rail-12v.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}
