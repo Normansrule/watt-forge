@@ -79,8 +79,4 @@ HARDWARE_BLOCKED = {
         "The designed switch, the 650 V SiC C3M0015065K, has no KiCad 9 symbol, so its pinout cannot be "
         "checked there; and the board generator has no creepage and clearance rules for a 400 V bus yet. "
         "Needs the C3M0015065K datasheet and high-voltage design rules."),
-    "bidir-48v-12v-auto": (
-        "Not drawn yet (not blocked): every part is in the KiCad 9 libraries (100 V BSC040N10NS5, HIP2101 "
-        "with a regulator for its 9-14 V supply from the 11-15 V side). It also needs per-phase current "
-        "sensing before the boost direction can be controlled, which is the next step."),
 }

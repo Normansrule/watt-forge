@@ -443,7 +443,8 @@ def test_wave1_board_sense_scales_match_the_loop():
         return float(s)
     sch = _common_hw()
     for cid, top, bot, kind in [("auto-led-sepic", "R5", "R6", "div"), ("cuk-low-noise-5v", "R5", "R6", "inv"),
-                                ("neg-rail-12v", "R5", "R6", "inv"), ("vrm-4ph-12v-1v", "R5", "R6", "noninv")]:
+                                ("neg-rail-12v", "R5", "R6", "inv"), ("vrm-4ph-12v-1v", "R5", "R6", "noninv"),
+                                ("bidir-48v-12v-auto", "R5", "R6", "div")]:
         parts = {p[0]: p for p in sch.load(ROOT / "library" / cid / "hardware").PARTS}
         a, b = val(parts[top][2]), val(parts[bot][2])
         fs = {"div": 3.3 * (a + b) / b, "inv": 3.3 * a / b, "noninv": 3.3 / (1 + a / b)}[kind]
