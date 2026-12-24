@@ -21,6 +21,8 @@ library/<id>/
     core/              portable integer C (no hardware calls): control law, MPPT, protection
     hal/<mcu>/         thin port per microcontroller: PWM, ADC, timers, interrupts
     host/              host harness for the C-versus-Python parity test
+common/firmware/       the shared integer output loop (wf_loop.c, port of watt_forge/library/loop.py);
+                       wave 1 entries carry only their generated constants, firmware/wf_config.h
 ```
 
 The canonical model for each entry lives in Python under `watt_forge/library/` (Python stays

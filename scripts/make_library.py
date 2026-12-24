@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from watt_forge import pv
-from watt_forge.library import catalog, solar_12v as s12, wave1
+from watt_forge.library import catalog, loop, solar_12v as s12, wave1
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
@@ -26,6 +26,10 @@ def _v(x):
     if x is None:
         return "AC"
     return f"{x[0]:g} to {x[1]:g} V" if isinstance(x, list) else f"{x:g} V"
+
+
+def _ohm(r):
+    return f"{r:.3g} Ohm" if r >= 1 else f"{r * 1e3:.3g} mOhm"
 
 
 def write(path: Path, text: str):
@@ -48,6 +52,25 @@ def two_level(cid):
     write(folder / "design.json", json.dumps(_r({"spec": s, "design": {k: v for k, v in d.items() if k != "notes"},
                                                   "notes": d["notes"]}), indent=1) + "\n")
     write(folder / "sim" / f"{cid}.cir", wave1.spice_netlist(cid))
+    t = loop.tune(cid)
+    cfg = loop.config(cid, t)
+    pl = loop.plant(cid)
+    m = loop.metrics(loop.simulate(cid, cfg))
+    b = loop.bulk_cap(cid)
+    write(folder / "firmware" / "wf_config.h", loop.c_header(cid, cfg, t))
+    damper = (f"An RC damper on the output, {b['c'] * 1e6:.3g} uF in series with {_ohm(b['esr'])} "
+              f"(a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC "
+              f"resonance and carries the load step; the ceramic output capacitor above is sized for "
+              f"ripple only. " if b["c"] else
+              "The LED string's own slope resistance damps the output filter, so no damper is added. ")
+    control = (f"""**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
+at {loop.f_ctrl(cid) / 1e3:g} kHz on the {'LED current' if pl.unit == 'A' else 'output voltage'}, soft start over 5 ms, latch-off above 115 %
+of target. {damper}Tuned on the averaged model across the input range and 10-100 % load: worst-case
+crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t['gm_db']:.1f} dB. Closed-loop simulation
+(averaged model, 12-bit measurement): start-up overshoot {m['startup_overshoot_pct']:.1f} %, 50 to 100 % load step
+{m['load_step_dip_pct']:.1f} %, input ramped to {max(v for v, _ in loop.corners(cid)):g} V in 1 ms {m['line_ramp_peak_pct']:+.1f} %, settles within
+{abs(m['final_err_pct']):.2f} % of target. Peak current limit is not modelled and must be in hardware.
+""")
     dev_note = (" The only silicon MOSFET in data/devices.json is a 100 V part; at this voltage and power its gate "
                 "charge and output capacitance dominate, so this efficiency is pessimistic.") if s["device"] == wave1.SI else ""
     l2 = f"| L2 | {d['l2'] * 1e6:.3g} uH |\n" if d.get("l2") else ""
@@ -77,14 +100,19 @@ first-order designer (`watt_forge/topologies.py`):
 **Simulation.** `sim/{cid}.cir` runs the switching circuit open loop at this duty in ngspice;
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
-**Still to do.** Closed-loop firmware on {e['mcu']}, schematic and layout, following solar-12v-mppt.
+{control}
+**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), schematic and layout,
+following solar-12v-mppt.
 """)
     write(folder / "manifest.json", json.dumps({
         "id": cid, "topology": e["topology"], "application": e["application"], "mcu": e["mcu"],
         "model": "watt_forge/library/wave1.py",
         "artifacts": {"model": {"path": "design.json", "status": "simulated"},
                       "simulation": {"path": f"sim/{cid}.cir", "status": "simulated"},
-                      "firmware": {"status": "planned"}, "schematic": {"status": "planned"},
+                      "firmware": {"path": "firmware/wf_config.h", "status": "in_progress",
+                                   "note": "loop constants + shared integer loop (library/common/firmware); "
+                                           "no hardware layer yet"},
+                      "schematic": {"status": "planned"},
                       "layout": {"status": "planned"}},
         "verification": "unbuilt: first-order model and open-loop simulation only"}, indent=1) + "\n")
 

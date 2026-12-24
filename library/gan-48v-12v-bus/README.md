@@ -24,4 +24,13 @@ first-order designer (`watt_forge/topologies.py`):
 **Simulation.** `sim/gan-48v-12v-bus.cir` runs the switching circuit open loop at this duty in ngspice;
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
-**Still to do.** Closed-loop firmware on stm32g474, schematic and layout, following solar-12v-mppt.
+**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
+at 200 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
+of target. An RC damper on the output, 663 uF in series with 59.9 mOhm (a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC resonance and carries the load step; the ceramic output capacitor above is sized for ripple only. Tuned on the averaged model across the input range and 10-100 % load: worst-case
+crossover 6913 Hz, phase margin 50 deg, gain margin 6.0 dB. Closed-loop simulation
+(averaged model, 12-bit measurement): start-up overshoot 0.0 %, 50 to 100 % load step
+-4.8 %, input ramped to 60 V in 1 ms +0.4 %, settles within
+0.01 % of target. Peak current limit is not modelled and must be in hardware.
+
+**Still to do.** The stm32g474 hardware layer (PWM, ADC, fault input), schematic and layout,
+following solar-12v-mppt.

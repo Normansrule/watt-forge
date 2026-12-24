@@ -14,7 +14,9 @@
    "status": "simulated"
   },
   "firmware": {
-   "status": "planned"
+   "path": "firmware/wf_config.h",
+   "status": "in_progress",
+   "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
   },
   "schematic": {
    "status": "planned"

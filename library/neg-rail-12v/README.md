@@ -24,4 +24,13 @@ first-order designer (`watt_forge/topologies.py`):
 **Simulation.** `sim/neg-rail-12v.cir` runs the switching circuit open loop at this duty in ngspice;
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
-**Still to do.** Closed-loop firmware on rp2040, schematic and layout, following solar-12v-mppt.
+**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
+at 100 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
+of target. An RC damper on the output, 26.5 uF in series with 2.51 Ohm (a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC resonance and carries the load step; the ceramic output capacitor above is sized for ripple only. Tuned on the averaged model across the input range and 10-100 % load: worst-case
+crossover 3416 Hz, phase margin 47 deg, gain margin 6.0 dB. Closed-loop simulation
+(averaged model, 12-bit measurement): start-up overshoot 0.0 %, 50 to 100 % load step
+-3.7 %, input ramped to 14 V in 1 ms +1.1 %, settles within
+0.02 % of target. Peak current limit is not modelled and must be in hardware.
+
+**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), schematic and layout,
+following solar-12v-mppt.

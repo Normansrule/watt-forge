@@ -24,4 +24,13 @@ first-order designer (`watt_forge/topologies.py`):
 **Simulation.** `sim/led-buck-24v.cir` runs the switching circuit open loop at this duty in ngspice;
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
-**Still to do.** Closed-loop firmware on rp2040, schematic and layout, following solar-12v-mppt.
+**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
+at 100 kHz on the LED current, soft start over 5 ms, latch-off above 115 %
+of target. The LED string's own slope resistance damps the output filter, so no damper is added. Tuned on the averaged model across the input range and 10-100 % load: worst-case
+crossover 4505 Hz, phase margin 45 deg, gain margin 7.0 dB. Closed-loop simulation
+(averaged model, 12-bit measurement): start-up overshoot 0.1 %, 50 to 100 % load step
+0.0 %, input ramped to 28 V in 1 ms +4.6 %, settles within
+0.01 % of target. Peak current limit is not modelled and must be in hardware.
+
+**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), schematic and layout,
+following solar-12v-mppt.

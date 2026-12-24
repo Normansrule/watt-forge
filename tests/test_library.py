@@ -320,3 +320,79 @@ def test_hardware_files_carry_every_part_of_circuit_py():
     assert want <= _refs((hw / "solar-12v-mppt.kicad_sch").read_text())
     assert want == _refs((hw / "solar-12v-mppt.kicad_pcb").read_text()) - {""}
     assert (hw / "BOM.csv").read_text() == circuit.bom_csv()
+
+
+# ---------------------------------------------------------------- wave 1 control loops
+from watt_forge.library import loop  # noqa: E402
+
+LOOP_IDS = sorted(wave1.SPECS)
+_TUNED = {}
+
+
+def _tuned(cid):
+    if cid not in _TUNED:
+        t = loop.tune(cid)
+        _TUNED[cid] = (t, loop.config(cid, t))
+    return _TUNED[cid]
+
+
+@pytest.mark.parametrize("cid", LOOP_IDS)
+def test_loop_margins_hold_at_every_corner(cid):
+    t, _ = _tuned(cid)
+    for c in t["corners"]:
+        assert c["pm"] >= 44.5 and c["gm_db"] >= 5.9, c
+
+
+@pytest.mark.parametrize("cid", LOOP_IDS)
+def test_loop_closed_loop_simulation(cid):
+    _, cfg = _tuned(cid)
+    m = loop.metrics(loop.simulate(cid, cfg))
+    assert not m["fault"]
+    assert abs(m["final_err_pct"]) < 0.5
+    assert m["startup_overshoot_pct"] < 2.0
+    assert m["load_step_dip_pct"] > -8.0
+    assert m["line_ramp_peak_pct"] < 12.0
+
+
+@pytest.mark.parametrize("cid", LOOP_IDS)
+def test_loop_config_header_is_fresh(cid):
+    t, cfg = _tuned(cid)
+    assert (ROOT / "library" / cid / "firmware" / "wf_config.h").read_text() == loop.c_header(cid, cfg, t)
+
+
+def test_loop_step_anti_windup_and_latch():
+    cfg = loop.LoopCfg(k0=4096, k1=0, k2=0, ref=2000, ref_step=10, duty_min=100, duty_max=30000, ovp=2300)
+    st = loop.LoopState()
+    for _ in range(5000):                       # output stuck low: duty pins at the limit, no windup
+        d = loop.step(cfg, st, 0)
+    assert d == 30000 and st.u == 30000 << loop.KI_SHIFT
+    assert loop.step(cfg, st, 2400) == 0 and st.fault and loop.step(cfg, st, 1000) == 0
+
+
+def _loop_host(tmp_path):
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    src = ROOT / "library/common/firmware"
+    exe = tmp_path / "wf_loop_host"
+    subprocess.run(["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-Wconversion", f"-I{src}",
+                    "-o", str(exe), str(src / "wf_loop.c"), str(src / "host/wf_loop_host.c")], check=True)
+    return exe
+
+
+@pytest.mark.parametrize("cid", LOOP_IDS)
+def test_loop_c_matches_python(cid, tmp_path):
+    import random
+    exe = _loop_host(tmp_path)
+    _, cfg = _tuned(cid)
+    rng = random.Random(cid)
+    k = loop.counts_per_unit(loop.plant(cid))
+    meas = [int(v * k + 0.5) for _, v, _ in loop.simulate(cid, cfg, t_end=0.025)[ "trace"]][:3000]
+    meas += [rng.randint(0, 4095) for _ in range(500)] + [rng.randint(cfg.ref - 40, cfg.ref + 40) for _ in range(500)]
+    st = loop.LoopState()
+    want = []
+    for m in meas:
+        d = loop.step(cfg, st, m)
+        want.append(f"{d} {st.fault}")
+    args = [str(v) for v in (cfg.k0, cfg.k1, cfg.k2, cfg.ref, cfg.ref_step, cfg.duty_min, cfg.duty_max, cfg.ovp)]
+    r = subprocess.run([str(exe), *args], input="\n".join(map(str, meas)) + "\n", capture_output=True, text=True)
+    assert r.stdout.split("\n")[:-1] == want
