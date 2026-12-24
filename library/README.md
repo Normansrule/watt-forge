@@ -49,3 +49,13 @@ warnings on every page and never ship a "first power-up" procedure.
 `solar-12v-mppt`: generic 36-cell ~100 W panel to a 12 V battery through a synchronous buck,
 integer perturb-and-observe on an STM32G474. Model and tests are in place; the perturb-and-observe
 step (`watt_forge/library/solar_12v.py::po_step`) is deliberately left for the author to write.
+
+## Wave 2 (started)
+
+`watt_forge/library/wave2.py` adds four entries on the wave 1 machinery (designer, open-loop
+ngspice netlist, averaged model, tuned shared loop): `vrm-4ph-12v-1v` and `bidir-48v-12v-auto`
+(interleaved bucks), `zeta-3v3` and `series-cap-buck-12v-1v`. Five more are deferred, each with its
+reason in its manifest: `fuelcell-boost-2ph` (needs an inner current loop), `pv-string-boost-sic`
+(no 1200 V SiC device in data/devices.json), and the switched-capacitor `dickson-bias-15v`,
+`ladder-cell-balancer` and `resc-54v-13v5-dcx` (need new models). Entries that need the transformer
+model wait for it.

@@ -1,0 +1,48 @@
+{
+ "spec": {
+  "topology": "zeta",
+  "vin": 3.7,
+  "vout": 3.3,
+  "pout": 3.0,
+  "fs": 500000.0,
+  "device": "ISC030N10NM6"
+ },
+ "design": {
+  "topology": "zeta",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.471429,
+  "m": 0.891892,
+  "fs": 500000.0,
+  "vin": 3.7,
+  "vout": 3.3,
+  "pout": 3.0,
+  "iin": 1.07575,
+  "iout": 0.909091,
+  "il": 1.07568,
+  "delta_i": 0.322703,
+  "l": 1.08105e-05,
+  "l2": 1.27914e-05,
+  "c_out": 2.5974e-05,
+  "v_switch": 7.0,
+  "losses": {
+   "cond_switch": 0.0178003,
+   "coss_hard": 0.132268,
+   "overlap": 0.0611483,
+   "dead_time": 0.010755,
+   "reverse_recovery": 0.196,
+   "gate": 0.55,
+   "inductor_dcr": 0.00799363,
+   "inductor_core": 0.0022342,
+   "cap_esr": 0.00206151
+  },
+  "total_loss": 0.98026,
+  "eta": 0.75372,
+  "k": 2.97809,
+  "ccm": true,
+  "phases": 1
+ },
+ "notes": [
+  "Zeta sized with the SEPIC's stresses (identical switch voltage and currents)."
+ ]
+}

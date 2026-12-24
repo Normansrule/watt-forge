@@ -1,0 +1,50 @@
+{
+ "spec": {
+  "topology": "series_cap_buck",
+  "vin": 12.0,
+  "vout": 1.0,
+  "pout": 30.0,
+  "fs": 500000.0,
+  "device": "ISC030N10NM6",
+  "phases": 2
+ },
+ "design": {
+  "topology": "series_cap_buck",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.187879,
+  "m": 0.166667,
+  "fs": 500000.0,
+  "vin": 12.0,
+  "vout": 1.0,
+  "pout": 30.0,
+  "iin": 6.12915,
+  "iout": 30.0,
+  "il": 15.0,
+  "delta_i": 4.5,
+  "l": 4.17509e-07,
+  "l2": null,
+  "c_out": 0.000225,
+  "v_switch": 6.0,
+  "losses": {
+   "cond_switch": 1.01669,
+   "coss_hard": 0.104962,
+   "overlap": 0.396112,
+   "dead_time": 0.161511,
+   "reverse_recovery": 0.168,
+   "gate": 0.55,
+   "inductor_dcr": 0.90675,
+   "inductor_core": 0.0107582,
+   "cap_esr": 0.0726704
+  },
+  "total_loss": 3.38746,
+  "eta": 0.815773,
+  "k": 6.26264,
+  "ccm": true,
+  "phases": 2
+ },
+ "notes": [
+  "2 interleaved phases, each designed at 15 W; L and inductor current are per phase, C out is the total (no credit taken for ripple cancellation).",
+  "Series capacitor 18.8 uF at 6 V (5 % ripple); each switch blocks 6 V."
+ ]
+}

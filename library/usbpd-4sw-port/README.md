@@ -32,5 +32,4 @@ crossover 347 Hz, phase margin 57 deg, gain margin 6.0 dB. Closed-loop simulatio
 -3.1 %, input ramped to 16.8 V in 1 ms +10.9 %, settles within
 0.02 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The stm32g474 hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware: blocked.** Two HIP2101 half-bridge drivers need a 9-14 V supply that a 6-16.8 V pack cannot give without another converter, and USB Power Delivery needs a protocol controller on the CC lines. Recommended change: TI LM5176 four-switch buck-boost controller (4.2-55 V input, its own gate drive) with the STM32G474 setting its reference, plus an onsemi FUSB302B PD PHY driven by the STM32G474 over I2C. Both pinouts are in the KiCad library; component values need the LM5176 and FUSB302B datasheets, which this build environment cannot reach. The PD software stack is not written.

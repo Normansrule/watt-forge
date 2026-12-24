@@ -134,8 +134,8 @@
    "family": "non_isolated",
    "application": "Fuel-cell stack to 400 V DC bus (two-phase interleaved)",
    "vin_v": [
-    24,
-    48
+    150,
+    300
    ],
    "vout_v": 400,
    "pout_w": 1500,

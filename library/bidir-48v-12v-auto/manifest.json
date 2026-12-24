@@ -1,0 +1,29 @@
+{
+ "id": "bidir-48v-12v-auto",
+ "topology": "bidirectional_buck",
+ "application": "48 V / 12 V bidirectional converter for mild-hybrid vehicles",
+ "mcu": "c2000-f280049c",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/bidir-48v-12v-auto.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "path": "firmware/wf_config.h",
+   "status": "in_progress",
+   "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}

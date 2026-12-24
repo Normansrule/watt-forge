@@ -1,0 +1,29 @@
+{
+ "id": "zeta-3v3",
+ "topology": "zeta",
+ "application": "3.3 V rail from one Li-ion cell, stepping up or down (non-inverting)",
+ "mcu": "rp2040",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/zeta-3v3.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "path": "firmware/wf_config.h",
+   "status": "in_progress",
+   "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
+  }
+ },
+ "verification": "unbuilt: first-order model and open-loop simulation only"
+}

@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "topology": "buck",
+  "vin": 12.0,
+  "vout": 1.0,
+  "pout": 120.0,
+  "fs": 500000.0,
+  "device": "ISC030N10NM6",
+  "phases": 4
+ },
+ "design": {
+  "topology": "buck",
+  "sync": true,
+  "device": "ISC030N10NM6",
+  "d": 0.104546,
+  "m": 0.0833333,
+  "fs": 500000.0,
+  "vin": 12.0,
+  "vout": 1.0,
+  "pout": 120.0,
+  "iin": 13.6721,
+  "iout": 120.0,
+  "il": 30.0,
+  "delta_i": 9.0,
+  "l": 2.55556e-07,
+  "l2": null,
+  "c_out": 0.0009,
+  "v_switch": 12.0,
+  "losses": {
+   "cond_switch": 4.06677,
+   "coss_hard": 0.296878,
+   "overlap": 1.58445,
+   "dead_time": 0.340442,
+   "reverse_recovery": 0.336,
+   "gate": 0.55,
+   "inductor_dcr": 3.627,
+   "inductor_core": 0.0313483,
+   "cap_esr": 0.18342
+  },
+  "total_loss": 11.0163,
+  "eta": 0.731416,
+  "k": 7.66669,
+  "ccm": true,
+  "phases": 4
+ },
+ "notes": [
+  "4 interleaved phases, each designed at 30 W; L and inductor current are per phase, C out is the total (no credit taken for ripple cancellation)."
+ ]
+}

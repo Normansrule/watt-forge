@@ -1,0 +1,14 @@
+{
+ "id": "ladder-cell-balancer",
+ "topology": "ladder",
+ "application": "Cell balancer for a 4S Li-ion pack",
+ "mcu": "rp2040",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "status": "planned",
+   "blocked": "Needs a ladder switched-capacitor model in watt_forge/switched_cap.py."
+  }
+ },
+ "verification": "not started"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "fuelcell-boost-2ph",
+ "topology": "interleaved_boost",
+ "application": "Fuel-cell stack to 400 V DC bus (two-phase interleaved)",
+ "mcu": "c2000-f280049c",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "status": "planned",
+   "blocked": "Designed (2 x 750 W, 220 V to 400 V, 650 V SiC), but the shared voltage-mode loop is too slow for it: the boost's right-half-plane zero and its LC resonance near 1 kHz cap the crossover at about 130 Hz, and a 150 to 300 V input ramp in 1 ms trips the over-voltage latch. Needs an inner average-current loop per phase (the usual control for a high-power boost), which the shared loop does not have yet."
+  }
+ },
+ "verification": "not started"
+}

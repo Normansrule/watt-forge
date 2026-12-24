@@ -32,5 +32,4 @@ crossover 2881 Hz, phase margin 46 deg, gain margin 8.1 dB. Closed-loop simulati
 -2.1 %, input ramped to 4.2 V in 1 ms +1.0 %, settles within
 0.02 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware: blocked.** A 3.0-4.2 V cell is below the minimum supply of every MOSFET gate driver in the KiCad 9 libraries (the lowest start at 4.5 V), and the 5 V output cannot feed one at start-up. Recommended change: TI TPS61089, an integrated synchronous boost made for power banks (input from 2.7 V), with the RP2040 as supervisor (enable, measurement, protection) instead of closing the loop itself. Its pinout is in the KiCad library, but its frequency, current-limit, compensation and reference values need the TPS61089 datasheet, which this build environment cannot reach. The loop above stays as the model of the discrete design.

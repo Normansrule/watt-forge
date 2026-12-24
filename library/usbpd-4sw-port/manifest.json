@@ -19,7 +19,8 @@
    "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
   },
   "schematic": {
-   "status": "planned"
+   "status": "planned",
+   "blocked": "Two HIP2101 half-bridge drivers need a 9-14 V supply that a 6-16.8 V pack cannot give without another converter, and USB Power Delivery needs a protocol controller on the CC lines. Recommended change: TI LM5176 four-switch buck-boost controller (4.2-55 V input, its own gate drive) with the STM32G474 setting its reference, plus an onsemi FUSB302B PD PHY driven by the STM32G474 over I2C. Both pinouts are in the KiCad library; component values need the LM5176 and FUSB302B datasheets, which this build environment cannot reach. The PD software stack is not written."
   },
   "layout": {
    "status": "planned"

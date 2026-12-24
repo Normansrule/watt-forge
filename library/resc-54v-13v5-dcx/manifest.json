@@ -1,0 +1,14 @@
+{
+ "id": "resc-54v-13v5-dcx",
+ "topology": "resonant_switched_capacitor",
+ "application": "54 V to 13.5 V unregulated intermediate bus converter for data-center boards",
+ "mcu": "stm32g474",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "status": "planned",
+   "blocked": "Needs a resonant switched-capacitor model (resonant tank per flying capacitor)."
+  }
+ },
+ "verification": "not started"
+}

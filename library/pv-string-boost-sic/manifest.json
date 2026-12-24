@@ -1,0 +1,14 @@
+{
+ "id": "pv-string-boost-sic",
+ "topology": "boost",
+ "application": "Photovoltaic string boost stage with MPPT ahead of a string inverter",
+ "mcu": "c2000-f280049c",
+ "model": "watt_forge/library/wave2.py",
+ "artifacts": {
+  "model": {
+   "status": "planned",
+   "blocked": "800 V out needs 1200 V SiC switches; data/devices.json holds only 650 V SiC parts. Waits for a verified 1200 V SiC device entry."
+  }
+ },
+ "verification": "not started"
+}

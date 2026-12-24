@@ -27,7 +27,7 @@ from typing import Callable, Dict, List
 from .. import devices
 from . import catalog, wave1
 
-F_CTRL_BY_MCU = {"stm32g474": 200e3, "rp2040": 100e3}   # control rate, Hz: one tick per ADC average
+F_CTRL_BY_MCU = {"stm32g474": 200e3, "rp2040": 100e3, "c2000-f280049c": 100e3}   # control rate, Hz: one tick per ADC average
 ADC_MAX = 4095
 Q15 = 32768
 KI_SHIFT = 12                  # integrator holds duty_q15 << KI_SHIFT
@@ -111,7 +111,8 @@ def bulk_cap(cid: str) -> dict:
         return {"c": 0.0, "esr": 0.0}           # current-regulated LED string: the LED's own slope damps it
     di = 0.5 * d["pout"] / d["vout"]
     c = di / (2 * math.pi * f_ctrl(cid) / 40 * 0.05 * d["vout"])
-    l_eff = d["l"] if s["topology"] == "buck" else d["l"] / (1 - d["d"]) ** 2
+    n = d.get("phases", 1)
+    l_eff = d["l"] / n if s["topology"] in ("buck", "series_cap_buck") else d["l"] / n / (1 - d["d"]) ** 2
     return {"c": c, "esr": math.sqrt(l_eff / (c + d["c_out"]))}
 
 
@@ -138,10 +139,12 @@ def plant(cid: str) -> Plant:
 def _plant(cid: str) -> Plant:
     s, d = wave1.SPECS[cid], wave1.design(cid)
     top = s["topology"]
-    r = devices.get(s["device"]).rds(80.0) + 4e-3   # switch on-resistance + inductor DCR, per path
-    L, C = d["l"], d["c_out"]
+    n = d.get("phases", 1)                          # interleaved phases act as one: L / n, r / n
+    r = (devices.get(s["device"]).rds(80.0) + 4e-3) / (1 if top == "series_cap_buck" else n)
+    L, C = d["l"] / (1 if top == "series_cap_buck" else n), d["c_out"]
     L2 = d.get("l2") or L
-    cc = wave1._coupling_cap(top, d) if top in ("sepic", "cuk") else 0.0
+    cc = (wave1._coupling_cap(top, d) if top in ("sepic", "cuk", "zeta")
+          else wave1.series_cap(d) if top == "series_cap_buck" else 0.0)
     p = dict(L=L, C=C, L2=L2, Cc=cc, r=r)
 
     if cid == "led-buck-24v":
@@ -192,6 +195,27 @@ def _plant(cid: str) -> Plant:
             v = du * vin / (1 - du)
             return [du / (1 - du) * v / rl, v / rl, vin + v, v]
         dmax = 0.85
+    elif top == "zeta":                              # vc: coupling capacitor, output side minus switch side
+        def f(x, du, vin, rl):
+            i1, i2, vc, v = x
+            return [(du * vin - (1 - du) * vc - i1 * r) / L, (du * (vin + vc) - v - i2 * r) / L2,
+                    ((1 - du) * i1 - du * i2) / cc, (i2 - v / rl) / C]
+
+        def x0(du, vin, rl):
+            v = du * vin / (1 - du)
+            return [du / (1 - du) * v / rl, v / rl, v, v]
+        dmax = 0.85
+    elif top == "series_cap_buck":                   # per-phase L and r; vc: series capacitor;
+        # in phase 2's on-time the low-side switch of phase 1 carries both phase currents
+        def f(x, du, vin, rl):
+            i1, i2, vc, v = x
+            return [(du * (vin - vc) - v - i1 * r) / L, (du * (vc - i1 * r) - v - i2 * r) / L,
+                    du * (i1 - i2) / cc, (i1 + i2 - v / rl) / C]
+
+        def x0(du, vin, rl):
+            v = du * vin / 2
+            return [v / rl / 2, v / rl / 2, vin / 2, v]
+        dmax = 0.48
     else:
         raise ValueError(top)
     return Plant(cid, top, f, lambda x: x[-1], x0, d["vout"], 1.25 * d["vout"], dmax, "V", p)
