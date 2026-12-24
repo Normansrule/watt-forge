@@ -363,9 +363,10 @@ def corners(cid: str) -> List[tuple]:
     return [(v, rl * k) for v in sorted(set(vins + [s["vin"]])) for k in (1.0, 10.0)]
 
 
-def _pid(K: float, fz: float, fc: float) -> tuple:
+def _pid(K: float, fz: float, fc: float, zeros: int = 2) -> tuple:
+    """zeros=2: PID with a double real zero at fz; zeros=1: PI with its zero at fz."""
     a = math.exp(-2 * math.pi * fz / fc)
-    return (K, -2 * a * K, a * a * K)
+    return (K, -2 * a * K, a * a * K) if zeros == 2 else (K, -a * K, 0.0)
 
 
 def _rounded(k: tuple) -> tuple:
@@ -385,14 +386,10 @@ def check(cid: str, k: tuple) -> List[dict]:
     return out
 
 
-def tune(cid: str, pm_min: float = 45.0, gm_min: float = 6.0) -> dict:
-    """Search a PID with a double real zero at fz: for each fz on a grid, the largest gain that keeps
-    PM >= 45 deg and GM >= 6 dB at every corner (input range x 10 %..100 % load); keep the pair with
-    the highest worst-case crossover."""
-    pl, fc = plant(cid), f_ctrl(cid)
+def search(Ps: List[List[complex]], fc: float, pm_min: float = 45.0, gm_min: float = 6.0, zeros: int = 2):
+    """The PID search behind tune(), on plant responses Ps (one list per corner, at freqs(fc));
+    zeros=1 searches a PI instead."""
     fr = freqs(fc)
-    lins = [linearize(pl, v, rl) for v, rl in corners(cid)]
-    Ps = [[plant_counts(pl, lin, fc, f) for f in fr] for lin in lins]
 
     def worst(k):
         pm, gm, fx = math.inf, math.inf, math.inf
@@ -409,13 +406,25 @@ def tune(cid: str, pm_min: float = 45.0, gm_min: float = 6.0) -> dict:
         ok = None
         for _ in range(28):
             mid = (lo + hi) / 2
-            w = worst(_rounded(_pid(10 ** mid, fz, fc)))      # judged with the gains the firmware gets
+            w = worst(_rounded(_pid(10 ** mid, fz, fc, zeros)))   # judged with the gains the firmware gets
             if w and w[0] >= pm_min and w[1] >= gm_min:
                 lo, ok = mid, (10 ** mid, w)
             else:
                 hi = mid
         if ok and (best is None or ok[1][2] > best["f_cross"]):
-            best = {"K": ok[0], "fz": fz, "pm": ok[1][0], "gm_db": ok[1][1], "f_cross": ok[1][2]}
+            best = {"K": ok[0], "fz": fz, "pm": ok[1][0], "gm_db": ok[1][1], "f_cross": ok[1][2], "zeros": zeros}
+    return best
+
+
+def tune(cid: str, pm_min: float = 45.0, gm_min: float = 6.0) -> dict:
+    """Search a PID with a double real zero at fz: for each fz on a grid, the largest gain that keeps
+    PM >= 45 deg and GM >= 6 dB at every corner (input range x 10 %..100 % load); keep the pair with
+    the highest worst-case crossover."""
+    pl, fc = plant(cid), f_ctrl(cid)
+    fr = freqs(fc)
+    lins = [linearize(pl, v, rl) for v, rl in corners(cid)]
+    Ps = [[plant_counts(pl, lin, fc, f) for f in fr] for lin in lins]
+    best = search(Ps, fc, pm_min, gm_min)
     if best is None:
         raise RuntimeError(f"{cid}: no stable PID found")
     kr = _pid(best["K"], best["fz"], fc)

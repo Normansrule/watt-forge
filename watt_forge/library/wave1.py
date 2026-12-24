@@ -68,6 +68,7 @@ WAVE = {cid: 1 for cid in SPECS}
 SPECS.update(wave2.SPECS)
 WHY.update(wave2.WHY)
 WAVE.update({cid: 2 for cid in wave2.SPECS})
+HARDWARE_BLOCKED.update(wave2.HARDWARE_BLOCKED)
 SC_SPEC = {"phone-charge-pump-2to1": dict(vin=9.0, pout=25.0, fs=500e3, c_fly=20e-6, r_sw=5e-3)}
 EXISTING = {"solar-12v-mppt": "watt_forge/library/solar_12v.py",
             "flagship-3lfc-48v": "watt_forge/flagship/ (the v0.2 flagship)"}

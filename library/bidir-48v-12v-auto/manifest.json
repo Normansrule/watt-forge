@@ -19,7 +19,8 @@
    "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
   },
   "schematic": {
-   "status": "planned"
+   "status": "planned",
+   "blocked": "Not drawn yet (not blocked): every part is in the KiCad 9 libraries (100 V BSC040N10NS5, HIP2101 with a regulator for its 9-14 V supply from the 11-15 V side). It also needs per-phase current sensing before the boost direction can be controlled, which is the next step."
   },
   "layout": {
    "status": "planned"

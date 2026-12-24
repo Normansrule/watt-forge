@@ -15,6 +15,7 @@ SI, SIC = "ISC030N10NM6", "C3M0015065K"
 
 SPECS = {
     "vrm-4ph-12v-1v":     dict(topology="buck", vin=12.0, vout=1.0, pout=120.0, fs=500e3, device=SI, phases=4),
+    "fuelcell-boost-2ph": dict(topology="boost", vin=220.0, vout=400.0, pout=1500.0, fs=100e3, device=SIC, phases=2),
     "zeta-3v3":           dict(topology="zeta", vin=3.7, vout=3.3, pout=3.0, fs=500e3, device=SI),
     "bidir-48v-12v-auto": dict(topology="buck", vin=48.0, vout=13.0, pout=3000.0, fs=150e3, device=SI, phases=4),
     "series-cap-buck-12v-1v": dict(topology="series_cap_buck", vin=12.0, vout=1.0, pout=30.0, fs=500e3,
@@ -26,6 +27,7 @@ WHY = {
     "fuelcell-boost-2ph": "A vehicle fuel-cell stack (150-300 V here) gives a low, load-dependent voltage and wants a smooth input current; "
                           "two interleaved boost phases halve the input ripple and split the heat. 400 V out "
                           "needs 650 V SiC switches.",
+    "fuelcell-boost-2ph": dict(topology="boost", vin=220.0, vout=400.0, pout=1500.0, fs=100e3, device=SIC, phases=2),
     "zeta-3v3": "A Li-ion cell (2.8-4.2 V) sits both above and below 3.3 V; the zeta steps up or down with a "
                 "non-inverted output, and its output inductor gives continuous output current (low ripple).",
     "bidir-48v-12v-auto": "A mild hybrid moves power both ways between the 48 V and 12 V batteries: a synchronous "
@@ -39,24 +41,46 @@ NOTES = {
     "vrm-4ph-12v-1v": "A digital loop at 200 kHz is far slower than a production processor regulator (which "
                       "crosses over near 100 kHz with an adaptive voltage position); here the slow loop is "
                       "paid for with a large bulk capacitor.",
-    "fuelcell-boost-2ph": "The F280049C control rate is set at 100 kHz; the shared C loop is plain C99 with "
+    "fuelcell-boost-2ph": "A single voltage loop crosses over at only about 130 Hz here (right-half-plane zero "
+                          "and LC resonance near 1 kHz) and trips the over-voltage latch on a fast input ramp, "
+                          "so this entry uses a cascaded loop with an inner average-current loop. "
+                          "The F280049C control rate is set at 100 kHz; the shared C loop is plain C99 with "
                           "int64 sums and has only been compile-checked for Cortex-M, not for the C28x.",
     "bidir-48v-12v-auto": "The loop regulates the 12 V side (buck direction) only; the boost direction, current "
                           "sharing between phases and direction changes are not modelled.",
     "series-cap-buck-12v-1v": "The averaged model keeps the series capacitor as a state, so its self-balancing "
                               "is in the loop; both phases are assumed to have identical inductors.",
 }
+# entries whose loop is cascaded (outer voltage, inner average current): watt_forge/library/cascade.py
+CASCADE = {"fuelcell-boost-2ph"}
 # entries this wave cannot model yet, and why
 DEFERRED = {
-    "fuelcell-boost-2ph": "Designed (2 x 750 W, 220 V to 400 V, 650 V SiC), but the shared voltage-mode loop "
-                          "is too slow for it: the boost's right-half-plane zero and its LC resonance near 1 kHz "
-                          "cap the crossover at about 130 Hz, and a 150 to 300 V input ramp in 1 ms trips the "
-                          "over-voltage latch. Needs an inner average-current loop per phase (the usual control "
-                          "for a high-power boost), which the shared loop does not have yet.",
     "pv-string-boost-sic": "800 V out needs 1200 V SiC switches; data/devices.json holds only 650 V SiC parts. "
                            "Waits for a verified 1200 V SiC device entry.",
     "dickson-bias-15v": "Needs a Dickson charge-multiplier model in watt_forge/switched_cap.py (only the 2:1 "
                         "series-parallel converter is modelled).",
     "ladder-cell-balancer": "Needs a ladder switched-capacitor model in watt_forge/switched_cap.py.",
     "resc-54v-13v5-dcx": "Needs a resonant switched-capacitor model (resonant tank per flying capacitor).",
+}
+
+# boards not drawn yet: why, and what would unblock them
+HARDWARE_BLOCKED = {
+    "zeta-3v3": (
+        "The high-side P-channel switch needs a gate swing of the full cell voltage, and a 2.8-4.2 V "
+        "cell is below the minimum supply of every MOSFET gate driver in the KiCad 9 libraries (4.5 V). "
+        "Recommended change: an integrated buck-boost IC (TI TPS63000 family, in the KiCad library) "
+        "with the RP2040 as supervisor; its component values need its datasheet."),
+    "series-cap-buck-12v-1v": (
+        "The first phase's high-side switch has its source on the series capacitor, which sits at half "
+        "the input while the second phase conducts, so a standard bootstrap half-bridge driver (HIP2101) "
+        "cannot be assumed to refresh its supply; the gate-drive scheme needs a datasheet-backed design "
+        "(TI's integrated series-capacitor buck, TPS54A20, is not in the KiCad 9 libraries)."),
+    "fuelcell-boost-2ph": (
+        "The designed switch, the 650 V SiC C3M0015065K, has no KiCad 9 symbol, so its pinout cannot be "
+        "checked there; and the board generator has no creepage and clearance rules for a 400 V bus yet. "
+        "Needs the C3M0015065K datasheet and high-voltage design rules."),
+    "bidir-48v-12v-auto": (
+        "Not drawn yet (not blocked): every part is in the KiCad 9 libraries (100 V BSC040N10NS5, HIP2101 "
+        "with a regulator for its 9-14 V supply from the 11-15 V side). It also needs per-phase current "
+        "sensing before the boost direction can be controlled, which is the next step."),
 }

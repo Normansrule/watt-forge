@@ -32,5 +32,4 @@ crossover 3137 Hz, phase margin 55 deg, gain margin 6.0 dB. Closed-loop simulati
 -6.0 %, input ramped to 52 V in 1 ms +0.3 %, settles within
 0.02 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The c2000-f280049c hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware.** Not drawn yet (not blocked): every part is in the KiCad 9 libraries (100 V BSC040N10NS5, HIP2101 with a regulator for its 9-14 V supply from the 11-15 V side). It also needs per-phase current sensing before the boost direction can be controlled, which is the next step.

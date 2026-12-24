@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "topology": "boost",
+  "vin": 220.0,
+  "vout": 400.0,
+  "pout": 1500.0,
+  "fs": 100000.0,
+  "device": "C3M0015065K",
+  "phases": 2
+ },
+ "design": {
+  "topology": "boost",
+  "sync": true,
+  "device": "C3M0015065K",
+  "d": 0.450264,
+  "m": 1.81818,
+  "fs": 100000.0,
+  "vin": 220.0,
+  "vout": 400.0,
+  "pout": 1500.0,
+  "iin": 7.13346,
+  "iout": 3.75,
+  "il": 3.56673,
+  "delta_i": 1.07002,
+  "l": 0.00092576,
+  "l2": null,
+  "c_out": 4.22123e-06,
+  "v_switch": 400.0,
+  "losses": {
+   "cond_switch": 0.328371,
+   "coss_hard": 8.52,
+   "overlap": 7.80302,
+   "dead_time": 0.0181903,
+   "reverse_recovery": 17.28,
+   "gate": 0.564,
+   "inductor_dcr": 0.0512679,
+   "inductor_core": 0.108994,
+   "cap_esr": 0.00650338
+  },
+  "total_loss": 34.6803,
+  "eta": 0.955803,
+  "k": 0.8679,
+  "ccm": true,
+  "phases": 2
+ },
+ "notes": [
+  "2 interleaved phases, each designed at 750 W; L and inductor current are per phase, C out is the total (no credit taken for ripple cancellation)."
+ ]
+}

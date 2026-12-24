@@ -8,7 +8,18 @@
   "model": {
    "path": "watt_forge/library/wave1.py::charge_pump",
    "status": "simulated",
-   "note": "2:1 series-parallel at 9 V, 25 W: R_out 26.9 mOhm, intrinsic efficiency 96.7 % ESTIMATE (no gate or Coss loss)"
+   "note": "R_out 26.9 mOhm, intrinsic efficiency 96.7 % ESTIMATE"
+  },
+  "firmware": {
+   "path": "firmware/core/cp_direct.c",
+   "status": "in_progress",
+   "note": "direct-charging current loop over USB PD PPS; no PD stack, no hardware layer"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
   }
  },
  "verification": "unbuilt: model and simulation only"

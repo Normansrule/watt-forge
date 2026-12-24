@@ -327,7 +327,10 @@ def test_hardware_files_carry_every_part_of_circuit_py():
 # ---------------------------------------------------------------- wave 1 control loops
 from watt_forge.library import loop  # noqa: E402
 
-LOOP_IDS = sorted(wave1.SPECS)
+from watt_forge.library import cascade, wave2  # noqa: E402
+
+LOOP_IDS = sorted(set(wave1.SPECS) - wave2.CASCADE)
+CASCADE_IDS = sorted(wave2.CASCADE)
 _TUNED = {}
 
 
@@ -440,8 +443,139 @@ def test_wave1_board_sense_scales_match_the_loop():
         return float(s)
     sch = _common_hw()
     for cid, top, bot, kind in [("auto-led-sepic", "R5", "R6", "div"), ("cuk-low-noise-5v", "R5", "R6", "inv"),
-                                ("neg-rail-12v", "R5", "R6", "inv")]:
+                                ("neg-rail-12v", "R5", "R6", "inv"), ("vrm-4ph-12v-1v", "R5", "R6", "noninv")]:
         parts = {p[0]: p for p in sch.load(ROOT / "library" / cid / "hardware").PARTS}
         a, b = val(parts[top][2]), val(parts[bot][2])
-        fs = 3.3 * (a + b) / b if kind == "div" else 3.3 * a / b
+        fs = {"div": 3.3 * (a + b) / b, "inv": 3.3 * a / b, "noninv": 3.3 / (1 + a / b)}[kind]
         assert fs == pytest.approx(loop.plant(cid).fs_y, rel=0.012), cid
+
+
+# ---------------------------------------------------------------- cascaded loops (outer voltage, inner current)
+_CASC = {}
+
+
+def _casc(cid):
+    if cid not in _CASC:
+        t = cascade.tune(cid)
+        _CASC[cid] = (t, cascade.config(cid, t))
+    return _CASC[cid]
+
+
+@pytest.mark.parametrize("cid", CASCADE_IDS)
+def test_cascade_margins(cid):
+    t, _ = _casc(cid)
+    for k in ("inner", "outer"):
+        assert t[k]["pm"] >= 44.5 and t[k]["gm_db"] >= 5.9, (k, t[k])
+    assert t["inner"]["f_cross"] > t["outer"]["f_cross"]     # the inner loop is the faster one
+
+
+@pytest.mark.parametrize("cid", CASCADE_IDS)
+def test_cascade_closed_loop_simulation(cid):
+    _, cfg = _casc(cid)
+    m = loop.metrics(cascade.simulate(cid, cfg))
+    assert not m["fault"]
+    assert abs(m["final_err_pct"]) < 0.5
+    assert m["startup_overshoot_pct"] < 2.0
+    assert m["load_step_dip_pct"] > -8.0
+    assert m["line_ramp_peak_pct"] < 12.0
+
+
+@pytest.mark.parametrize("cid", CASCADE_IDS)
+def test_cascade_beats_the_voltage_loop_on_the_line_ramp(cid):
+    """The reason for the cascade: the single voltage loop trips its latch on the input ramp."""
+    m = loop.metrics(loop.simulate(cid, loop.config(cid)))
+    assert m["fault"]
+
+
+@pytest.mark.parametrize("cid", CASCADE_IDS)
+def test_cascade_config_header_is_fresh(cid):
+    t, cfg = _casc(cid)
+    assert (ROOT / "library" / cid / "firmware" / "wf_config.h").read_text() == cascade.c_header(cid, cfg, t)
+
+
+def test_cascade_current_latch():
+    o = loop.LoopCfg(k0=4096, k1=0, k2=0, ref=2000, ref_step=2000, duty_min=0, duty_max=20000, ovp=2300)
+    cfg = cascade.CascadeCfg(o, cascade.CurCfg(k0=4096, k1=0, k2=0, duty_min=100, duty_max=30000, ocp=3000))
+    st = cascade.CascadeState()
+    assert cascade.step(cfg, st, 1000, 100) > 0
+    assert cascade.step(cfg, st, 1000, 3100) == 0 and st.fault and cascade.step(cfg, st, 1000, 0) == 0
+
+
+@pytest.mark.parametrize("cid", CASCADE_IDS)
+def test_cascade_c_matches_python(cid, tmp_path):
+    import random
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    src = ROOT / "library/common/firmware"
+    exe = tmp_path / "wf_cascade_host"
+    subprocess.run(["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-Wconversion", f"-I{src}", "-o", str(exe),
+                    str(src / "wf_cascade.c"), str(src / "wf_loop.c"), str(src / "host/wf_cascade_host.c")], check=True)
+    _, cfg = _casc(cid)
+    rng = random.Random(cid)
+    meas = cascade.simulate(cid, cfg, t_end=0.025)["meas"][:3000]
+    meas += [(rng.randint(0, 4095), rng.randint(0, 3000)) for _ in range(500)]
+    st = cascade.CascadeState()
+    want = []
+    for mv, mi in meas:
+        d = cascade.step(cfg, st, mv, mi)
+        want.append(f"{d} {st.fault}")
+    o, i = cfg.outer, cfg.inner
+    args = [str(v) for v in (o.k0, o.k1, o.k2, o.ref, o.ref_step, o.duty_min, o.duty_max, o.ovp,
+                             i.k0, i.k1, i.k2, i.duty_min, i.duty_max, i.ocp)]
+    r = subprocess.run([str(exe), *args], input="".join(f"{a} {b}\n" for a, b in meas), capture_output=True, text=True)
+    assert r.stdout.split("\n")[:-1] == want
+
+
+# ---------------------------------------------------------------- 2:1 charge pump, direct charging
+from watt_forge.library import cp_direct  # noqa: E402
+
+
+def test_cp_direct_charges_in_cc_then_hands_off():
+    c = cp_direct.Cfg()
+    r = cp_direct.simulate(c)
+    tr = r["trace"]
+    assert r["mode"] == cp_direct.DONE and r["soc"] > 0.85
+    cc = [x for x in tr if x[4] == cp_direct.CC and x[0] > 5]
+    assert all(abs(x[2] - c.i_set_ma) < 150 for x in cc)                 # within about one PPS step
+    assert max(x[1] for x in tr) < c.v_cv_mv + 20 < c.ovp_mv
+    assert all(x[3] % cp_direct.PPS_STEP_MV == 0 for x in tr)
+
+
+def test_cp_direct_latches():
+    c = cp_direct.Cfg()
+    st = cp_direct.State()
+    assert cp_direct.step(c, st, 3700, 0) > 0
+    assert cp_direct.step(c, st, 3700, c.ocp_ma + 1) == 0 and st.mode == cp_direct.FAULT
+    assert cp_direct.step(c, st, 3700, 0) == 0
+    st = cp_direct.State()
+    cp_direct.step(c, st, 3700, 0)
+    assert cp_direct.step(c, st, c.ovp_mv + 1, 0) == 0 and st.mode == cp_direct.FAULT
+
+
+def test_cp_direct_config_header_is_fresh():
+    p = ROOT / "library/phone-charge-pump-2to1/firmware/cp_config.h"
+    assert p.read_text() == cp_direct.c_header()
+
+
+def test_cp_direct_c_matches_python(tmp_path):
+    import random
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    src = ROOT / "library/phone-charge-pump-2to1/firmware"
+    exe = tmp_path / "cp_host"
+    subprocess.run(["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-Wconversion", f"-I{src / 'core'}", "-o", str(exe),
+                    str(src / "core/cp_direct.c"), str(src / "host/cp_host.c")], check=True)
+    c = cp_direct.Cfg()
+    rng = random.Random(7)
+    runs = [[(x[1], x[2]) for x in cp_direct.simulate(c)["trace"]][:4000],
+            [(rng.randint(3000, 4400), rng.randint(-500, 7000)) for _ in range(300)],
+            [(rng.randint(3500, 4300), rng.randint(0, 6000)) for _ in range(300)]]
+    args = [str(getattr(c, k)) for k in c.__dataclass_fields__]
+    for meas in runs:
+        st = cp_direct.State()
+        want = []
+        for v, i in meas:
+            want.append(f"{cp_direct.step(c, st, v, i)} {st.mode}")
+        r = subprocess.run([str(exe), *args], input="".join(f"{v} {i}\n" for v, i in meas),
+                           capture_output=True, text=True)
+        assert r.stdout.split("\n")[:-1] == want

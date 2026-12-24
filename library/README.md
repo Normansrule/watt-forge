@@ -21,7 +21,8 @@ library/<id>/
     core/              portable integer C (no hardware calls): control law, MPPT, protection
     hal/<mcu>/         thin port per microcontroller: PWM, ADC, timers, interrupts
     host/              host harness for the C-versus-Python parity test
-common/firmware/       the shared integer output loop (wf_loop.c, port of watt_forge/library/loop.py);
+common/firmware/       the shared integer output loop (wf_loop.c, port of watt_forge/library/loop.py) and the
+                       cascaded voltage/current loop (wf_cascade.c, port of watt_forge/library/cascade.py);
                        wave 1 entries carry only their generated constants, firmware/wf_config.h
 ```
 
@@ -52,10 +53,10 @@ step (`watt_forge/library/solar_12v.py::po_step`) is deliberately left for the a
 
 ## Wave 2 (started)
 
-`watt_forge/library/wave2.py` adds four entries on the wave 1 machinery (designer, open-loop
+`watt_forge/library/wave2.py` adds five entries on the wave 1 machinery (designer, open-loop
 ngspice netlist, averaged model, tuned shared loop): `vrm-4ph-12v-1v` and `bidir-48v-12v-auto`
-(interleaved bucks), `zeta-3v3` and `series-cap-buck-12v-1v`. Five more are deferred, each with its
-reason in its manifest: `fuelcell-boost-2ph` (needs an inner current loop), `pv-string-boost-sic`
+(interleaved bucks), `zeta-3v3` and `series-cap-buck-12v-1v`. `fuelcell-boost-2ph` uses the
+cascaded loop. Four are deferred, each with its reason in its manifest: `pv-string-boost-sic`
 (no 1200 V SiC device in data/devices.json), and the switched-capacitor `dickson-bias-15v`,
 `ladder-cell-balancer` and `resc-54v-13v5-dcx` (need new models). Entries that need the transformer
 model wait for it.

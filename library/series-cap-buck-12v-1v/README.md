@@ -32,5 +32,4 @@ crossover 6913 Hz, phase margin 64 deg, gain margin 6.0 dB. Closed-loop simulati
 -5.1 %, input ramped to 13.2 V in 1 ms +0.2 %, settles within
 0.00 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The stm32g474 hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware: blocked.** The first phase's high-side switch has its source on the series capacitor, which sits at half the input while the second phase conducts, so a standard bootstrap half-bridge driver (HIP2101) cannot be assumed to refresh its supply; the gate-drive scheme needs a datasheet-backed design (TI's integrated series-capacitor buck, TPS54A20, is not in the KiCad 9 libraries).

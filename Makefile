@@ -60,6 +60,7 @@ check-generated:    ## fail if committed generated files are stale
 firmware:           ## cross-compile the converter library firmware (needs arm-none-eabi-gcc)
 	$(MAKE) -C library/solar-12v-mppt/firmware
 	$(MAKE) -C library/common/firmware
+	$(MAKE) -C library/phone-charge-pump-2to1/firmware
 
 zip:                ## repository ZIP without caches (what the publish script expects)
 	$(PY) scripts/make_zip.py

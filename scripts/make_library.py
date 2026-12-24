@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from watt_forge import pv
-from watt_forge.library import catalog, loop, solar_12v as s12, wave1, wave2
+from watt_forge.library import cascade, catalog, cp_direct, loop, solar_12v as s12, wave1, wave2
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
@@ -57,24 +57,43 @@ def two_level(cid):
     write(folder / "design.json", json.dumps(_r({"spec": s, "design": {k: v for k, v in d.items() if k != "notes"},
                                                   "notes": d["notes"]}), indent=1) + "\n")
     write(folder / "sim" / f"{cid}.cir", wave1.spice_netlist(cid))
-    t = loop.tune(cid)
-    cfg = loop.config(cid, t)
     pl = loop.plant(cid)
-    m = loop.metrics(loop.simulate(cid, cfg))
+    if cid in wave2.CASCADE:
+        t = cascade.tune(cid)
+        cfg = cascade.config(cid, t)
+        m = loop.metrics(cascade.simulate(cid, cfg))
+    else:
+        t = loop.tune(cid)
+        cfg = loop.config(cid, t)
+        m = loop.metrics(loop.simulate(cid, cfg))
     b = loop.bulk_cap(cid)
-    write(folder / "firmware" / "wf_config.h", loop.c_header(cid, cfg, t))
+    write(folder / "firmware" / "wf_config.h",
+          cascade.c_header(cid, cfg, t) if cid in wave2.CASCADE else loop.c_header(cid, cfg, t))
     damper = (f"An RC damper on the output, {_farad(b['c'])} in series with {_ohm(b['esr'])} "
               f"(a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC "
               f"resonance and carries the load step; the ceramic output capacitor above is sized for "
               f"ripple only. " if b["c"] else
               "The LED string's own slope resistance damps the output filter, so no damper is added. ")
-    control = (f"""**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
-at {loop.f_ctrl(cid) / 1e3:g} kHz on the {'LED current' if pl.unit == 'A' else 'output voltage'}, soft start over 5 ms, latch-off above 115 %
-of target. {damper}Tuned on the averaged model across the input range and 10-100 % load: worst-case
-crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t['gm_db']:.1f} dB. Closed-loop simulation
+    sim_text = (f"""Closed-loop simulation
 (averaged model, 12-bit measurement): start-up overshoot {m['startup_overshoot_pct']:.1f} %, 50 to 100 % load step
 {m['load_step_dip_pct']:.1f} %, input ramped to {max(v for v, _ in loop.corners(cid)):g} V in 1 ms {m['line_ramp_peak_pct']:+.1f} %, settles within
-{abs(m['final_err_pct']):.2f} % of target. Peak current limit is not modelled and must be in hardware.
+{abs(m['final_err_pct']):.2f} % of target.""")
+    if cid in wave2.CASCADE:
+        ti, to = t["inner"], t["outer"]
+        control = (f"""**Control** (`firmware/wf_config.h`, shared cascaded loop `library/common/firmware/wf_cascade.c`,
+port of `watt_forge/library/cascade.py`). At {loop.f_ctrl(cid) / 1e3:g} kHz: an outer voltage loop (soft start over
+5 ms, latch-off above 115 % of target) sets the reference of an inner loop on the total inductor current,
+which sets the duty; latch-off above {1.25 * cascade.i_max(cid):.3g} A. {damper}Tuned on the averaged model across the
+input range and 10-100 % load: inner loop crossover {ti['f_cross']:.0f} Hz, phase margin {ti['pm']:.0f} deg, gain margin
+{ti['gm_db']:.1f} dB; outer loop crossover {to['f_cross']:.0f} Hz, phase margin {to['pm']:.0f} deg, gain margin {to['gm_db']:.1f} dB.
+{sim_text} Current sharing between the phases is not modelled; each phase still needs its own
+cycle-by-cycle current limit in hardware.
+""")
+    else:
+        control = (f"""**Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
+at {loop.f_ctrl(cid) / 1e3:g} kHz on the {'LED current' if pl.unit == 'A' else 'output voltage'}, soft start over 5 ms, latch-off above 115 %
+of target. {damper}Tuned on the averaged model across the input range and 10-100 % load: worst-case
+crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t['gm_db']:.1f} dB. {sim_text} Peak current limit is not modelled and must be in hardware.
 """)
     dev_note = (" The only silicon MOSFET in data/devices.json is a 100 V part; at this voltage and power its gate "
                 "charge and output capacitance dominate, so this efficiency is pessimistic.") if s["device"] == wave1.SI else ""
@@ -84,7 +103,7 @@ crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t[
 `hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
 
 **Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), and an engineer's pass over
-the auto-placed layout.""" if has_hw else (f"""**Hardware: blocked.** {wave1.HARDWARE_BLOCKED[cid]}""" if cid in wave1.HARDWARE_BLOCKED
+the auto-placed layout.""" if has_hw else (f"""**Hardware{'' if wave1.HARDWARE_BLOCKED[cid].startswith('Not drawn') else ': blocked'}.** {wave1.HARDWARE_BLOCKED[cid]}""" if cid in wave1.HARDWARE_BLOCKED
     else f"""**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), schematic and layout,
 following solar-12v-mppt."""))
     write(folder / "README.md", f"""# {cid}: {e['name']}
@@ -142,6 +161,59 @@ def pointer(cid, model, note):
         "verification": "unbuilt: model and simulation only"}, indent=1) + "\n")
 
 
+def charge_pump_entry():
+    cid = "phone-charge-pump-2to1"
+    e = catalog.by_id(cid)
+    cp = wave1.charge_pump()
+    c = cp_direct.Cfg()
+    r = cp_direct.simulate(c)
+    tr = r["trace"]
+    cc = [x for x in tr if x[4] == cp_direct.CC and x[0] > 5]
+    folder = LIB / cid
+    write(folder / "firmware" / "cp_config.h", cp_direct.c_header(c))
+    write(folder / "README.md", f"""# {cid}: {e['name']}
+
+REFERENCE ONLY. A design and simulation aid, not a build-and-energize guide (see SAFETY.md).
+Unbuilt. Generated by scripts/make_library.py from library/catalog.json, watt_forge/library/wave1.py
+(`charge_pump`) and watt_forge/library/cp_direct.py.
+
+**Application.** {e['application']}. Range: {_v(e['vin_v'])} in, {_v(e['vout_v'])} out, {e['pout_w']:g} W.
+
+**Why this topology.** A phone battery charged at 5 A through a USB-C cable would lose too much in the
+cable; a 2:1 charge pump lets the cable carry half the current at twice the voltage, and with no
+inductor it stays small and efficient. It cannot regulate, so the adapter does.
+
+**Model** (`watt_forge/switched_cap.py`, Seeman and Sanders 2008): 2:1 series-parallel at 9 V, 25 W,
+500 kHz, 20 uF flying capacitance, 5 mOhm per switch: R_out {cp['r_out'] * 1e3:.1f} mOhm, intrinsic efficiency
+{cp['eta_intrinsic'] * 100:.1f} % ESTIMATE (charge redistribution and conduction only; no gate, output-capacitance
+or controller loss).
+
+**Control** (`firmware/core/cp_direct.c`, port of `watt_forge/library/cp_direct.py`; constants in
+`firmware/cp_config.h`). The charge pump runs at a fixed 50 % duty. At 10 Hz the STM32G474 steps the
+USB PD programmable supply (PPS) request in 20 mV steps to hold the battery current at {c.i_set_ma} mA, backs
+the current off above {c.v_cv_mv} mV on the battery terminal, and hands off to the phone's main charger
+below {c.i_handoff_ma} mA. It latches off above {c.ovp_mv} mV or {c.ocp_ma} mA, or if the request leaves
+{c.v_req_min_mv}-{c.v_req_max_mv} mV. Simulated on an ILLUSTRATIVE plant (4 Ah cell, 60 mOhm internal
+resistance, linear open-circuit voltage, 100 mOhm cable, 20 ms adapter settling): from 20 % charge,
+constant current holds {min(x[2] for x in cc)}-{max(x[2] for x in cc)} mA (one PPS step is about 90 mA), the terminal
+voltage peaks at {max(x[1] for x in tr)} mV, and the hand-off comes after {len(tr) / 600:.0f} minutes at {r['soc'] * 100:.0f} % charge.
+The voltage limits are TYPICAL Li-ion values: take the real ones from the cell maker's datasheet.
+
+**Still to do.** The USB PD protocol stack (PPS requests and keep-alive), temperature limits, the charge
+pump's start-up (flying-capacitor pre-balance), a charge-pump IC choice, schematic and layout.
+""")
+    write(folder / "manifest.json", json.dumps({
+        "id": cid, "topology": e["topology"], "application": e["application"], "mcu": e["mcu"],
+        "model": "watt_forge/library/wave1.py::charge_pump",
+        "artifacts": {"model": {"path": "watt_forge/library/wave1.py::charge_pump", "status": "simulated",
+                                "note": f"R_out {cp['r_out'] * 1e3:.1f} mOhm, intrinsic efficiency "
+                                        f"{cp['eta_intrinsic'] * 100:.1f} % ESTIMATE"},
+                      "firmware": {"path": "firmware/core/cp_direct.c", "status": "in_progress",
+                                   "note": "direct-charging current loop over USB PD PPS; no PD stack, no hardware layer"},
+                      "schematic": {"status": "planned"}, "layout": {"status": "planned"}},
+        "verification": "unbuilt: model and simulation only"}, indent=1) + "\n")
+
+
 def deferred(cid, why):
     e = catalog.by_id(cid)
     write(LIB / cid / "manifest.json", json.dumps({
@@ -155,10 +227,7 @@ def main():
     solar()
     for cid in wave1.SPECS:
         two_level(cid)
-    cp = wave1.charge_pump()
-    pointer("phone-charge-pump-2to1", "watt_forge/library/wave1.py::charge_pump",
-            f"2:1 series-parallel at 9 V, 25 W: R_out {cp['r_out'] * 1e3:.1f} mOhm, "
-            f"intrinsic efficiency {cp['eta_intrinsic'] * 100:.1f} % ESTIMATE (no gate or Coss loss)")
+    charge_pump_entry()
     for cid, why in wave2.DEFERRED.items():
         deferred(cid, why)
     pointer("flagship-3lfc-48v", "watt_forge/flagship/",

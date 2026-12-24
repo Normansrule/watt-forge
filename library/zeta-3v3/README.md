@@ -33,5 +33,4 @@ crossover 3344 Hz, phase margin 48 deg, gain margin 6.0 dB. Closed-loop simulati
 -3.7 %, input ramped to 4.2 V in 1 ms +0.9 %, settles within
 0.01 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware: blocked.** The high-side P-channel switch needs a gate swing of the full cell voltage, and a 2.8-4.2 V cell is below the minimum supply of every MOSFET gate driver in the KiCad 9 libraries (4.5 V). Recommended change: an integrated buck-boost IC (TI TPS63000 family, in the KiCad library) with the RP2040 as supervisor; its component values need its datasheet.
