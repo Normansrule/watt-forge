@@ -396,3 +396,50 @@ def test_loop_c_matches_python(cid, tmp_path):
     args = [str(v) for v in (cfg.k0, cfg.k1, cfg.k2, cfg.ref, cfg.ref_step, cfg.duty_min, cfg.duty_max, cfg.ovp)]
     r = subprocess.run([str(exe), *args], input="\n".join(map(str, meas)) + "\n", capture_output=True, text=True)
     assert r.stdout.split("\n")[:-1] == want
+
+
+# ---------------------------------------------------------------- wave 1 boards
+WAVE1_BOARDS = sorted(p.parent.parent.name for p in (ROOT / "library").glob("*/hardware/circuit.py")
+                      if p.parent.parent.name != "solar-12v-mppt")
+
+
+def _common_hw():
+    import importlib.util
+    import sys
+    sys.path.insert(0, str(ROOT / "library/common/hardware"))
+    spec = importlib.util.spec_from_file_location("wf_schematic", ROOT / "library/common/hardware/schematic.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.mark.parametrize("cid", WAVE1_BOARDS)
+def test_wave1_board_files_carry_every_part(cid):
+    sch = _common_hw()
+    hw = ROOT / "library" / cid / "hardware"
+    circuit = sch.load(hw)
+    want = {p[0] for p in circuit.PARTS}
+    assert len(want) == len(circuit.PARTS)                       # no duplicate references
+    assert want <= _refs((hw / f"{cid}.kicad_sch").read_text())
+    assert want == _refs((hw / f"{cid}.kicad_pcb").read_text()) - {""}
+    assert (hw / "BOM.csv").read_text() == sch.bom_csv(circuit.PARTS)
+    m = json.loads((ROOT / "library" / cid / "manifest.json").read_text())
+    assert m["artifacts"]["layout"]["status"] == "drawn"
+
+
+def test_wave1_board_sense_scales_match_the_loop():
+    """The divider or amplifier on each board must give the full scale loop.py assumes (within 1.2 %)."""
+    def val(s):
+        s = s.split()[0]
+        for k, mult in (("k", 1e3), ("R", 1.0)):
+            if k in s:
+                a, b = s.split(k)
+                return float(f"{a or 0}.{b or 0}") * mult
+        return float(s)
+    sch = _common_hw()
+    for cid, top, bot, kind in [("auto-led-sepic", "R5", "R6", "div"), ("cuk-low-noise-5v", "R5", "R6", "inv"),
+                                ("neg-rail-12v", "R5", "R6", "inv")]:
+        parts = {p[0]: p for p in sch.load(ROOT / "library" / cid / "hardware").PARTS}
+        a, b = val(parts[top][2]), val(parts[bot][2])
+        fs = 3.3 * (a + b) / b if kind == "div" else 3.3 * a / b
+        assert fs == pytest.approx(loop.plant(cid).fs_y, rel=0.012), cid

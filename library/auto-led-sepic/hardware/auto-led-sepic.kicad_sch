@@ -1,0 +1,3486 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "14bc3439-a2c6-5197-a144-765aecd04d9c")
+  (paper A3)
+  (title_block
+    (title "auto-led-sepic: 6-18 V car supply to 12 V, SEPIC")
+    (rev "0.1 (unbuilt)")
+    (comment 1 "Power Efficiency Studio converter library")
+  )
+  (lib_symbols
+    (symbol "Connector:Screw_Terminal_01x02"
+      (pin_names (offset 1.016) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "Screw_Terminal_01x02"
+        (at 0 -5.08 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "screw terminal"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "TerminalBlock*:*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "Screw_Terminal_01x02_1_1"
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke (width 0.254) (type default))
+          (fill (type background))
+        )
+        (polyline
+          (pts (xy -0.5334 0.3302) (xy 0.3302 -0.508))
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -0.5334 -2.2098) (xy 0.3302 -3.048))
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -0.3556 0.508) (xy 0.508 -0.3302))
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -0.3556 -2.032) (xy 0.508 -2.8702))
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (circle
+          (center 0 0)
+          (radius 0.635)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (circle
+          (center 0 -2.54)
+          (radius 0.635)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Connector_Generic:Conn_02x03_Odd_Even"
+      (pin_names (offset 1.016) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 1.27 5.08 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "Conn_02x03_Odd_Even"
+        (at 1.27 -5.08 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "Connector*:*_2x??_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "Conn_02x03_Odd_Even_1_1"
+        (rectangle
+          (start -1.27 3.81)
+          (end 3.81 -3.81)
+          (stroke (width 0.254) (type default))
+          (fill (type background))
+        )
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start 3.81 2.667)
+          (end 2.54 2.413)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start 3.81 0.127)
+          (end 2.54 -0.127)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start 3.81 -2.413)
+          (end 2.54 -2.667)
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "3"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_5"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "5"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 7.62 2.54 180)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 7.62 0 180)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "4"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 7.62 -2.54 180)
+          (length 3.81)
+          (name "Pin_6"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "6"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Device:C"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "C_0_1"
+        (polyline
+          (pts (xy -2.032 0.762) (xy 2.032 0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Device:C_Polarized"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -1.778 2.286) (xy -0.762 2.286))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy -1.27 2.794) (xy -1.27 1.778))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke (width 0) (type default))
+          (fill (type outline))
+        )
+      )
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Device:L"
+      (pin_numbers (hide yes))
+      (pin_names (offset 1.016) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "L"
+        (at -1.27 0 90)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "L"
+        (at 1.905 0 90)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Inductor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "inductor choke coil reactor magnetic"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "L_0_1"
+        (arc
+          (start 0 2.54)
+          (mid 0.6323 1.905)
+          (end 0 1.27)
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (arc
+          (start 0 1.27)
+          (mid 0.6323 0.635)
+          (end 0 0)
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (arc
+          (start 0 0)
+          (mid 0.6323 -0.635)
+          (end 0 -1.27)
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (arc
+          (start 0 -1.27)
+          (mid 0.6323 -1.905)
+          (end 0 -2.54)
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "L_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Transistor_FET:BSC028N06LS3"
+      (pin_names (offset 0) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 5.08 1.905 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Value" "BSC028N06LS3"
+        (at 5.08 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+        (at 5.08 -1.905 0)
+        (effects
+          (font (size 1.27 1.27) (italic yes))
+          (justify left)
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BSC028N06LS3-DS-v02_02-en.pdf?fileId=db3a30431ddc9372011ebafa4c607f8c"
+        (at 5.08 -3.81 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+          (hide yes)
+        )
+      )
+      (property "Description" "100A Id, 60V Vds, OptiMOS N-Channel Power MOSFET, 2.8mOhm Ron, Qg (typ) 31.0nC, PG-TDSON-8"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "OptiMOS Power MOSFET N-MOS"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "BSC028N06LS3_0_1"
+        (polyline
+          (pts (xy 0.254 1.905) (xy 0.254 -1.905))
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 0.254 0) (xy -2.54 0))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 0.762 2.286) (xy 0.762 1.27))
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 0.762 0.508) (xy 0.762 -0.508))
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 0.762 -1.27) (xy 0.762 -2.286))
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 0.762 -1.778)
+            (xy 3.302 -1.778)
+            (xy 3.302 1.778)
+            (xy 0.762 1.778)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 1.016 0)
+            (xy 2.032 0.381)
+            (xy 2.032 -0.381)
+            (xy 1.016 0)
+          )
+          (stroke (width 0) (type default))
+          (fill (type outline))
+        )
+        (circle
+          (center 1.651 0)
+          (radius 2.794)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 2.54 2.54) (xy 2.54 1.778))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (circle
+          (center 2.54 1.778)
+          (radius 0.254)
+          (stroke (width 0) (type default))
+          (fill (type outline))
+        )
+        (circle
+          (center 2.54 -1.778)
+          (radius 0.254)
+          (stroke (width 0) (type default))
+          (fill (type outline))
+        )
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 2.54 0)
+            (xy 0.762 0)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 2.794 0.508)
+            (xy 2.921 0.381)
+            (xy 3.683 0.381)
+            (xy 3.81 0.254)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 3.302 0.381)
+            (xy 2.921 -0.254)
+            (xy 3.683 -0.254)
+            (xy 3.302 0.381)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "BSC028N06LS3_1_1"
+        (pin input line
+          (at -5.08 0 0)
+          (length 5.08)
+          (name "G"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "4"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "D"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "5"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (hide yes)
+          (name "S"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (hide yes)
+          (name "S"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "3"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+      (property "ki_fp_filters" "TDSON*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+    )
+    (symbol "Driver_FET:UCC27511ADBV"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 5.08 6.35 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "UCC27511ADBV"
+        (at 8.89 -6.35 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+        (at 0 -12.065 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27511a.pdf"
+        (at 0 19.05 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Single-Channel High-Speed Low-Side Gate Driver With 4-A Peak Source and 8-A Peak Sink, SOT-23-6"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "single channel low side gate drive dual input split output"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "UCC27511ADBV_0_1"
+        (rectangle
+          (start -7.62 5.08)
+          (end 7.62 -5.08)
+          (stroke (width 0.254) (type default))
+          (fill (type background))
+        )
+      )
+      (symbol "UCC27511ADBV_1_1"
+        (pin input line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (name "IN+"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "6"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin input line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (name "IN-"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "5"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin power_in line
+          (at 0 7.62 270)
+          (length 2.54)
+          (name "V_{DD}"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "4"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin output line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (name "OUTH"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin output line
+          (at 10.16 -2.54 180)
+          (length 2.54)
+          (name "OUTL"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "3"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Device:R"
+      (pin_numbers (hide yes))
+      (pin_names (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "Device:D_Schottky"
+      (pin_numbers (hide yes))
+      (pin_names (offset 1.016) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Value" "D_Schottky"
+        (at 0 -2.54 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Schottky diode"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "diode Schottky"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "D_Schottky_0_1"
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635)
+          )
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27)
+          )
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts (xy 1.27 0) (xy -1.27 0))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "D_Schottky_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "power:PWR_FLAG"
+      (power)
+      (pin_numbers (hide yes))
+      (pin_names (offset 0) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG"
+        (at 0 1.905 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Value" "PWR_FLAG"
+        (at 0 3.81 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "Description" "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "flag power"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          (hide yes)
+        )
+      )
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.016 1.905)
+            (xy 0 2.54)
+            (xy 1.016 1.905)
+            (xy 0 1.27)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+      (embedded_fonts no)
+    )
+  )
+  (text "auto-led-sepic power board. REFERENCE ONLY, unbuilt: a design and simulation aid, not a build-and-energize guide. Generated from circuit.py; every pin carries its net label."
+    (at 30.48 15.24 0)
+    (effects
+      (font (size 1.5 1.5))
+      (justify left)
+    )
+    (uuid "9cefe019-3620-5c58-b212-3a6a87d8787f")
+  )
+  (wire
+    (pts (xy 20.32 35.56) (xy 17.78 35.56))
+    (stroke (width 0) (type default))
+    (uuid "2505fbeb-4bec-55bf-a663-3be0e1d4b675")
+  )
+  (label "VIN"
+    (at 17.78 35.56 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "43e5ee07-2d57-5dd9-bb2c-552b8cbef943")
+  )
+  (wire
+    (pts (xy 20.32 38.1) (xy 17.78 38.1))
+    (stroke (width 0) (type default))
+    (uuid "4e30e867-5b2b-5500-8e29-960b9b77cd6f")
+  )
+  (label "GND"
+    (at 17.78 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "c2a1813a-fc93-5cc6-837d-9438c817c154")
+  )
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x02")
+    (at 25.4 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3000ff58-b188-5968-9744-45c41a701dcb")
+    (property "Reference" "J1"
+      (at 27.94 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "12V IN"
+      (at 27.94 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (at 25.4 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 25.4 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "a67f1bee-5123-528c-b3b2-624e1943669e"))
+    (pin "2" (uuid "d37dc988-a3e3-5f1d-b859-52bae4070bac"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "J1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 58.42 35.56) (xy 55.88 35.56))
+    (stroke (width 0) (type default))
+    (uuid "d05464d3-7c27-5e6d-814c-646603a13eb4")
+  )
+  (label "VOUT"
+    (at 55.88 35.56 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "70097a24-a666-5b58-9ba2-c01c4ac2ff91")
+  )
+  (wire
+    (pts (xy 58.42 38.1) (xy 55.88 38.1))
+    (stroke (width 0) (type default))
+    (uuid "197d42de-7712-5c3d-a4cf-d15a20a9c1f4")
+  )
+  (label "GND"
+    (at 55.88 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "598c8fb7-650f-5e56-8789-57f8daaa5983")
+  )
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x02")
+    (at 63.5 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "deb78df9-bde2-5e15-b5b7-e5f40b9a6801")
+    (property "Reference" "J2"
+      (at 66.04 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "12V OUT"
+      (at 66.04 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (at 63.5 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 63.5 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "62caccc8-f87b-58a8-a2b9-bc5e82fef824"))
+    (pin "2" (uuid "dfbe04d0-20b3-5bc1-a72d-12398e4cc48d"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "J2")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 96.52 33.02) (xy 93.98 33.02))
+    (stroke (width 0) (type default))
+    (uuid "78c7e094-c41d-5858-acdf-7d02d4a7d443")
+  )
+  (label "+3V3"
+    (at 93.98 33.02 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "81772ceb-deb8-5b02-810a-18dc47ec0dac")
+  )
+  (wire
+    (pts (xy 96.52 35.56) (xy 93.98 35.56))
+    (stroke (width 0) (type default))
+    (uuid "c507897e-e35e-5645-a252-cb38b13fdeab")
+  )
+  (label "PWM"
+    (at 93.98 35.56 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "ee361c2d-fd02-5bd0-8cff-b5ecc4dc57e8")
+  )
+  (wire
+    (pts (xy 96.52 38.1) (xy 93.98 38.1))
+    (stroke (width 0) (type default))
+    (uuid "d9264724-4a99-5cff-b930-df5fd72739b7")
+  )
+  (label "VIN_SENSE"
+    (at 93.98 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "b2703aec-dd38-51e3-90f6-04fbfdbd1c94")
+  )
+  (wire
+    (pts (xy 109.22 33.02) (xy 111.76 33.02))
+    (stroke (width 0) (type default))
+    (uuid "40ad5772-85bf-53b3-b0b3-1a346317e27d")
+  )
+  (label "GND"
+    (at 111.76 33.02 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "cd57ab22-02d9-5073-9c60-1364cfaed5a8")
+  )
+  (wire
+    (pts (xy 109.22 35.56) (xy 111.76 35.56))
+    (stroke (width 0) (type default))
+    (uuid "994a8ebf-50a8-508d-b240-a1169ad46af8")
+  )
+  (label "VOUT_SENSE"
+    (at 111.76 35.56 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "b791b294-eb90-5490-b83e-03f9775e3b63")
+  )
+  (wire
+    (pts (xy 109.22 38.1) (xy 111.76 38.1))
+    (stroke (width 0) (type default))
+    (uuid "c4d81b4a-bb9b-5b37-83a6-be4b648fbc99")
+  )
+  (label "GND"
+    (at 111.76 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "0e072e1a-ec80-539b-afdb-9df86b095b9b")
+  )
+  (symbol
+    (lib_id "Connector_Generic:Conn_02x03_Odd_Even")
+    (at 101.6 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "14686cf5-def1-5283-ad11-e4a1850389aa")
+    (property "Reference" "J3"
+      (at 104.14 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "TO MCU"
+      (at 104.14 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
+      (at 101.6 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 101.6 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "242e4f66-c907-586b-a0d4-a80ae1b3cb80"))
+    (pin "3" (uuid "3365ddb2-cb3e-567d-9cef-a1393c09215c"))
+    (pin "5" (uuid "11b4efbc-7d0a-560b-bc81-1e2c96b35b18"))
+    (pin "2" (uuid "09b28773-bd74-5cfb-b721-869e83211c80"))
+    (pin "4" (uuid "812b6533-f675-5389-9257-eb231611cd60"))
+    (pin "6" (uuid "3d9d7619-f072-510a-a821-c9b140e502d6"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "J3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 139.7 31.75) (xy 139.7 29.21))
+    (stroke (width 0) (type default))
+    (uuid "572c9bd5-b46c-5bed-a037-8d7ebf4ce96b")
+  )
+  (label "VIN"
+    (at 139.7 29.21 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "da1be3f9-6719-5d9f-a591-b3e1dd8e138c")
+  )
+  (wire
+    (pts (xy 139.7 39.37) (xy 139.7 41.91))
+    (stroke (width 0) (type default))
+    (uuid "64fefd74-bf7d-52df-96e4-33d7334b524a")
+  )
+  (label "GND"
+    (at 139.7 41.91 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "828c7918-e138-5f1e-8a38-70b188579a43")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 139.7 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1412bdc6-68ba-561a-9d67-5e6a9358a92d")
+    (property "Reference" "C1"
+      (at 142.24 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10u 50V X7R"
+      (at 142.24 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 139.7 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 139.7 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "5a77be81-2a96-5be5-88fd-73a56e3a1d11"))
+    (pin "2" (uuid "038ea36a-f182-561c-a625-6dc91e563e95"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 177.8 31.75) (xy 177.8 29.21))
+    (stroke (width 0) (type default))
+    (uuid "105bf52d-ab49-5d54-9bff-e097faebd63e")
+  )
+  (label "VIN"
+    (at 177.8 29.21 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "95c5aa8f-8a29-5e01-abb8-efc2fc6b3aa4")
+  )
+  (wire
+    (pts (xy 177.8 39.37) (xy 177.8 41.91))
+    (stroke (width 0) (type default))
+    (uuid "29681fa6-d417-5999-99ff-6692f470f99c")
+  )
+  (label "GND"
+    (at 177.8 41.91 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "712fd5a7-0ea4-5d4b-9b90-af65c6283d0e")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 177.8 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5b4f98ba-31d2-59f7-85d8-ddc845ccd86b")
+    (property "Reference" "C2"
+      (at 180.34 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10u 50V X7R"
+      (at 180.34 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 177.8 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 177.8 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "09b8c4c9-c9ab-5e2a-b601-3b71c729e607"))
+    (pin "2" (uuid "2938473d-cbc5-5c0e-9546-b967fbd4e8df"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C2")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 215.9 31.75) (xy 215.9 29.21))
+    (stroke (width 0) (type default))
+    (uuid "45439a0a-624e-5947-891a-7cc3a03c77b5")
+  )
+  (label "VIN"
+    (at 215.9 29.21 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "d25dd4e4-547b-539b-8ab5-7bee34bb6554")
+  )
+  (wire
+    (pts (xy 215.9 39.37) (xy 215.9 41.91))
+    (stroke (width 0) (type default))
+    (uuid "1cd08033-9567-506e-aa95-165bd79196cc")
+  )
+  (label "GND"
+    (at 215.9 41.91 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "676b307d-2833-5a3e-939d-433b825e8ae2")
+  )
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 215.9 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1864a868-f78b-5aa6-987a-d29d5cd5eb9c")
+    (property "Reference" "C3"
+      (at 218.44 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "100u 35V"
+      (at 218.44 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
+      (at 215.9 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 215.9 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "ec1a89d5-87d7-57f6-8412-b086f110a1fb"))
+    (pin "2" (uuid "24e8bf6f-97ba-597c-8dbe-7fcd2607f21a"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 254 31.75) (xy 254 29.21))
+    (stroke (width 0) (type default))
+    (uuid "9f515a11-f30e-5383-adac-2663f2d747f9")
+  )
+  (label "VIN"
+    (at 254 29.21 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "fd1d5862-ca41-59dc-b2c8-647ce82ab247")
+  )
+  (wire
+    (pts (xy 254 39.37) (xy 254 41.91))
+    (stroke (width 0) (type default))
+    (uuid "e6898acf-41b2-5f6b-823d-3a5ef6fea3d1")
+  )
+  (label "SWA"
+    (at 254 41.91 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "14773a3a-2b7d-5b56-9e75-c372c52cf285")
+  )
+  (symbol
+    (lib_id "Device:L")
+    (at 254 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b499821a-7f33-5ec5-8fba-93c91ef3ed2a")
+    (property "Reference" "L1"
+      (at 256.54 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "33u 3A"
+      (at 256.54 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Inductor_SMD:L_Bourns_SRP1245A"
+      (at 254 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 254 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "82de24c1-d765-5d15-9538-ab87f882ef95"))
+    (pin "2" (uuid "412eb78f-67ea-50bc-af99-e889b692fb92"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "L1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 287.02 35.56) (xy 284.48 35.56))
+    (stroke (width 0) (type default))
+    (uuid "fb5ab8de-1d55-566d-9a3e-e1c3b046ad32")
+  )
+  (label "GATE"
+    (at 284.48 35.56 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "ee3ac637-a35e-56d1-a2e2-b12f647e3375")
+  )
+  (wire
+    (pts (xy 294.64 30.48) (xy 294.64 27.94))
+    (stroke (width 0) (type default))
+    (uuid "dcc08100-7a00-5ef8-9869-4bbfee7d59bd")
+  )
+  (label "SWA"
+    (at 294.64 27.94 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "8dbb36ca-dd95-54ec-b2ea-d27f4b956be7")
+  )
+  (wire
+    (pts (xy 294.64 40.64) (xy 294.64 43.18))
+    (stroke (width 0) (type default))
+    (uuid "bb7d1b9c-89e8-5fe9-a557-cfaf399b9142")
+  )
+  (label "GND"
+    (at 294.64 43.18 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "bebe0e57-5c2c-57a9-aec7-ee765d6d0a24")
+  )
+  (symbol
+    (lib_id "Transistor_FET:BSC028N06LS3")
+    (at 292.1 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a5824aab-6d7e-57e4-b666-f95acddb8616")
+    (property "Reference" "Q1"
+      (at 294.64 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "BSC028N06LS3"
+      (at 294.64 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+      (at 292.1 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 292.1 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "MPN" "BSC028N06LS3G"
+      (at 292.1 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "4" (uuid "a507a9b9-ccb5-5a6a-9753-897a7673dd00"))
+    (pin "5" (uuid "22f00aa0-fc70-5ed5-b53f-1f99cd6101a9"))
+    (pin "1" (uuid "2d313fa2-9cbd-5060-80af-e28374593da7"))
+    (pin "2" (uuid "ecb67ab6-e997-5b55-940f-0727747c14c1"))
+    (pin "3" (uuid "2506847e-8456-5564-8b3f-9f0d14c6775e"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "Q1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 320.04 33.02) (xy 317.5 33.02))
+    (stroke (width 0) (type default))
+    (uuid "047b8cdc-0f4d-5ae1-9e69-f1f55ce7a979")
+  )
+  (label "PWM"
+    (at 317.5 33.02 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "a2c6d5a0-0cf3-52e0-8749-35facd84c891")
+  )
+  (wire
+    (pts (xy 320.04 38.1) (xy 317.5 38.1))
+    (stroke (width 0) (type default))
+    (uuid "1cfcbb9f-e55b-5360-a8c9-bb8f647718e8")
+  )
+  (label "GND"
+    (at 317.5 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "017b96e2-4d42-5fbc-8efd-f5c8a93c2864")
+  )
+  (wire
+    (pts (xy 330.2 27.94) (xy 330.2 25.4))
+    (stroke (width 0) (type default))
+    (uuid "c964fc5f-6fc3-5df0-b000-f28bc1f73916")
+  )
+  (label "VIN"
+    (at 330.2 25.4 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "dac64b30-8fde-5db0-8a4f-fecc9d60febb")
+  )
+  (wire
+    (pts (xy 330.2 43.18) (xy 330.2 45.72))
+    (stroke (width 0) (type default))
+    (uuid "9c5290d3-d799-5dc5-adf3-29797875fcee")
+  )
+  (label "GND"
+    (at 330.2 45.72 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "74396fa3-1709-59e7-b810-e43447f78aba")
+  )
+  (wire
+    (pts (xy 340.36 33.02) (xy 342.9 33.02))
+    (stroke (width 0) (type default))
+    (uuid "d17809f6-f985-5feb-a2bc-47ca39af989c")
+  )
+  (label "GATE_ON"
+    (at 342.9 33.02 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "3dd541c9-1307-5d34-8350-08a6b1e43b21")
+  )
+  (wire
+    (pts (xy 340.36 38.1) (xy 342.9 38.1))
+    (stroke (width 0) (type default))
+    (uuid "9e021883-28e0-5a3e-a886-aafeb9e1b29f")
+  )
+  (label "GATE_OFF"
+    (at 342.9 38.1 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "3861965c-f922-5f7d-8a90-ef4d91b9d429")
+  )
+  (symbol
+    (lib_id "Driver_FET:UCC27511ADBV")
+    (at 330.2 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "02773793-c03e-5b3b-af32-fa5f87294d55")
+    (property "Reference" "U1"
+      (at 332.74 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "UCC27511A"
+      (at 332.74 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 330.2 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 330.2 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "MPN" "UCC27511ADBVR"
+      (at 330.2 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "6" (uuid "11ef446a-c6bd-5b0e-a165-897327310179"))
+    (pin "5" (uuid "e61db627-bb85-563c-9ca4-847cb0519966"))
+    (pin "1" (uuid "e6295c47-412a-5ca8-8129-d007b87d30a2"))
+    (pin "4" (uuid "9688098e-cc01-5ce8-8354-6642402c666a"))
+    (pin "2" (uuid "b6823cb0-cfdb-593c-b302-68ca14d4dda1"))
+    (pin "3" (uuid "4db24c29-8d23-5394-946b-a8bb13ed4ac0"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "U1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 368.3 31.75) (xy 368.3 29.21))
+    (stroke (width 0) (type default))
+    (uuid "8b2d0450-8c67-5678-941a-be52e77a496c")
+  )
+  (label "VIN"
+    (at 368.3 29.21 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "1110ba04-53b2-585e-ae53-59a3a356a1f8")
+  )
+  (wire
+    (pts (xy 368.3 39.37) (xy 368.3 41.91))
+    (stroke (width 0) (type default))
+    (uuid "8193f440-e412-52bf-9bf4-38d0ed4f8506")
+  )
+  (label "GND"
+    (at 368.3 41.91 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "2c3d4330-9ddf-5a8c-add8-3ec38640a4bb")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 368.3 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d8b904ee-746b-57ca-b558-443a66dcbfe6")
+    (property "Reference" "C9"
+      (at 370.84 25.4 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "1u 25V"
+      (at 370.84 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 368.3 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 368.3 35.56 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "3bc13fba-44de-5ae0-8d81-66131dd3b93d"))
+    (pin "2" (uuid "a6eecefc-c8ee-5616-ab13-4882c14014d4"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C9")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 25.4 72.39) (xy 25.4 69.85))
+    (stroke (width 0) (type default))
+    (uuid "bd3bd5bb-8c64-515e-bda2-791627b7fcb5")
+  )
+  (label "GATE_ON"
+    (at 25.4 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "c2015e13-678b-536e-97f2-ac2166f801e9")
+  )
+  (wire
+    (pts (xy 25.4 80.01) (xy 25.4 82.55))
+    (stroke (width 0) (type default))
+    (uuid "53eb713c-438b-5d38-aed7-151bd6cf61ea")
+  )
+  (label "GATE"
+    (at 25.4 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "bccc2a3b-11a5-5ac0-81d7-9a04097e4cfb")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 25.4 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f7768c6a-36a4-5bb0-bcd3-015c49acf7f3")
+    (property "Reference" "R3"
+      (at 27.94 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "4R7"
+      (at 27.94 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 25.4 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 25.4 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "e0fd63cc-5ce1-551d-bf0a-a6827f99b83d"))
+    (pin "2" (uuid "f656f964-8706-5457-b326-e06c24ad2489"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 63.5 72.39) (xy 63.5 69.85))
+    (stroke (width 0) (type default))
+    (uuid "02e19fe8-a733-50a5-b15b-c577356e505d")
+  )
+  (label "GATE_OFF"
+    (at 63.5 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "13c8c30e-5bb8-56d7-bcbf-2944b53ed78b")
+  )
+  (wire
+    (pts (xy 63.5 80.01) (xy 63.5 82.55))
+    (stroke (width 0) (type default))
+    (uuid "0f2f4e69-c361-52cd-b99c-827ab19ca886")
+  )
+  (label "GATE"
+    (at 63.5 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "a9b92b5c-1eb1-5387-aad6-315a9fc14f52")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 63.5 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "76a4a301-d825-5248-ac9d-2178834affbb")
+    (property "Reference" "R4"
+      (at 66.04 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "2R2"
+      (at 66.04 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 63.5 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 63.5 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "2629957f-d55f-59dd-be80-fe163e781671"))
+    (pin "2" (uuid "e1c87555-f725-54bc-8e0f-c6fc30088510"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 101.6 72.39) (xy 101.6 69.85))
+    (stroke (width 0) (type default))
+    (uuid "8ae06323-0a8b-59fb-b4d9-061649eaa6cd")
+  )
+  (label "PWM"
+    (at 101.6 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "c2f2c010-2a96-52ae-89d8-59715ef9ae91")
+  )
+  (wire
+    (pts (xy 101.6 80.01) (xy 101.6 82.55))
+    (stroke (width 0) (type default))
+    (uuid "f12f9d32-f336-59c7-b87f-18d19e5999b2")
+  )
+  (label "GND"
+    (at 101.6 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "94a14f3b-b80c-566e-abc1-4d3d4a7717d7")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 101.6 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0f9e7297-a127-513f-8c66-3202cc23fcbf")
+    (property "Reference" "R11"
+      (at 104.14 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10k"
+      (at 104.14 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 101.6 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 101.6 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "1cc74eb6-8038-5408-91a1-1bf746e18325"))
+    (pin "2" (uuid "897cc6eb-5ed6-5614-9cb6-628eefe5e542"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R11")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 139.7 72.39) (xy 139.7 69.85))
+    (stroke (width 0) (type default))
+    (uuid "80d271f3-80c0-5779-852a-517b350deeac")
+  )
+  (label "SWA"
+    (at 139.7 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "70ebce64-740f-56e3-a661-1792993c4309")
+  )
+  (wire
+    (pts (xy 139.7 80.01) (xy 139.7 82.55))
+    (stroke (width 0) (type default))
+    (uuid "ba78785c-9c3c-5fea-8930-78c130c44363")
+  )
+  (label "SWB"
+    (at 139.7 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "db082a22-235d-5099-9cd1-2e575f09597c")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 139.7 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1faae12c-9f35-5eb4-ad47-29e5514bf7d3")
+    (property "Reference" "C4"
+      (at 142.24 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "2u2 50V X7R"
+      (at 142.24 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 139.7 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 139.7 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "0de48348-859f-55c1-860a-bc5e56db6b3a"))
+    (pin "2" (uuid "8f23a60e-0c56-5970-9167-e8f00560f63e"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 177.8 72.39) (xy 177.8 69.85))
+    (stroke (width 0) (type default))
+    (uuid "3a2a2240-3724-5426-9e0b-131344543057")
+  )
+  (label "SWA"
+    (at 177.8 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "84d9de24-7afd-528e-8d8f-c1fc17b7cb9b")
+  )
+  (wire
+    (pts (xy 177.8 80.01) (xy 177.8 82.55))
+    (stroke (width 0) (type default))
+    (uuid "4b943a74-06f4-5be5-80f4-9a59099c04b1")
+  )
+  (label "SWB"
+    (at 177.8 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "0dcb6a8f-84e7-5930-97e5-436bf79a04be")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 177.8 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f56e757f-9f57-58e6-bbba-67067824ba1a")
+    (property "Reference" "C5"
+      (at 180.34 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "2u2 50V X7R"
+      (at 180.34 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 177.8 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 177.8 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "680e279a-fdee-5dd0-9998-e9b95cbbb461"))
+    (pin "2" (uuid "f89e36b1-c201-5f70-8405-3c44f89c20f3"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C5")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 215.9 72.39) (xy 215.9 69.85))
+    (stroke (width 0) (type default))
+    (uuid "baa4fda7-13df-5493-a4ad-074f5e57ef6d")
+  )
+  (label "SWB"
+    (at 215.9 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "086a3457-a9af-5d5e-88d1-66d3c82c1458")
+  )
+  (wire
+    (pts (xy 215.9 80.01) (xy 215.9 82.55))
+    (stroke (width 0) (type default))
+    (uuid "586c6867-9210-54ff-9452-2f985d3da25c")
+  )
+  (label "GND"
+    (at 215.9 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "65f466da-e7a1-5ab3-88f9-fdb21db6d954")
+  )
+  (symbol
+    (lib_id "Device:L")
+    (at 215.9 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "26dcf195-09aa-5a07-9a12-7b76186a821d")
+    (property "Reference" "L2"
+      (at 218.44 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "33u 3A"
+      (at 218.44 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Inductor_SMD:L_Bourns_SRP1245A"
+      (at 215.9 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 215.9 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "dd5bfaa5-e258-5fe4-95dc-d6bba0f5613d"))
+    (pin "2" (uuid "e8e28556-fb45-5be8-a764-0358310e68b3"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "L2")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 250.19 76.2) (xy 247.65 76.2))
+    (stroke (width 0) (type default))
+    (uuid "f19025b8-e0cd-54b4-8508-7f5f4707ed64")
+  )
+  (label "VOUT"
+    (at 247.65 76.2 0)
+    (effects
+      (font (size 1 1))
+      (justify right bottom)
+    )
+    (uuid "11394e50-c271-5ff1-a0bc-deae162396b6")
+  )
+  (wire
+    (pts (xy 257.81 76.2) (xy 260.35 76.2))
+    (stroke (width 0) (type default))
+    (uuid "e9a063d0-58ca-5faf-82d0-c44f57c45cce")
+  )
+  (label "SWB"
+    (at 260.35 76.2 0)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "495a6847-deff-57da-805e-c3145220817b")
+  )
+  (symbol
+    (lib_id "Device:D_Schottky")
+    (at 254 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e29fa560-3e00-5518-afaf-d8f1aeead7e8")
+    (property "Reference" "D1"
+      (at 256.54 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "5A 60V Schottky"
+      (at 256.54 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Diode_SMD:D_SMB"
+      (at 254 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 254 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "05bb2d38-d340-5eb7-aaa2-2983118a7f75"))
+    (pin "2" (uuid "d6bd6e28-0cea-55da-bc53-1e3a5b988a88"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "D1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 292.1 72.39) (xy 292.1 69.85))
+    (stroke (width 0) (type default))
+    (uuid "2f0387de-0a20-5ccf-92b8-592b0beee4c0")
+  )
+  (label "VOUT"
+    (at 292.1 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "a0d86ee4-3b78-5f25-bab7-857d2dd43df2")
+  )
+  (wire
+    (pts (xy 292.1 80.01) (xy 292.1 82.55))
+    (stroke (width 0) (type default))
+    (uuid "c5ae1e5a-68c4-5d27-a225-253e3fdf122d")
+  )
+  (label "GND"
+    (at 292.1 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "1aa0c3c4-c5d1-5fd7-aa06-c71d712457c2")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 292.1 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "29d4115e-0ff6-505a-9a25-483db2f85c1e")
+    (property "Reference" "C6"
+      (at 294.64 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10u 25V X7R"
+      (at 294.64 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 292.1 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 292.1 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "8d18cd86-eeb3-5eae-9a41-bac98e3349e4"))
+    (pin "2" (uuid "0fcf3b85-2d2e-5b4f-b03d-1a0440004022"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C6")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 330.2 72.39) (xy 330.2 69.85))
+    (stroke (width 0) (type default))
+    (uuid "d923dd34-e281-5ca3-913e-8c473f47d347")
+  )
+  (label "VOUT"
+    (at 330.2 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "5c2f0439-a816-5624-8a37-6e3a61e34d50")
+  )
+  (wire
+    (pts (xy 330.2 80.01) (xy 330.2 82.55))
+    (stroke (width 0) (type default))
+    (uuid "8a4f76be-25f3-5341-a9d3-d88f26de5b04")
+  )
+  (label "GND"
+    (at 330.2 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "6cbd93ce-7c92-51c1-b510-ad8cdce50c8d")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 330.2 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2ad8da55-3978-5652-989f-3bb5164fa9d0")
+    (property "Reference" "C7"
+      (at 332.74 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10u 25V X7R"
+      (at 332.74 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 330.2 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 330.2 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "b332190c-715c-535e-bf65-4fcb5c63da38"))
+    (pin "2" (uuid "eb703a09-44b1-5092-97fa-af372f20d8f2"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C7")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 368.3 72.39) (xy 368.3 69.85))
+    (stroke (width 0) (type default))
+    (uuid "2ef24162-94cd-5c8a-be2e-b650a3c7ad08")
+  )
+  (label "VOUT"
+    (at 368.3 69.85 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "4f2a4710-09a9-5ac5-afc0-897af05bee89")
+  )
+  (wire
+    (pts (xy 368.3 80.01) (xy 368.3 82.55))
+    (stroke (width 0) (type default))
+    (uuid "ce453677-cc88-5025-982e-a5507eaaed8b")
+  )
+  (label "VDMP"
+    (at 368.3 82.55 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "764a8b94-e1b8-507a-9d84-87f310281906")
+  )
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 368.3 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0275c514-bf5a-5e70-8ef1-666592668652")
+    (property "Reference" "C8"
+      (at 370.84 66.04 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "33u 25V"
+      (at 370.84 63.5 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
+      (at 368.3 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 368.3 76.2 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "98961843-56cf-58d5-916e-e1c456c05c8f"))
+    (pin "2" (uuid "4276fb35-126b-53f3-a106-eb522c5f6755"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C8")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 25.4 113.03) (xy 25.4 110.49))
+    (stroke (width 0) (type default))
+    (uuid "c372f543-bed2-5ba6-8af9-1a52f04e6eca")
+  )
+  (label "VDMP"
+    (at 25.4 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "a352b5e9-e756-59e9-a557-30dc2527806b")
+  )
+  (wire
+    (pts (xy 25.4 120.65) (xy 25.4 123.19))
+    (stroke (width 0) (type default))
+    (uuid "a86c334f-d641-5066-a75d-43d2a47a12d3")
+  )
+  (label "GND"
+    (at 25.4 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "d80d7557-f099-5c96-89a0-2d149c121727")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 25.4 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "51d375a3-6c5c-598e-a82e-79a941d5904a")
+    (property "Reference" "R13"
+      (at 27.94 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "1R8"
+      (at 27.94 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+      (at 25.4 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 25.4 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "29f7415b-0774-573f-bea1-9daa14d43a70"))
+    (pin "2" (uuid "0938a7a6-c964-547c-873b-56fd9d7675ed"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R13")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 63.5 113.03) (xy 63.5 110.49))
+    (stroke (width 0) (type default))
+    (uuid "a94537e4-fa4f-5c92-8e1a-2d3564f4aa53")
+  )
+  (label "VOUT"
+    (at 63.5 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "80f141d5-3258-54c6-ac95-bc793a11a6bc")
+  )
+  (wire
+    (pts (xy 63.5 120.65) (xy 63.5 123.19))
+    (stroke (width 0) (type default))
+    (uuid "1282da3c-8937-5c08-a57e-6f5bde966431")
+  )
+  (label "VOUT_SENSE"
+    (at 63.5 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "48dd215b-1b33-5bc4-b90b-74ad13f27ebb")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 63.5 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "00aea395-9600-5c30-8181-3f512671895d")
+    (property "Reference" "R5"
+      (at 66.04 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "35k7 1%"
+      (at 66.04 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 63.5 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 63.5 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "8511682e-edd5-5058-9c8c-f21c7ab95b24"))
+    (pin "2" (uuid "c5c13ea0-c9ef-5fbd-8c8d-27baeabd36b9"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R5")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 101.6 113.03) (xy 101.6 110.49))
+    (stroke (width 0) (type default))
+    (uuid "0f0ca5d7-7fd7-5b8e-bc81-97f30011fcaa")
+  )
+  (label "VOUT_SENSE"
+    (at 101.6 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "718cc237-5e5b-590e-88ff-9e92a8f1023c")
+  )
+  (wire
+    (pts (xy 101.6 120.65) (xy 101.6 123.19))
+    (stroke (width 0) (type default))
+    (uuid "708eb338-b82d-5bfe-b808-ff37a46b1255")
+  )
+  (label "GND"
+    (at 101.6 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "51d5cd5c-7700-50a9-a622-50233ef37f21")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 101.6 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "41033537-4620-5c24-98c1-54ba06e64add")
+    (property "Reference" "R6"
+      (at 104.14 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10k 1%"
+      (at 104.14 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 101.6 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 101.6 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "3fb6dcd2-d0e4-5e1c-b54b-b649ae9487b8"))
+    (pin "2" (uuid "1399206d-486b-5350-8d2a-d6153c954b0f"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R6")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 139.7 113.03) (xy 139.7 110.49))
+    (stroke (width 0) (type default))
+    (uuid "fbf2ad79-e645-5034-b268-da83b6a1f7ae")
+  )
+  (label "VOUT_SENSE"
+    (at 139.7 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "d734b60c-2b92-5133-96bd-0a76b5334c65")
+  )
+  (wire
+    (pts (xy 139.7 120.65) (xy 139.7 123.19))
+    (stroke (width 0) (type default))
+    (uuid "c27335ae-6de6-51fe-9d85-9d0ff7f92b74")
+  )
+  (label "GND"
+    (at 139.7 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "4d9c742e-1b07-5699-a95a-7d16f25cd54d")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 139.7 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "823637bb-707c-5e00-bd9c-8e74095fafa7")
+    (property "Reference" "C15"
+      (at 142.24 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10n"
+      (at 142.24 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 139.7 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 139.7 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "a24cf5b5-7cf5-504e-89a7-40b900791d46"))
+    (pin "2" (uuid "0adf89ba-6d8f-5993-846a-87b9a99c639a"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C15")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 177.8 113.03) (xy 177.8 110.49))
+    (stroke (width 0) (type default))
+    (uuid "84d5b64c-c1e2-5291-9e64-5046c1713083")
+  )
+  (label "VIN"
+    (at 177.8 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "8f0e6cd9-c8c5-5ba4-bff4-52bfde836380")
+  )
+  (wire
+    (pts (xy 177.8 120.65) (xy 177.8 123.19))
+    (stroke (width 0) (type default))
+    (uuid "00bc8e72-5eb4-557f-860a-95567a9be521")
+  )
+  (label "VIN_SENSE"
+    (at 177.8 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "5ad2b5dc-c086-55bd-be25-434b6096ba38")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 177.8 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7eb81ddd-290b-593e-93ca-a2846d62b957")
+    (property "Reference" "R7"
+      (at 180.34 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "91k 1%"
+      (at 180.34 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 177.8 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 177.8 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "76c66413-7670-53b9-899a-370a83486e2e"))
+    (pin "2" (uuid "3abd3d53-4aff-520d-8f46-e9b3adb152f0"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R7")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 215.9 113.03) (xy 215.9 110.49))
+    (stroke (width 0) (type default))
+    (uuid "20a4b2a9-4050-5341-9a55-826cff2333aa")
+  )
+  (label "VIN_SENSE"
+    (at 215.9 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "0c349f98-314f-5e2c-8804-7d5ca37ce2f5")
+  )
+  (wire
+    (pts (xy 215.9 120.65) (xy 215.9 123.19))
+    (stroke (width 0) (type default))
+    (uuid "1aefe3ec-087a-5316-b568-301a141dc68a")
+  )
+  (label "GND"
+    (at 215.9 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "adc7a673-7642-545c-b493-72526ca9122c")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 215.9 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c02e9253-cccc-5346-8393-8cabfd8587b4")
+    (property "Reference" "R8"
+      (at 218.44 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10k 1%"
+      (at 218.44 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 215.9 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 215.9 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "0879af1e-2dd6-51a0-83b4-b4b7c00b9b68"))
+    (pin "2" (uuid "0eb5c3b7-fd46-54d3-a6e5-5eb8fbd7b094"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "R8")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 254 113.03) (xy 254 110.49))
+    (stroke (width 0) (type default))
+    (uuid "bb8a9bd7-ab4a-538f-b07b-48441d4cdf1b")
+  )
+  (label "VIN_SENSE"
+    (at 254 110.49 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "4396dafc-6ff8-59b8-bb5a-793e1fe44f4f")
+  )
+  (wire
+    (pts (xy 254 120.65) (xy 254 123.19))
+    (stroke (width 0) (type default))
+    (uuid "add0fe8e-a45e-5404-b4e8-55641a928776")
+  )
+  (label "GND"
+    (at 254 123.19 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "6afe615d-f38c-5380-9afd-c05f55ff1cf6")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 254 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a6317e2e-51fd-5f89-82d5-7f575b527e3a")
+    (property "Reference" "C16"
+      (at 256.54 106.68 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "10n"
+      (at 256.54 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 254 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 254 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "02c0e10c-b0de-508c-9534-c865b7ce2f76"))
+    (pin "2" (uuid "687c0da4-906c-5fb3-b2dd-1d1cd8eb9d08"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "C16")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 292.1 116.84) (xy 292.1 119.38))
+    (stroke (width 0) (type default))
+    (uuid "9e95c968-dc6c-521f-98ee-bd7e423ee13f")
+  )
+  (label "GND"
+    (at 292.1 119.38 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "ace98eed-af07-5480-905c-2fa1d2452dba")
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 292.1 116.84 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "40a008c6-b20b-5545-88cc-8b3b649e004c")
+    (property "Reference" "#FLG01"
+      (at 294.64 106.68 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "PWR_FLAG"
+      (at 294.64 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 292.1 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 292.1 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "72a40613-9fb3-522e-a48f-8dfd959da04a"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "#FLG01")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 330.2 116.84) (xy 330.2 119.38))
+    (stroke (width 0) (type default))
+    (uuid "a34b2a53-fcad-56e5-ba58-b40aa048b4c7")
+  )
+  (label "+3V3"
+    (at 330.2 119.38 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "7ff31e61-f0a1-5451-a0df-7b1fa944c19a")
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 330.2 116.84 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "4d769e62-7413-55ee-8d14-675c8b807118")
+    (property "Reference" "#FLG02"
+      (at 332.74 106.68 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "PWR_FLAG"
+      (at 332.74 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 330.2 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 330.2 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "2f1017b7-395c-5015-8287-2ddf93e12b63"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "#FLG02")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts (xy 368.3 116.84) (xy 368.3 119.38))
+    (stroke (width 0) (type default))
+    (uuid "0b554e27-d28b-5a4d-8203-df4c80caec50")
+  )
+  (label "VIN"
+    (at 368.3 119.38 90)
+    (effects
+      (font (size 1 1))
+      (justify left bottom)
+    )
+    (uuid "bfc4642b-2272-5822-a4ca-8ef410b9d121")
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 368.3 116.84 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "16e2b611-9867-5094-b96a-2c479c816186")
+    (property "Reference" "#FLG03"
+      (at 370.84 106.68 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "PWR_FLAG"
+      (at 370.84 104.14 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 368.3 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Datasheet" ""
+      (at 368.3 116.84 0)
+      (effects hide
+        (font (size 1.27 1.27))
+      )
+    )
+    (pin "1" (uuid "6bcb369f-38ec-5859-9b57-4f298d7e613a"))
+    (instances
+      (project "auto-led-sepic"
+        (path "/14bc3439-a2c6-5197-a144-765aecd04d9c"
+          (reference "#FLG03")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

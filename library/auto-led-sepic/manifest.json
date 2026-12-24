@@ -19,10 +19,14 @@
    "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
   },
   "schematic": {
-   "status": "planned"
+   "path": "hardware/auto-led-sepic.kicad_sch",
+   "status": "drawn",
+   "note": "KiCad 9 ERC clean; generated from hardware/circuit.py"
   },
   "layout": {
-   "status": "planned"
+   "path": "hardware/auto-led-sepic.kicad_pcb",
+   "status": "drawn",
+   "note": "4 layers, auto-placed, KiCad 9 DRC clean; unbuilt"
   }
  },
  "verification": "unbuilt: first-order model and open-loop simulation only"

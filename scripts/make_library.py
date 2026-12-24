@@ -74,6 +74,13 @@ crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t[
     dev_note = (" The only silicon MOSFET in data/devices.json is a 100 V part; at this voltage and power its gate "
                 "charge and output capacitance dominate, so this efficiency is pessimistic.") if s["device"] == wave1.SI else ""
     l2 = f"| L2 | {d['l2'] * 1e6:.3g} uH |\n" if d.get("l2") else ""
+    has_hw = (folder / "hardware" / "circuit.py").exists()
+    hw_text = (f"""**Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
+`hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
+
+**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), and an engineer's pass over
+the auto-placed layout.""" if has_hw else f"""**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), schematic and layout,
+following solar-12v-mppt.""")
     write(folder / "README.md", f"""# {cid}: {e['name']}
 
 REFERENCE ONLY. A design and simulation aid, not a build-and-energize guide (see SAFETY.md).
@@ -101,8 +108,7 @@ first-order designer (`watt_forge/topologies.py`):
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
 {control}
-**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+{hw_text}
 """)
     write(folder / "manifest.json", json.dumps({
         "id": cid, "topology": e["topology"], "application": e["application"], "mcu": e["mcu"],
@@ -112,8 +118,12 @@ following solar-12v-mppt.
                       "firmware": {"path": "firmware/wf_config.h", "status": "in_progress",
                                    "note": "loop constants + shared integer loop (library/common/firmware); "
                                            "no hardware layer yet"},
-                      "schematic": {"status": "planned"},
-                      "layout": {"status": "planned"}},
+                      "schematic": ({"path": f"hardware/{cid}.kicad_sch", "status": "drawn",
+                                     "note": "KiCad 9 ERC clean; generated from hardware/circuit.py"}
+                                    if has_hw else {"status": "planned"}),
+                      "layout": ({"path": f"hardware/{cid}.kicad_pcb", "status": "drawn",
+                                  "note": "4 layers, auto-placed, KiCad 9 DRC clean; unbuilt"}
+                                 if has_hw else {"status": "planned"})},
         "verification": "unbuilt: first-order model and open-loop simulation only"}, indent=1) + "\n")
 
 

@@ -33,5 +33,8 @@ crossover 2379 Hz, phase margin 45 deg, gain margin 12.4 dB. Closed-loop simulat
 -5.6 %, input ramped to 14 V in 1 ms +1.3 %, settles within
 0.02 % of target. Peak current limit is not modelled and must be in hardware.
 
-**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), schematic and layout,
-following solar-12v-mppt.
+**Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
+`hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
+
+**Still to do.** The rp2040 hardware layer (PWM, ADC, fault input), and an engineer's pass over
+the auto-placed layout.
