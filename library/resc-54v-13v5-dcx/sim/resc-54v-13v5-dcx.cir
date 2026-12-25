@@ -1,0 +1,26 @@
+* resc-54v-13v5-dcx: two cascaded 2:1 resonant series-parallel stages at 500000 Hz (REFERENCE ONLY)
+.model SWM SW(VT=0.5 VH=0 RON=2.443500e-03 ROFF=1e8)
+VIN vin 0 DC 54
+VGA ga 0 PULSE(0 1 0 1e-10 1e-10 9.998000e-07 2.000000e-06)
+VGB gb 0 PULSE(1 0 0 1e-10 1e-10 9.998000e-07 2.000000e-06)
+S11 vin t1 ga 0 SWM
+S12 b1 x1 ga 0 SWM
+S13 t1 x1 gb 0 SWM
+S14 b1 0 gb 0 SWM
+C1 t1 b1 1e-05 IC=27.0000
+L1 x1 lx1 1.013212e-08 IC=0
+RL1 lx1 mid 0.0002
+S21 mid t2 ga 0 SWM
+S22 b2 x2 ga 0 SWM
+S23 t2 x2 gb 0 SWM
+S24 b2 0 gb 0 SWM
+C2 t2 b2 1e-05 IC=13.5000
+L2 x2 lx2 1.013212e-08 IC=0
+RL2 lx2 out 0.0002
+CMID mid 0 0.0002 IC=27.0000
+COUT out 0 0.0001 IC=13.2095
+RLOAD out 0 3.566552e-01
+.tran 5.000000e-09 8.000000e-04 0 5.000000e-09 uic
+.meas tran vout AVG v(out) FROM=7.000000e-04 TO=8.000000e-04
+.meas tran pin AVG par('-v(vin)*i(VIN)') FROM=7.000000e-04 TO=8.000000e-04
+.end

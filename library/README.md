@@ -56,7 +56,8 @@ step (`watt_forge/library/solar_12v.py::po_step`) is deliberately left for the a
 `watt_forge/library/wave2.py` adds five entries on the wave 1 machinery (designer, open-loop
 ngspice netlist, averaged model, tuned shared loop): `vrm-4ph-12v-1v` and `bidir-48v-12v-auto`
 (interleaved bucks), `zeta-3v3` and `series-cap-buck-12v-1v`. `fuelcell-boost-2ph` uses the
-cascaded loop. Four are deferred, each with its reason in its manifest: `pv-string-boost-sic`
-(no 1200 V SiC device in data/devices.json), and the switched-capacitor `dickson-bias-15v`,
-`ladder-cell-balancer` and `resc-54v-13v5-dcx` (need new models). Entries that need the transformer
+cascaded loop. The switched-capacitor `dickson-bias-15v`,
+`ladder-cell-balancer` and `resc-54v-13v5-dcx` have charge-multiplier models in
+`watt_forge/library/sc_models.py`, each checked against an ngspice netlist. `pv-string-boost-sic`
+is deferred (no 1200 V SiC device in data/devices.json). Entries that need the transformer
 model wait for it.

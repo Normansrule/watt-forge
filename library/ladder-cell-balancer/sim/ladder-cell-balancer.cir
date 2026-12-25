@@ -1,0 +1,32 @@
+* ladder-cell-balancer: 4S stack, flying capacitors between neighbours (REFERENCE ONLY)
+.model SWM SW(VT=0.5 VH=0 RON=0.02 ROFF=1e8)
+VGA ga 0 PULSE(0 1 0 1e-9 1e-9 4.998000e-06 1.000000e-05)
+VGB gb 0 PULSE(1 0 0 1e-9 1e-9 4.998000e-06 1.000000e-05)
+VC1 c1 c0 DC 3.7
+VC2 c2 c1 DC 3.75
+VC3 c3 c2 DC 3.7
+VC4 c4 c3 DC 3.7
+RGND c0 0 1e-3
+CF1 t1 b1 4.7e-05 IC=3.7250
+SA1T t1 m1 ga 0 SWM
+VM1 m1 c1 DC 0
+SA1B b1 c0 ga 0 SWM
+SB1T t1 c2 gb 0 SWM
+SB1B b1 c1 gb 0 SWM
+CF2 t2 b2 4.7e-05 IC=3.7250
+SA2T t2 m2 ga 0 SWM
+VM2 m2 c2 DC 0
+SA2B b2 c1 ga 0 SWM
+SB2T t2 c3 gb 0 SWM
+SB2B b2 c2 gb 0 SWM
+CF3 t3 b3 4.7e-05 IC=3.7000
+SA3T t3 m3 ga 0 SWM
+VM3 m3 c3 DC 0
+SA3B b3 c2 ga 0 SWM
+SB3T t3 c4 gb 0 SWM
+SB3B b3 c3 gb 0 SWM
+.tran 2.500000e-08 2.000000e-03 0 5.000000e-08 uic
+.meas tran i1 AVG i(VM1) FROM=1.500000e-03 TO=2.000000e-03
+.meas tran i2 AVG i(VM2) FROM=1.500000e-03 TO=2.000000e-03
+.meas tran i3 AVG i(VM3) FROM=1.500000e-03 TO=2.000000e-03
+.end

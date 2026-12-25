@@ -57,10 +57,6 @@ CASCADE = {"fuelcell-boost-2ph"}
 DEFERRED = {
     "pv-string-boost-sic": "800 V out needs 1200 V SiC switches; data/devices.json holds only 650 V SiC parts. "
                            "Waits for a verified 1200 V SiC device entry.",
-    "dickson-bias-15v": "Needs a Dickson charge-multiplier model in watt_forge/switched_cap.py (only the 2:1 "
-                        "series-parallel converter is modelled).",
-    "ladder-cell-balancer": "Needs a ladder switched-capacitor model in watt_forge/switched_cap.py.",
-    "resc-54v-13v5-dcx": "Needs a resonant switched-capacitor model (resonant tank per flying capacitor).",
 }
 
 # boards not drawn yet: why, and what would unblock them

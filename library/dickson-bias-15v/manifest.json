@@ -3,12 +3,25 @@
  "topology": "dickson",
  "application": "3.3 V to 15 V bias for gate drivers and MEMS sensors",
  "mcu": "rp2040",
- "model": "watt_forge/library/wave2.py",
+ "model": "watt_forge/library/sc_models.py",
  "artifacts": {
   "model": {
-   "status": "planned",
-   "blocked": "Needs a Dickson charge-multiplier model in watt_forge/switched_cap.py (only the 2:1 series-parallel converter is modelled)."
+   "path": "watt_forge/library/sc_models.py",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/dickson-bias-15v.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
   }
  },
- "verification": "not started"
+ "verification": "unbuilt: model and switching simulation only"
 }

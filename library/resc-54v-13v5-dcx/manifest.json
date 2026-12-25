@@ -3,12 +3,25 @@
  "topology": "resonant_switched_capacitor",
  "application": "54 V to 13.5 V unregulated intermediate bus converter for data-center boards",
  "mcu": "stm32g474",
- "model": "watt_forge/library/wave2.py",
+ "model": "watt_forge/library/sc_models.py",
  "artifacts": {
   "model": {
-   "status": "planned",
-   "blocked": "Needs a resonant switched-capacitor model (resonant tank per flying capacitor)."
+   "path": "watt_forge/library/sc_models.py",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/resc-54v-13v5-dcx.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "status": "planned"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
   }
  },
- "verification": "not started"
+ "verification": "unbuilt: model and switching simulation only"
 }

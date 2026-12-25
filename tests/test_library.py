@@ -580,3 +580,50 @@ def test_cp_direct_c_matches_python(tmp_path):
         r = subprocess.run([str(exe), *args], input="".join(f"{v} {i}\n" for v, i in meas),
                            capture_output=True, text=True)
         assert r.stdout.split("\n")[:-1] == want
+
+
+# ---------------------------------------------------------------- switched-capacitor entries
+from watt_forge.library import sc_models  # noqa: E402
+
+SC_NETS = {"dickson-bias-15v": sc_models.dickson_netlist, "ladder-cell-balancer":
+           lambda: sc_models.ladder_netlist([3.70, 3.75, 3.70, 3.70]), "resc-54v-13v5-dcx": sc_models.resc_netlist}
+
+
+@pytest.mark.parametrize("cid", sorted(SC_NETS))
+def test_sc_netlist_is_fresh_and_guarded(cid):
+    text = (ROOT / "library" / cid / "sim" / f"{cid}.cir").read_text()
+    assert text == SC_NETS[cid]()
+    spice.check_netlist(text)
+
+
+def test_sc_dickson_regulates_and_matches_ngspice():
+    s, p = sc_models.DICKSON, sc_models.dickson_point()
+    assert p["f_range"][0] and p["f_range"][1]                     # 15 V reachable over 3.0-3.6 V
+    if not spice.ngspice_available():
+        pytest.skip("ngspice not installed")
+    r = spice.run(sc_models.dickson_netlist())
+    drop_model = s["n"] * s["vin"] - s["vout"]
+    assert (s["n"] * s["vin"] - r["vout"]) == pytest.approx(drop_model, rel=0.05)
+
+
+def test_sc_ladder_matches_ngspice_and_balances():
+    v = [3.70, 3.75, 3.70, 3.70]
+    lb = sc_models.ladder_balance(v)
+    assert lb["trace"][-1][1] < 0.002 and abs(sum(lb["v"]) - sum(v)) < 1e-6     # charge moved, not burned
+    if not spice.ngspice_available():
+        pytest.skip("ngspice not installed")
+    r = spice.run(sc_models.ladder_netlist(v))
+    req = sc_models.ladder_r_eq()
+    for k in range(3):                 # the SSL/FSL blend is an approximation: within 15 %
+        want = (v[k + 1] - v[k]) / req
+        assert r[f"i{k + 1}"] == pytest.approx(want, rel=0.15, abs=1e-6)
+
+
+def test_sc_resc_matches_ngspice():
+    p = sc_models.resc_point()
+    assert p["r_out"] < p["r_out_hard_switched"] / 4
+    if not spice.ngspice_available():
+        pytest.skip("ngspice not installed")
+    r = spice.run(sc_models.resc_netlist(), timeout_s=300)
+    v = sc_models.RESC["vin"] / 4
+    assert (v - r["vout"]) == pytest.approx(v - p["vout"], rel=0.10)

@@ -1,0 +1,26 @@
+* dickson-bias-15v: 1:6 Dickson step-up at 13944.1 Hz, current-sink load (REFERENCE ONLY)
+.model SWS SW(VT=0.5 VH=0 RON=0.5 ROFF=1e8)
+.model SWD SW(VT=0.5 VH=0 RON=0.5 ROFF=1e8)
+VIN vin 0 DC 3.3
+VGA ga 0 PULSE(0 1 0 1e-9 1e-9 3.585550e-05 7.171499e-05)
+VGB gb 0 PULSE(1 0 0 1e-9 1e-9 3.585550e-05 7.171499e-05)
+SAH vin pa ga 0 SWD
+SAL pa 0 gb 0 SWD
+SBH vin pb gb 0 SWD
+SBL pb 0 ga 0 SWD
+S1 vin n1 ga 0 SWS
+C1 n1 pb 1e-06 IC=3.3000
+S2 n1 n2 gb 0 SWS
+C2 n2 pa 1e-06 IC=6.6000
+S3 n2 n3 ga 0 SWS
+C3 n3 pb 1e-06 IC=9.9000
+S4 n3 n4 gb 0 SWS
+C4 n4 pa 1e-06 IC=13.2000
+S5 n4 n5 ga 0 SWS
+C5 n5 pb 1e-06 IC=16.5000
+S6 n5 out gb 0 SWS
+COUT out 0 1e-05 IC=15.0000
+ILOAD out 0 DC 1.333333e-02
+.tran 1.792875e-07 2.151450e-02 0 3.585750e-07 uic
+.meas tran vout AVG v(out) FROM=1.792875e-02 TO=2.151450e-02
+.end
