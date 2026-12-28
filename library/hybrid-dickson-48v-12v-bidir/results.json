@@ -1,0 +1,362 @@
+{
+ "loads": [
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "points": {
+  "M": {
+   "name": "Magnetic: two-level buck",
+   "f_cycle": 300000.0,
+   "switches": 2,
+   "floating": 1,
+   "l": 1e-06,
+   "turns": 5,
+   "core_volume": 1e-06,
+   "down": {
+    "losses": {
+     "Switch conduction": 1.71169,
+     "Switching": 1.97044,
+     "Gate drive": 0.069,
+     "Dead time": 0.131787,
+     "Inductor": 2.84653,
+     "Capacitors": 0.0965464
+    },
+    "loss": 6.82599,
+    "eta_full": 0.977753,
+    "eta": [
+     0.925164,
+     0.966777,
+     0.979026,
+     0.976823,
+     0.977753
+    ],
+    "eta_weighted": 0.965109
+   },
+   "up": {
+    "losses": {
+     "Switch conduction": 1.78081,
+     "Switching": 1.98903,
+     "Gate drive": 0.069,
+     "Dead time": 0.13674,
+     "Inductor": 2.88084,
+     "Capacitors": 0.0983677
+    },
+    "loss": 6.95478,
+    "eta_full": 0.977343,
+    "eta": [
+     0.925117,
+     0.966719,
+     0.978001,
+     0.976504,
+     0.977343
+    ],
+    "eta_weighted": 0.964737
+   }
+  },
+  "C": {
+   "name": "Capacitive: 4:1, hard-charged",
+   "f_cycle": 300000.0,
+   "switches": 8,
+   "floating": 6,
+   "down": {
+    "losses": {
+     "Switch conduction": 3.81797,
+     "Switching": 2.06015,
+     "Gate drive": 0.276,
+     "Dead time": 0.0,
+     "Inductor": 0.0,
+     "Capacitors": 8.89395
+    },
+    "loss": 15.0481,
+    "eta_full": 0.952236,
+    "eta": [
+     0.924121,
+     0.959931,
+     0.964543,
+     0.959543,
+     0.952236
+    ],
+    "eta_weighted": 0.952075
+   },
+   "up": {
+    "losses": {
+     "Switch conduction": 4.24905,
+     "Switching": 2.06015,
+     "Gate drive": 0.276,
+     "Dead time": 0.0,
+     "Inductor": 0.0,
+     "Capacitors": 9.89815
+    },
+    "loss": 16.4833,
+    "eta_full": 0.947917,
+    "eta": [
+     0.923497,
+     0.959081,
+     0.963001,
+     0.956852,
+     0.947917
+    ],
+    "eta_weighted": 0.95007
+   }
+  },
+  "R": {
+   "name": "Capacitive: 4:1, resonant",
+   "f_cycle": 150000.0,
+   "switches": 8,
+   "floating": 6,
+   "down": {
+    "losses": {
+     "Switch conduction": 4.71023,
+     "Switching": 1.03008,
+     "Gate drive": 0.138,
+     "Dead time": 0.0,
+     "Inductor": 0.192766,
+     "Capacitors": 0.240957
+    },
+    "loss": 6.31203,
+    "eta_full": 0.979393,
+    "eta": [
+     0.960937,
+     0.980526,
+     0.983903,
+     0.982269,
+     0.979393
+    ],
+    "eta_weighted": 0.977406
+   },
+   "up": {
+    "losses": {
+     "Switch conduction": 4.91779,
+     "Switching": 1.03008,
+     "Gate drive": 0.138,
+     "Dead time": 0.0,
+     "Inductor": 0.20126,
+     "Capacitors": 0.251575
+    },
+    "loss": 6.53871,
+    "eta_full": 0.978669,
+    "eta": [
+     0.960806,
+     0.980359,
+     0.983624,
+     0.981805,
+     0.978669
+    ],
+    "eta_weighted": 0.977053
+   }
+  },
+  "H": {
+   "name": "Hybrid: 3:1 Dickson (flagship)",
+   "f_cycle": 150000.0,
+   "switches": 7,
+   "floating": 5,
+   "l": 4.7e-07,
+   "turns": 3,
+   "core_volume": 1e-06,
+   "down": {
+    "losses": {
+     "Switch conduction": 2.35677,
+     "Switching": 1.01605,
+     "Gate drive": 0.3036,
+     "Dead time": 0.248583,
+     "Inductor": 0.595121,
+     "Capacitors": 0.250579
+    },
+    "loss": 4.7707,
+    "eta_full": 0.984347,
+    "eta": [
+     0.976894,
+     0.982546,
+     0.985591,
+     0.985567,
+     0.984347
+    ],
+    "eta_weighted": 0.982989
+   },
+   "up": {
+    "losses": {
+     "Switch conduction": 2.42205,
+     "Switching": 0.993919,
+     "Gate drive": 0.3036,
+     "Dead time": 0.251794,
+     "Inductor": 0.621286,
+     "Capacitors": 0.255061
+    },
+    "loss": 4.84771,
+    "eta_full": 0.984098,
+    "eta": [
+     0.976782,
+     0.982509,
+     0.985566,
+     0.985426,
+     0.984098
+    ],
+    "eta_weighted": 0.982876
+   }
+  }
+ },
+ "pareto": [
+  {
+   "volume": 1e-07,
+   "H": {
+    "loss": 7.94164,
+    "eta": 0.974211,
+    "f_cycle": 200000.0,
+    "l": 3.3e-07,
+    "turns": 5
+   },
+   "M": {
+    "loss": 24.9075,
+    "eta": 0.92334,
+    "f_cycle": 500000.0,
+    "l": 4.7e-07,
+    "turns": 9
+   }
+  },
+  {
+   "volume": 2.5e-07,
+   "H": {
+    "loss": 5.74547,
+    "eta": 0.981208,
+    "f_cycle": 150000.0,
+    "l": 4.7e-07,
+    "turns": 4
+   },
+   "M": {
+    "loss": 10.9851,
+    "eta": 0.964676,
+    "f_cycle": 500000.0,
+    "l": 4.7e-07,
+    "turns": 5
+   }
+  },
+  {
+   "volume": 5e-07,
+   "H": {
+    "loss": 5.29029,
+    "eta": 0.982671,
+    "f_cycle": 150000.0,
+    "l": 6.8e-07,
+    "turns": 4
+   },
+   "M": {
+    "loss": 8.55,
+    "eta": 0.97229,
+    "f_cycle": 400000.0,
+    "l": 6.8e-07,
+    "turns": 5
+   }
+  },
+  {
+   "volume": 1e-06,
+   "H": {
+    "loss": 4.96442,
+    "eta": 0.983721,
+    "f_cycle": 150000.0,
+    "l": 2.2e-07,
+    "turns": 2
+   },
+   "M": {
+    "loss": 6.82599,
+    "eta": 0.977753,
+    "f_cycle": 300000.0,
+    "l": 1e-06,
+    "turns": 5
+   }
+  },
+  {
+   "volume": 2.5e-06,
+   "H": {
+    "loss": 4.74609,
+    "eta": 0.984426,
+    "f_cycle": 150000.0,
+    "l": 2.2e-07,
+    "turns": 2
+   },
+   "M": {
+    "loss": 5.08109,
+    "eta": 0.983345,
+    "f_cycle": 150000.0,
+    "l": 4.7e-06,
+    "turns": 7
+   }
+  },
+  {
+   "volume": 4e-06,
+   "H": {
+    "loss": 4.67335,
+    "eta": 0.984661,
+    "f_cycle": 150000.0,
+    "l": 2.2e-07,
+    "turns": 2
+   },
+   "M": {
+    "loss": 4.33818,
+    "eta": 0.985746,
+    "f_cycle": 150000.0,
+    "l": 4.7e-06,
+    "turns": 6
+   }
+  },
+  {
+   "volume": 8e-06,
+   "H": {
+    "loss": 4.59586,
+    "eta": 0.984912,
+    "f_cycle": 150000.0,
+    "l": 2.2e-07,
+    "turns": 2
+   },
+   "M": {
+    "loss": 3.93083,
+    "eta": 0.987067,
+    "f_cycle": 150000.0,
+    "l": 4.7e-06,
+    "turns": 6
+   }
+  }
+ ],
+ "corners_h": {
+  "40": {
+   "down": 0.98504,
+   "up": 0.984807
+  },
+  "48": {
+   "down": 0.984347,
+   "up": 0.984098
+  },
+  "60": {
+   "down": 0.982437,
+   "up": 0.982207
+  }
+ },
+ "m_volume_for_h_loss": 3.04243e-06,
+ "mismatch": {
+  "1": 2.76697,
+  "0.9": 2.81074,
+  "0.8": 2.95208,
+  "0.6": 3.78115
+ },
+ "piezo": {
+  "paper_model_eta": 0.989147,
+  "paper_model_loss": 0.131663,
+  "paper_measured_loss": 0.861736,
+  "sim": {
+   "f": 488756.0,
+   "pout": 11.591,
+   "loss": 0.127204,
+   "eta": 0.989148
+  },
+  "sim_model_loss": 0.125686,
+  "best_power_48v": 0.129773,
+  "best_eta_48v": 0.95737,
+  "resonators_for_rated": 2312,
+  "resonator_volume_for_rated": 2.74498e-05,
+  "loss_for_rated": 13.3585,
+  "quality": 1006.98
+ },
+ "rds_on": 0.0024435
+}

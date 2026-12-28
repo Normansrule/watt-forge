@@ -274,6 +274,7 @@ class Bridge:
         self.v2 = 2 * self.vh / 3 if v2 is None else v2
         self.v1 = self.vh - self.v2
         self.i, self.load = i, 0.0
+        self.i_sample, self.v2_sample = self.i, self.v2
         self.droop = None        # (resistance, current): both ports stiff, 12 V side with a series resistance
         self.clear()
 
@@ -312,14 +313,20 @@ class Bridge:
             else:
                 self.vh += (-ih - self.load) * dt / self.s["c_h"]
 
-    def cycle(self, wa, wb, sub=16):
-        """One A F A F B F cycle; wa, wb: on-time of the A and B pulses as a fraction of their slot."""
+    def cycle(self, wa, wb, sub=16, wa2=None):
+        """One A F A F B F cycle; wa, wa2, wb: on-time of each pulse as a fraction of its slot.
+        Keeps what the converters sample: iL in the middle of the first pulse, V2 after it."""
         ts = 1 / self.s["f_cycle"] / 3
-        for state, w in (("A", wa), ("A", wa), ("B", wb)):
+        for slot, (state, w) in enumerate((("A", wa), ("A", wa if wa2 is None else wa2), ("B", wb))):
             for st, dur in ((state, w * ts), ("F", (1 - w) * ts)):
                 n = max(2, int(sub * dur / ts))
-                for _ in range(n):
+                n += n % 2
+                for k in range(n):
+                    if slot == 0 and k == n // 2 and st != "F":
+                        self.i_sample = self.i
                     self._step(st, dur / n)
+            if slot == 0:
+                self.v2_sample = self.v2
 
 
 R_PORT = 0.1            # ohm: sets the open-loop current in the two checks below; its own loss is excluded
