@@ -15,8 +15,8 @@ a line-for-line port and tests/test_hybrid_dickson.py compares the two bit for b
 
 Why the trim moves time between the two A pulses. The obvious trim (longer A pulses, shorter B) changes
 the charge into C2 in two ways: directly, in proportion to the current, and through the inductor ripple
-it reshapes, which does not depend on the current. The two cancel near +20 A here, so that loop would
-change sign inside the normal range (tests/test_hybrid_dickson.py shows it). Moving time from one A
+it reshapes, which does not depend on the current. The two cancel at 14 to 20 A of step-down current, so that
+loop would change sign inside the normal range (tests/test_hybrid_dickson.py shows it). Moving time from one A
 pulse to the other leaves only the ripple term: the second A pulse sees more current, the B pulse does
 not, and the effect is the same at every current and in both directions.
 

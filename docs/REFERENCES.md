@@ -46,6 +46,24 @@ _Last verified: 2026-10-04. Generated from `data/references.json` by `scripts/ma
 - **In plain language:** Shows when adding a single inductor removes the charge-sharing loss (soft charging), the principle behind the flagship's SC region.
 - **Verification:** VERIFIED (Illinois Experts, DOI redirect)
 
+### Hybrid Switched-Capacitor Power Converters: Fundamental Limits and Design Techniques
+
+- **Authors:** Z. Ye (2020). **Venue:** PhD thesis, University of California, Berkeley.
+- **Link:** [https://escholarship.org/uc/item/5s36b083](https://escholarship.org/uc/item/5s36b083)
+- **Headline figure:** 99 % peak, 2500 W/in^3
+- **Exact conditions:** 48 V to 12 V, fixed 4:1 (unregulated), step-down. Full-load efficiency, gate-drive inclusion and the volume basis not confirmed from the abstract. Research stage.
+- **In plain language:** Sets out the limits of switched-capacitor converters and builds a resonant 4:1 one.
+- **Verification:** PARTIAL (abstract only)
+
+### A High Performance 48-to-8 V Multi-Resonant Switched-Capacitor Converter for Data Center Applications
+
+- **Authors:** R. A. Abramson, Z. Ye, R. C. N. Pilawa-Podgurski (2020). **Venue:** 22nd European Conference on Power Electronics and Applications (EPE'20 ECCE Europe), pp. 1-10.
+- **Link:** [10.23919/EPE20ECCEEurope43536.2020.9215857](https://doi.org/10.23919/EPE20ECCEEurope43536.2020.9215857)
+- **Headline figure:** 99.0 % peak, 97.1 % at full load, 2230 W/in^3
+- **Exact conditions:** 48 V to 8 V, fixed 6:1, 40 A (310 W), step-down, 68 kHz. Including gate drive: 98.5 % peak, 97.0 % full load. Density on the smallest box around the converter. Research stage.
+- **In plain language:** A resonant switched-capacitor converter that shows how little a fixed-ratio, nearly inductor-free stage can lose.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in full
+
 ## Devices
 
 ### Review of Commercial GaN Power Devices and GaN-Based Converter Design Challenges
@@ -102,6 +120,15 @@ _Last verified: 2026-10-04. Generated from `data/references.json` by `scripts/ma
 - **In plain language:** The only verified 100 V-class monolithic bidirectional GaN switch; used for the flagship's disconnect and bypass.
 - **Verification:** VERIFIED (product page)
 
+### EPC9165 quick start guide: 2 kW, 48 V/14 V bidirectional converter evaluation module
+
+- **Authors:** Efficient Power Conversion (EPC) (2022). **Venue:** EPC, version 1.0, 31 January 2022.
+- **Link:** [https://epc-co.com/epc/documents/guides/EPC9165_qsg.pdf](https://epc-co.com/epc/documents/guides/EPC9165_qsg.pdf)
+- **Headline figure:** 96.1 % at 14.3 V, 140 A
+- **Exact conditions:** 48 V input (from the figure caption), step-down, 14.3 V at 140 A, two-phase two-level converter with EPC2302, 500 kHz, 2000 LFM airflow with heatsink; board with heatsink 108 x 70 x 40 mm. Whether gate drive is included is not stated. Step-up operation is supported, but its efficiency is only plotted. Maker's own data.
+- **In plain language:** A maker's two-phase GaN half-bridge board, the plain magnetic converter of this comparison.
+- **Verification:** VERIFIED (maker's document read in full; own-product data)
+
 ## GaN buck-boost
 
 ### 600W Solar Power Optimizer Reference Design Based on GaN (TIDA-010949)
@@ -151,6 +178,24 @@ _Last verified: 2026-10-04. Generated from `data/references.json` by `scripts/ma
 - **In plain language:** Embedded flying capacitors move the piezo stage's best ratio from 2:1 to 3:1, reaching ~9:1 step-down efficiently.
 - **Verification:** VERIFIED (publisher page and PMC full text)
 
+### A Piezoelectric-Resonator-Based DC-DC Converter Demonstrating 1 kW/cm3 Resonator Power Density
+
+- **Authors:** J. D. Boles et al. (2023). **Venue:** IEEE Transactions on Power Electronics 38(3):2811-2815.
+- **Link:** [10.1109/TPEL.2022.3217773](https://doi.org/10.1109/TPEL.2022.3217773)
+- **Headline figure:** 93.3 % at 12 W; 1.01 kW/cm^3 of RESONATOR volume
+- **Exact conditions:** 275 V to 150 V, 12 W, 493 kHz, step-down, APC 841 ceramic disc 4.75 mm across, EPC2012C GaN. Auxiliary power EXCLUDED; the density counts the resonator alone, not the converter. The 98.2 % maximum in the paper is calculated, not measured. Research stage.
+- **In plain language:** A 12 mm^3 ceramic disc handles 12 W. The paper prints the disc's measured equivalent circuit, which the piezo model here uses.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in full
+
+### Optimized Resonators for Piezoelectric Power Conversion
+
+- **Authors:** W. D. Braun, E. A. Stolt, L. Gu, J. Segovia-Fernandez, S. Chakraborty, R. Lu, J. M. Rivas-Davila (2021). **Venue:** IEEE Open Journal of Power Electronics 2:212-224.
+- **Link:** [10.1109/OJPEL.2021.3067020](https://doi.org/10.1109/OJPEL.2021.3067020)
+- **Headline figure:** 95.2 %, 30.9 W
+- **Exact conditions:** Lithium niobate resonator, quality factor 4178, coupling kt^2 29 %. Voltages, density basis and gate-drive inclusion not confirmed from the abstract. Research stage.
+- **In plain language:** A single-crystal resonator carries tens of watts at a few megahertz.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); abstract only
+
 ## High-ratio hybrid SC
 
 ### A Regulated 48V-to-1V/100A 90.9%-Efficient Hybrid Converter for POL Applications in Data Centers and Telecommunication Systems
@@ -161,6 +206,49 @@ _Last verified: 2026-10-04. Generated from `data/references.json` by `scripts/ma
 - **Exact conditions:** Dual-phase multi-inductor hybrid; 90.9 % at 1 V / 30 A (100 A max); 93.6 % at 2 V / 35 A; 95.3 % at 5 V / 40 A; EPC2015c and EPC2023, 1 uH inductors; GATE-DRIVE LOSSES INCLUDED; 440 W/in^3 at 1 V. Frequency partly verified (333 kHz optimal, 167 kHz measured setting).
 - **In plain language:** An inductor-plus-capacitor hybrid steps 48 V directly to 1 V for processors at about 91 %.
 - **Verification:** VERIFIED (author PDF)
+
+### A Regulated Cascaded Hybrid Switched-Capacitor Converter with Soft-Charging and Zero Voltage Switching for 48-to-12-V Applications
+
+- **Authors:** T. Ge, Y. Zhu, R. C. N. Pilawa-Podgurski (2023). **Venue:** IEEE Applied Power Electronics Conference (APEC).
+- **Link:** [https://escholarship.org/content/qt01f4f45k/qt01f4f45k.pdf](https://escholarship.org/content/qt01f4f45k/qt01f4f45k.pdf)
+- **Headline figure:** 99.0 % peak, 97.3 % at full load, 3115 W/in^3
+- **Exact conditions:** 48 V to 12 V regulated, 80 A, step-down, 100 kHz, 25 V and 40 V silicon MOSFETs. Including gate drive at 54 V to 12 V: 98.6 % peak, 97.4 % full load. The basis of the power density is not stated. Research stage.
+- **In plain language:** A soft-switched 2:1 capacitor stage followed by a small regulated stage: the closest published match to the job of the hybrid flagship.
+- **Verification:** PARTIAL (author PDF read in full; DOI not confirmed)
+
+### Modified Split-Phase Switching with Improved Fly Capacitor Utilization in a 48V-to-POL Dual Inductor Hybrid-Dickson Converter
+
+- **Authors:** N. M. Ellis, R. C. N. Pilawa-Podgurski (2021). **Venue:** IEEE Energy Conversion Congress and Exposition (ECCE), pp. 1735-1740.
+- **Link:** [10.1109/ECCE47101.2021.9595225](https://doi.org/10.1109/ECCE47101.2021.9595225)
+- **Headline figure:** 93.8 % peak, 91.1 % at 50 A
+- **Exact conditions:** 48 V to 3 V, 750 kHz, step-down, gate drive EXCLUDED, 524 W/in^3 on the whole box. Research stage.
+- **In plain language:** A hybrid Dickson converter for processor supplies, with the extra switching steps an even ratio needs for soft charging.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in full
+
+### A Symmetric Dual-Inductor Hybrid Dickson Converter for Direct 48V-to-PoL Conversion
+
+- **Authors:** N. M. Ellis, R. C. N. Pilawa-Podgurski (2022). **Venue:** IEEE Applied Power Electronics Conference (APEC), pp. 1267-1271.
+- **Link:** [10.1109/APEC43599.2022.9773452](https://doi.org/10.1109/APEC43599.2022.9773452)
+- **Headline figure:** 89.8 % peak, 88.0 % at 45 A
+- **Exact conditions:** 48 V to 3 V, six-level Dickson network, step-down, gate drive EXCLUDED, 768 W/in^3 on the whole box. Research stage.
+- **In plain language:** A hybrid Dickson converter whose two halves mirror each other, so its flying capacitors charge softly.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in full
+
+### Dual Inductor Hybrid Converter for Point-of-Load Voltage Regulator Modules
+
+- **Authors:** G.-S. Seo, R. Das, H.-P. Le (2020). **Venue:** IEEE Transactions on Industry Applications 56(1):367-377.
+- **Link:** [10.1109/TIA.2019.2941945](https://doi.org/10.1109/TIA.2019.2941945)
+- **Headline figure:** 95.02 % peak, 225 W/in^3
+- **Exact conditions:** 6:1 dual-inductor hybrid Dickson prototype, 20 W, 300 kHz GaN, step-down. Research stage.
+- **In plain language:** Explains the hybrid Dickson family with two inductors and shows why its capacitors can charge without loss.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in part
+
+### An Active Split-Phase Control Technique for Hybrid Switched-Capacitor Converters Using Capacitor Voltage Discontinuity Detection
+
+- **Authors:** R. A. Abramson et al. (2023). **Venue:** IEEE 24th Workshop on Control and Modeling for Power Electronics (COMPEL), pp. 1-7.
+- **Link:** [10.1109/COMPEL52896.2023.10221011](https://doi.org/10.1109/COMPEL52896.2023.10221011)
+- **In plain language:** States that a hybrid Dickson converter soft-charges by capacitor sizing alone only at odd ratios, and otherwise needs split-phase control. The reason the flagship is 3:1 and not 4:1.
+- **Verification:** VERIFIED (Crossref, 2026-12-28); author PDF read in full
 
 ## Flying-capacitor buck-boost
 

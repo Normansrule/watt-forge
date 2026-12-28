@@ -72,4 +72,6 @@ def results() -> dict:
             "m_volume_for_h_loss": _same_loss_volume(points["H"]["down"]["loss"], pareto),
             "mismatch": {f"{x:g}": hd.run_open(25.0, c2=x * hd.SPEC["c_fly"])["p_res"]
                          for x in (1.0, 0.9, 0.8, 0.6)},
+            "trim": {name: {f"{i:g}": hd.trim_effect(i, w) for i in (28.0, 14.0, 0.0, -14.0, -28.0)}
+                     for name, w in (("a_vs_b", (0.01, 0.01, -0.02)), ("a_vs_a", (0.01, -0.01, 0.0)))},
             "piezo": piezo_study(), "rds_on": devices.get(hd.SPEC["device"]).rds(hd.SPEC["tj"])}

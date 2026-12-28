@@ -30,6 +30,7 @@ icons:              ## raster icons for the installable web app and the desktop 
 figures:            ## README/site charts, hero GIF, animated schematics
 	$(PY) scripts/make_charts.py
 	$(PY) scripts/make_diagrams.py
+	$(PY) scripts/make_comparison_charts.py
 
 site:               ## wrap site/*.html fragments into docs/
 	$(PY) scripts/build_site.py
@@ -55,12 +56,13 @@ desktop-dev:        ## run the desktop app without installing it
 
 check-generated:    ## fail if committed generated files are stale
 	$(MAKE) data site
-	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest hardware/flagship/loss_model.xlsx hardware/flagship/spice notebooks library/*/sim
+	git diff --exit-code -- data docs/data docs/js/data docs/REFERENCES.md tests/fixtures docs/*.html docs/learn docs/tools docs/sw.js docs/manifest.webmanifest hardware/flagship/loss_model.xlsx hardware/flagship/spice notebooks library/*/sim library/hybrid-dickson-48v-12v-bidir
 
 firmware:           ## cross-compile the converter library firmware (needs arm-none-eabi-gcc)
 	$(MAKE) -C library/solar-12v-mppt/firmware
 	$(MAKE) -C library/common/firmware
 	$(MAKE) -C library/phone-charge-pump-2to1/firmware
+	$(MAKE) -C library/hybrid-dickson-48v-12v-bidir/firmware
 
 zip:                ## repository ZIP without caches (what the publish script expects)
 	$(PY) scripts/make_zip.py

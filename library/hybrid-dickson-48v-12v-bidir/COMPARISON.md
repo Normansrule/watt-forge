@@ -36,8 +36,8 @@ directions (step-down from 48 V, step-up from 12 V). C is fixed-ratio, so its ou
 12 V minus its droop and it is compared on loss only, not regulation.
 
 - Same switch for M, C and H (EPC2302, 100 V GaN, verified datasheet values), one per position.
-- Same inductor core and copper window for M and H. Each picks its own turns and switching frequency
-  to minimise loss at half load, under the same peak flux density limit.
+- Same inductor core volume for M and H, swept from 0.1 to 8 cm^3. Each picks its own turns, inductance
+  and switching frequency to minimise loss at half load, under the same peak flux density limit.
 - Same capacitor technology for C and H, and the same total flying-capacitor energy rating.
 - Gate-drive power is included for all. Controller and sensing power is excluded for all.
 - P is evaluated on a resonator whose equivalent circuit was *measured* in a cited paper, at that
@@ -81,3 +81,8 @@ is written out. Figures that could only be read off a plot are not used.
 ## Change log
 
 - 2026-12-28: first version.
+- 2026-12-28, before the results were written up: (1) one fixed core became a sweep of core volume, because
+  a single size decides the winner by itself; (2) added R, the 4:1 capacitor converter with small resonant
+  inductors, because comparing only the hard-charged version would flatter the hybrid; (3) flying-capacitor
+  ripple limited to 2.5 V, because the optimiser otherwise ran to frequencies the loss model does not cover;
+  (4) the hybrid's own row uses the board's design values, not a separate optimum.

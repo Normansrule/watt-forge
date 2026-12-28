@@ -345,6 +345,22 @@ def run_open(i_target: float, s=SPEC, c1=None, c2=None, cycles=400, meas=100, su
             "p_res": b.e_r / b.t, "v1": b.v1, "v2": b.v2, "info": info}
 
 
+def trim_effect(i_target: float, trim, s=SPEC, settle=240, n=16) -> float:
+    """Volts per cycle that a trim adds to C2: `trim` is what is added to the widths of the first A, the
+    second A and the B pulse (fractions of a slot). Difference between trimmed and untrimmed runs."""
+    _, info = _h_losses(s, i_target, s["vh"])
+    ends = []
+    for k in (0.0, 1.0):
+        b = Bridge(s, "h", i=i_target - info["ripple"] / 2)
+        b.droop = (R_PORT / 10, i_target)                    # small, or it damps the ripple the trim acts through
+        d = info["d"]
+        for c in range(settle + n):
+            g = k if c >= settle else 0.0
+            b.cycle(d + g * trim[0], d + g * trim[2], 60, d + g * trim[1])
+        ends.append(b.v2)
+    return (ends[1] - ends[0]) / n
+
+
 # ---------------------------------------------------------------- ngspice
 def netlist(i_target: float, s=SPEC, c1=None, c2=None, dead=0.0, coss=False, periods=150, meas=30) -> str:
     """Switching netlist between two stiff ports. dead: dead time [s]; coss=True adds each switch's
