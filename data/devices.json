@@ -100,6 +100,16 @@
       "notes": "Datasheet gives Eoss 29 uJ at 400 V; qoss_nc derived from Eoss with the exponent fitted on IMT65R010M2H. Qrr 432 nC is at 400 V and 175 C, so it overstates recovery at 30-60 V. There is no SiC MOSFET near 100 V; this part is here to show why."
     },
     {
+      "id": "C3M0032120K", "maker": "Wolfspeed", "tech": "SiC", "vds": 1200,
+      "rds_typ_mohm": 32, "rds_max_mohm": 43, "rds_tc": 0.0053,
+      "qg_nc": 118, "qgd_nc": 34, "qoss_nc": 279.5, "qoss_v": 800, "coss_er_pf": null, "coss_tr_pf": null,
+      "qoss_exp": 0.515, "qrr_nc": 478, "vsd": 4.6, "vdrv": 15, "vpl": 8.0, "rg_ohm": 1.7,
+      "id_a": 69, "package": "TO-247-4",
+      "url": "https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_C3M0032120K_data_sheet.pdf",
+      "verified": ["vds", "rds_typ_mohm", "rds_max_mohm", "qg_nc", "qgd_nc", "qrr_nc", "vsd", "rg_ohm", "id_a", "package"],
+      "notes": "Datasheet Rev. 6 (Sept 2024), read 2026-12-28. rds_tc from 32 mOhm at 25 C and 57.6 mOhm at 175 C. The datasheet gives Eoss 76 uJ without its voltage in the text; qoss_nc assumes 800 V and reuses the C3M0015065K exponent (ESTIMATE). Qrr 478 nC is at 800 V, 40 A, 175 C. No Miller plateau voltage in the datasheet: vpl 8.0 is the same ESTIMATE used for C3M0015065K. Added for pv-string-boost-sic: an 800 V bus needs 1200 V parts."
+    },
+    {
       "id": "IMT65R010M2H", "maker": "Infineon", "tech": "SiC", "vds": 650,
       "rds_typ_mohm": 10.0, "rds_max_mohm": 13.1, "rds_tc": 0.004,
       "qg_nc": 113, "qgd_nc": 21, "qoss_nc": 212, "qoss_v": 400, "coss_er_pf": null, "coss_tr_pf": null,

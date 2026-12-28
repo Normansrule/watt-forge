@@ -18,6 +18,9 @@ controller loss): ESTIMATE, unmeasured.
 **Simulation.** `sim/ladder-cell-balancer.cir` runs the switching circuit in ngspice; `tests/test_library.py` checks
 it against the model.
 
-**Control.** Planned: the RP2040 enables the clock when the measured spread exceeds a threshold and stops it below another (the switching loss is wasted when the cells already agree).
+**Control.** `firmware/core/lb_enable.c` (port of `watt_forge/library/sc_control.py`, thresholds in
+`firmware/lb_config.h`): the RP2040 runs the clock above 20 mV of spread and stops it below
+5 mV (the switching loss is wasted once the cells agree), and never while a cell is outside
+2800-4250 mV (TYPICAL limits).
 
-**Still to do.** The enable logic, cell measurement, switch choice, schematic and layout.
+**Still to do.** Cell measurement, the clock hardware layer, the level-shifted gate drive for the floating switches, switch choice, schematic and layout.

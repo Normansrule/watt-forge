@@ -19,6 +19,10 @@ controller loss): ESTIMATE, unmeasured.
 **Simulation.** `sim/dickson-bias-15v.cir` runs the switching circuit in ngspice; `tests/test_library.py` checks
 it against the model.
 
-**Control.** Planned: an RP2040 PIO clock whose frequency an integer loop sets from the output voltage.
+**Control.** `firmware/core/dk_loop.c` (port of `watt_forge/library/sc_control.py`, constants in
+`firmware/dk_config.h`): at 1 kHz the RP2040 integrates the output error into the clock frequency
+(505-44900 Hz), soft start over 60 ms, latch-off above 115 % of target. Simulated on the averaged
+model (output capacitor charged through R_out(f)): start-up overshoot +1.7 %, half to full load -4.8 %,
+input 3.3 to 3.0 V -3.9 %, settles within 0.01 %.
 
-**Still to do.** The frequency loop, switch choice, schematic and layout.
+**Still to do.** The PIO clock and ADC hardware layer, switch choice, schematic and layout.

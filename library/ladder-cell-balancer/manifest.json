@@ -14,7 +14,9 @@
    "status": "simulated"
   },
   "firmware": {
-   "status": "planned"
+   "path": "firmware/core/lb_enable.c",
+   "status": "in_progress",
+   "note": "enable logic + parity test; no hardware layer"
   },
   "schematic": {
    "status": "planned"

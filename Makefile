@@ -61,6 +61,8 @@ firmware:           ## cross-compile the converter library firmware (needs arm-n
 	$(MAKE) -C library/solar-12v-mppt/firmware
 	$(MAKE) -C library/common/firmware
 	$(MAKE) -C library/phone-charge-pump-2to1/firmware
+	$(MAKE) -C library/dickson-bias-15v/firmware
+	$(MAKE) -C library/ladder-cell-balancer/firmware
 
 zip:                ## repository ZIP without caches (what the publish script expects)
 	$(PY) scripts/make_zip.py

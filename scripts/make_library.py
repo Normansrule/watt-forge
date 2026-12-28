@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from watt_forge import pv
-from watt_forge.library import cascade, catalog, cp_direct, loop, sc_models as sc, solar_12v as s12, wave1, wave2
+from watt_forge.library import cascade, catalog, cp_direct, loop, sc_control, sc_models as sc, solar_12v as s12, wave1, wave2
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
@@ -26,6 +26,10 @@ def _v(x):
     if x is None:
         return "AC"
     return f"{x[0]:g} to {x[1]:g} V" if isinstance(x, list) else f"{x:g} V"
+
+
+def _henry(x):
+    return f"{x * 1e3:.3g} mH" if x >= 1e-3 else f"{x * 1e6:.3g} uH"
 
 
 def _farad(c):
@@ -58,7 +62,9 @@ def two_level(cid):
                                                   "notes": d["notes"]}), indent=1) + "\n")
     write(folder / "sim" / f"{cid}.cir", wave1.spice_netlist(cid))
     pl = loop.plant(cid)
-    if cid in wave2.CASCADE:
+    if cid in wave2.NO_LOOP:
+        t = cfg = m = None
+    elif cid in wave2.CASCADE:
         t = cascade.tune(cid)
         cfg = cascade.config(cid, t)
         m = loop.metrics(cascade.simulate(cid, cfg))
@@ -67,18 +73,27 @@ def two_level(cid):
         cfg = loop.config(cid, t)
         m = loop.metrics(loop.simulate(cid, cfg))
     b = loop.bulk_cap(cid)
-    write(folder / "firmware" / "wf_config.h",
-          cascade.c_header(cid, cfg, t) if cid in wave2.CASCADE else loop.c_header(cid, cfg, t))
+    if cid not in wave2.NO_LOOP:
+        write(folder / "firmware" / "wf_config.h",
+              cascade.c_header(cid, cfg, t) if cid in wave2.CASCADE else loop.c_header(cid, cfg, t))
     damper = (f"An RC damper on the output, {_farad(b['c'])} in series with {_ohm(b['esr'])} "
               f"(a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC "
               f"resonance and carries the load step; the ceramic output capacitor above is sized for "
               f"ripple only. " if b["c"] else
               "The LED string's own slope resistance damps the output filter, so no damper is added. ")
-    sim_text = (f"""Closed-loop simulation
+    sim_text = "" if m is None else (f"""Closed-loop simulation
 (averaged model, 12-bit measurement): start-up overshoot {m['startup_overshoot_pct']:.1f} %, 50 to 100 % load step
 {m['load_step_dip_pct']:.1f} %, input ramped to {max(v for v, _ in loop.corners(cid)):g} V in 1 ms {m['line_ramp_peak_pct']:+.1f} %, settles within
 {abs(m['final_err_pct']):.2f} % of target.""")
-    if cid in wave2.CASCADE:
+    if cid in wave2.NO_LOOP:
+        control = ("""**Control: planned, not generated.** The 800 V bus is held by the inverter, so this stage does not
+regulate its output: it regulates the string voltage, to the operating point a maximum power point
+tracker asks for, through an inner inductor-current loop per phase (the cascade in
+`watt_forge/library/cascade.py`, with the outer loop's sign inverted: more current pulls the string
+voltage down). That plant (string model, input capacitor, fixed bus) is not written yet, and the
+tracker would reuse the perturb-and-observe step that solar-12v-mppt reserves for its author.
+""")
+    elif cid in wave2.CASCADE:
         ti, to = t["inner"], t["outer"]
         control = (f"""**Control** (`firmware/wf_config.h`, shared cascaded loop `library/common/firmware/wf_cascade.c`,
 port of `watt_forge/library/cascade.py`). At {loop.f_ctrl(cid) / 1e3:g} kHz: an outer voltage loop (soft start over
@@ -97,7 +112,7 @@ crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t[
 """)
     dev_note = (" The only silicon MOSFET in data/devices.json is a 100 V part; at this voltage and power its gate "
                 "charge and output capacitance dominate, so this efficiency is pessimistic.") if s["device"] == wave1.SI else ""
-    l2 = f"| L2 | {d['l2'] * 1e6:.3g} uH |\n" if d.get("l2") else ""
+    l2 = f"| L2 | {_henry(d['l2'])} |\n" if d.get("l2") else ""
     has_hw = (folder / "hardware" / "circuit.py").exists()
     hw_text = (f"""**Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
 `hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
@@ -121,7 +136,7 @@ first-order designer (`watt_forge/topologies.py`):
 | Quantity | Value |
 |---|---|
 | Duty cycle | {d['d']:.3f} |
-| L | {d['l'] * 1e6:.3g} uH |
+| L | {_henry(d['l'])} |
 {l2}| C out | {_farad(d['c_out'])} |
 | Inductor current{' (per phase)' if d.get('phases', 1) > 1 else ''} | {d['il']:.3g} A average, {d['delta_i']:.3g} A peak to peak |
 | Efficiency | {d['eta'] * 100:.1f} % ESTIMATE (first-order model, unmeasured) |
@@ -140,7 +155,8 @@ first-order designer (`watt_forge/topologies.py`):
         "model": model,
         "artifacts": {"model": {"path": "design.json", "status": "simulated"},
                       "simulation": {"path": f"sim/{cid}.cir", "status": "simulated"},
-                      "firmware": {"path": "firmware/wf_config.h", "status": "in_progress",
+                      "firmware": {"status": "planned", "note": "input-voltage (MPPT) control not written"}
+                      if cid in wave2.NO_LOOP else {"path": "firmware/wf_config.h", "status": "in_progress",
                                    "note": "loop constants + shared integer loop (library/common/firmware); "
                                            "no hardware layer yet"},
                       "schematic": ({"path": f"hardware/{cid}.kicad_sch", "status": "drawn",
@@ -214,7 +230,7 @@ pump's start-up (flying-capacitor pre-balance), a charge-pump IC choice, schemat
         "verification": "unbuilt: model and simulation only"}, indent=1) + "\n")
 
 
-def sc_entry(cid, why, model_text, netlist, control, todo):
+def sc_entry(cid, why, model_text, netlist, control, todo, firmware=None):
     e = catalog.by_id(cid)
     folder = LIB / cid
     write(folder / "sim" / f"{cid}.cir", netlist)
@@ -243,13 +259,22 @@ it against the model.
         "model": "watt_forge/library/sc_models.py",
         "artifacts": {"model": {"path": "watt_forge/library/sc_models.py", "status": "simulated"},
                       "simulation": {"path": f"sim/{cid}.cir", "status": "simulated"},
-                      "firmware": {"status": "planned"}, "schematic": {"status": "planned"},
+                      "firmware": firmware or {"status": "planned"}, "schematic": {"status": "planned"},
                       "layout": {"status": "planned"}},
         "verification": "unbuilt: model and switching simulation only"}, indent=1) + "\n")
 
 
 def sc_entries():
     d, ds = sc.dickson_point(), sc.DICKSON
+    dc = sc_control.dickson_cfg()
+    write(LIB / "dickson-bias-15v" / "firmware" / "dk_config.h", sc_control.dickson_c_header(dc))
+    write(LIB / "ladder-cell-balancer" / "firmware" / "lb_config.h", sc_control.ladder_c_header())
+    dr = sc_control.dickson_simulate(dc)["trace"]
+
+    def win(a, b):
+        return [v for t, v, _, _ in dr if a <= t < b]
+    dm = (100 * (max(win(0, 0.15)) / ds["vout"] - 1), 100 * (min(win(0.15, 0.25)) / ds["vout"] - 1),
+          100 * (min(win(0.25, 0.4)) / ds["vout"] - 1), 100 * (sum(win(0.39, 0.4)) / len(win(0.39, 0.4)) / ds["vout"] - 1))
     sc_entry("dickson-bias-15v",
              "A gate-driver bias of 15 V at a few milliamps from a 3.3 V rail: a Dickson charge pump needs no "
              "inductor, and at this power its capacitors are tiny.",
@@ -260,8 +285,14 @@ R_out {d['r_out']:.0f} Ohm and 15 V out ({d['f_range'][0] / 1e3:.1f} kHz at 3.6 
 1:{ds['n']} because 1:5 cannot reach 15 V from 3.0 V; the price is the intrinsic efficiency, {d['eta_intrinsic'] * 100:.0f} % at 3.3 V
 (15 V out of an ideal {ds['n'] * ds['vin']:g} V).""",
              sc.dickson_netlist(),
-             "Planned: an RP2040 PIO clock whose frequency an integer loop sets from the output voltage.",
-             "The frequency loop, switch choice, schematic and layout.")
+             f"""`firmware/core/dk_loop.c` (port of `watt_forge/library/sc_control.py`, constants in
+`firmware/dk_config.h`): at 1 kHz the RP2040 integrates the output error into the clock frequency
+({dc.f_min}-{dc.f_max} Hz), soft start over 60 ms, latch-off above 115 % of target. Simulated on the averaged
+model (output capacitor charged through R_out(f)): start-up overshoot {dm[0]:+.1f} %, half to full load {dm[1]:+.1f} %,
+input 3.3 to 3.0 V {dm[2]:+.1f} %, settles within {abs(dm[3]):.2f} %.""",
+             "The PIO clock and ADC hardware layer, switch choice, schematic and layout.",
+             {"path": "firmware/core/dk_loop.c", "status": "in_progress",
+              "note": "frequency loop + parity test; no hardware layer"})
     v0 = [3.70, 3.75, 3.70, 3.70]
     lb, ls = sc.ladder_balance(v0), sc.LADDER
     t10 = next(t for t, dv in lb["trace"] if dv < 0.010) / 3600
@@ -274,9 +305,14 @@ R_out {d['r_out']:.0f} Ohm and 15 V out ({d['f_range'][0] / 1e3:.1f} kHz at 3.6 
 (about 0.23 V per Ah mid-range, TYPICAL), one cell 50 mV high falls below 10 mV of spread in {t10:.1f} hours.
 The ladder's balancing current falls with the imbalance, so the last millivolts take longest.""",
              sc.ladder_netlist(v0),
-             "Planned: the RP2040 enables the clock when the measured spread exceeds a threshold and stops it "
-             "below another (the switching loss is wasted when the cells already agree).",
-             "The enable logic, cell measurement, switch choice, schematic and layout.")
+             f"""`firmware/core/lb_enable.c` (port of `watt_forge/library/sc_control.py`, thresholds in
+`firmware/lb_config.h`): the RP2040 runs the clock above {sc_control.LadderCfg().on_mv} mV of spread and stops it below
+{sc_control.LadderCfg().off_mv} mV (the switching loss is wasted once the cells agree), and never while a cell is outside
+{sc_control.LadderCfg().v_min_mv}-{sc_control.LadderCfg().v_max_mv} mV (TYPICAL limits).""",
+             "Cell measurement, the clock hardware layer, the level-shifted gate drive for the floating "
+             "switches, switch choice, schematic and layout.",
+             {"path": "firmware/core/lb_enable.c", "status": "in_progress",
+              "note": "enable logic + parity test; no hardware layer"})
     r, rs = sc.resc_point(), sc.RESC
     sc_entry("resc-54v-13v5-dcx",
              "A data-center board's 54 V bus to a 13.5 V intermediate bus without regulation (a DCX, direct "
