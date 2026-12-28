@@ -1,9 +1,5 @@
-"""Bidirectional hybrid Dickson flagship: loss models, simulations, controller, C port, comparison data.
-
-`balance_step` is left for Alek. The tests at the end describe what it has to do; they are expected to
-fail with NotImplementedError until it is written, and start passing by themselves after that."""
+"""Bidirectional hybrid Dickson flagship: loss models, simulations, controller, C port, comparison data."""
 import json
-import math
 import random
 import shutil
 import subprocess
@@ -206,9 +202,10 @@ def _run_c(exe, codes, count):
     return [list(map(int, line.split())) for line in out.splitlines()]
 
 
-def test_c_matches_python_bit_for_bit(build):
-    exe, cfg, rnd = build("host/hd_balance_none.c"), hc.Cfg(), random.Random(7)
-    runs = [(hc.bench(_reversal, balance=hc.no_trim, cycles=2700, skew=s)["codes"], cfg.pre_cycles) for s in (0.0, 0.0045)]
+@pytest.mark.parametrize("part,balance", [("core/hd_balance.c", hc.balance_step), ("host/hd_balance_none.c", hc.no_trim)])
+def test_c_matches_python_bit_for_bit(build, part, balance):
+    exe, cfg, rnd = build(part), hc.Cfg(), random.Random(7)
+    runs = [(hc.bench(_reversal, balance=balance, cycles=2700, skew=s)["codes"], cfg.pre_cycles) for s in (0.0, 0.0045)]
     for lo, hi, dv in ((900, 3200, 200), (0, 4095, 400)):                 # inside the limits, then anywhere
         for _ in range(1 if dv == 200 else 40):
             codes, req = [], 1
@@ -220,7 +217,7 @@ def test_c_matches_python_bit_for_bit(build):
     for codes, count in runs:
         c, want = hc.Ctrl(count=count), []
         for a in codes:
-            hc.tick(c, *a, cfg, hc.no_trim)
+            hc.tick(c, *a, cfg, balance)
             want.append(_state(c))
         assert _run_c(exe, codes, count) == want
 
@@ -229,58 +226,42 @@ def test_c_config_header_is_fresh():
     assert (FW / "core/hd_config.h").read_text() == hc.c_header()
 
 
-def _balance_written() -> bool:
-    try:
-        hc.balance_step(hc.BalanceState(), 32000, 48000, hc.Cfg())
-        return True
-    except NotImplementedError:
-        return False
+# ---------------------------------------------------------------- flying-capacitor balance
+OFF_TARGET = lambda x: x[3] - 2 / 3 * x[1]  # noqa: E731
 
 
-def test_c_balance_step_waits_for_or_matches_python(build):
-    exe, cfg = build("core/hd_balance.c"), hc.Cfg()
-    codes = hc.bench(_reversal, balance=hc.no_trim, cycles=600, v2=33.5)["codes"]
-    out = _run_c(exe, codes, cfg.pre_cycles)
-    if not _balance_written():
-        assert out[-1][:2] == [hc.FAULT, 6]                               # HD_F_TODO: refuses to switch
-        return
-    c, want = hc.Ctrl(count=cfg.pre_cycles), []
-    for a in codes:
-        hc.tick(c, *a, cfg)
-        want.append(_state(c))
-    assert out == want, "port balance_step to firmware/core/hd_balance.c"
-
-
-# ---------------------------------------------------------------- for Alek: what balance_step has to do
-todo = pytest.mark.xfail(raises=NotImplementedError, strict=False, reason="balance_step is Alek's to write")
-
-
-@todo
-def test_balance_step_pushes_the_right_way_and_stays_limited():
+def test_balance_step_pushes_the_right_way_and_does_not_wind_up():
     cfg = hc.Cfg()
     assert hc.balance_step(hc.BalanceState(), 31000, 48000, cfg) > 0      # C2 low: raise it
     assert hc.balance_step(hc.BalanceState(), 33000, 48000, cfg) < 0
+    assert hc.balance_step(hc.BalanceState(), 32000 + cfg.bal_dead_mv, 48000, cfg) == 0
     st = hc.BalanceState()
-    for _ in range(500):                                                  # long saturation must not wind up
-        t = hc.balance_step(st, 29000, 48000, cfg)
-        assert isinstance(t, int) and abs(t) <= cfg.trim_max_q15
-    after = [hc.balance_step(st, 33500, 48000, cfg) for _ in range(25)]
+    held = [hc.balance_step(st, 29000, 48000, cfg) for _ in range(500)]   # a long time at the limit ...
+    assert held[-1] == cfg.trim_max_q15 and st.integ == cfg.trim_max_q15 * 256
+    assert hc.balance_step(st, 32500, 48000, cfg) < cfg.trim_max_q15      # ... and it leaves the limit at once
+    after = [hc.balance_step(st, 33500, 48000, cfg) for _ in range(100)]
     assert after[-1] < 0
 
 
-@todo
-@pytest.mark.parametrize("profile", [_down(25.0), _down(0.0), _up(6.25)], ids=["25 A down", "no load", "full power up"])
-@pytest.mark.parametrize("v2", [30.5, 33.5])
+@pytest.mark.parametrize("profile", [_down(25.0), _down(0.0), _up(6.25), _up(0.5)],
+                         ids=["25 A down", "no load down", "full power up", "light load up"])
+@pytest.mark.parametrize("v2", [29.5, 34.5])
 def test_balance_recovers_from_a_disturbance(profile, v2):
     r = hc.bench(profile, cycles=2500, v2=v2)
     assert r["ctrl"].mode == hc.RUN
-    tail = [x[3] - 2 / 3 * x[1] for x in r["rows"][-200:]]
-    assert max(map(abs, tail)) < 1.0
+    assert max(abs(OFF_TARGET(x)) for x in r["rows"][-200:]) < 0.15
 
 
-@todo
-@pytest.mark.parametrize("skew", [0.0045, -0.0045])
-def test_balance_survives_a_reversal_with_10_ns_of_mismatch(skew):
-    r = hc.bench(_reversal, cycles=2700, skew=skew)
+@pytest.mark.parametrize("skew,c2", [(0.0, 1.0), (0.0045, 1.0), (-0.0045, 1.0), (0.0045, 0.8), (-0.0045, 0.8)])
+def test_balance_survives_a_reversal_with_mismatch(skew, c2):
+    """10 ns of gate-delay mismatch either way, and C2 20 % small: the first alone trips without balancing."""
+    r = hc.bench(_reversal, cycles=2700, skew=skew, c2_scale=c2)
     assert r["ctrl"].mode == hc.RUN
-    assert math.fabs(r["rows"][-1][3] - 2 / 3 * r["rows"][-1][1]) < 2.0
+    assert max(abs(OFF_TARGET(x)) for x in r["rows"]) < 3.0               # the fault window is 4 V
+    assert abs(OFF_TARGET(r["rows"][-1])) < 0.2
+
+
+@pytest.mark.parametrize("vh", [40.5, 60.0])
+def test_balance_holds_across_the_input_range(vh):
+    r = hc.bench(_down(20.0), cycles=2500, vh=vh, skew=0.0045)
+    assert r["ctrl"].mode == hc.RUN and abs(OFF_TARGET(r["rows"][-1])) < 0.15

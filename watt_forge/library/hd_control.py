@@ -10,8 +10,8 @@ a line-for-line port and tests/test_hybrid_dickson.py compares the two bit for b
                  The bridge's response from duty to current is the same in both directions.
     dead time    each edge gets the time its own current needs to swing the switch node (zero-voltage
                  switching), or a short fixed one when the current pushes the wrong way
-    balance      `balance_step`, LEFT FOR ALEK: how much time to move from the second A pulse to the
-                 first, to hold V(C2) at 2/3 of Vh
+    balance      `balance_step`: how much time to move from the second A pulse to the first, to hold
+                 V(C2) at 2/3 of Vh
 
 Why the trim moves time between the two A pulses. The obvious trim (longer A pulses, shorter B) changes
 the charge into C2 in two ways: directly, in proportion to the current, and through the inductor ripple
@@ -31,7 +31,7 @@ from . import hybrid_dickson as hd
 Q15 = 1 << 15
 OFF, PRECHARGE, RUN, FAULT = 0, 1, 2, 3
 STOP, STEP_DOWN, STEP_UP = 0, 1, 2                           # requests
-F_NONE, F_CURRENT, F_FLYCAP, F_VL_HIGH, F_VH_HIGH, F_VH_LOW = range(6)      # the C port adds HD_F_TODO
+F_NONE, F_CURRENT, F_FLYCAP, F_VL_HIGH, F_VH_HIGH, F_VH_LOW = range(6)
 
 # ADC full scales: 12 bit; the current amplifier sits at mid-scale for zero current
 VH_FS_MV, VL_FS_MV, V2_FS_MV, IL_FS_MA = 66000, 16500, 49500, 66000
@@ -71,6 +71,9 @@ class Cfg:
     ripple_k: int = 2421            # Ts / (2 L) x 2^10, in mA per mV
     # balance hook
     bal_div: int = 16               # cycles averaged per balance step
+    kp_bal: int = 45                # trim per mV x 2^8: removes about a quarter of an error per step
+    ki_bal: int = 3                 # and per step: settles in about 15 steps (1.6 ms)
+    bal_dead_mv: int = 24           # two ADC counts: below this, leave the pulses alone
     trim_max_q15: int = 655         # +-0.02 of a slot: about 1 V on C2 per balance step
     # protection (latched)
     i_trip_ma: int = 45000
@@ -83,7 +86,7 @@ class Cfg:
 
 @dataclass
 class BalanceState:
-    integ: int = 0                  # free for balance_step to use
+    integ: int = 0                  # trim that cancels a steady push, Q15 x 2^8
     trim_q15: int = 0               # last returned trim
 
 
@@ -98,18 +101,17 @@ def balance_step(st: BalanceState, v2_mv: int, vh_mv: int, cfg: Cfg) -> int:
         dV2 = t * Vl * Ts^2 / (2 L C)  per cycle, with Ts one slot
             = 3.15 V * t per cycle here, so a trim of 0.005 (164 in Q15) gives 0.25 V per call.
 
-    Things to decide:
-      * proportional only, or with an integrator (st.integ)? Unequal gate delays act like a constant
-        push on V(C2); proportional control alone settles where the trim cancels it, off target.
-      * with an integrator: how do you stop it winding up while the trim sits at its limit?
-      * the gain. V(C2) is itself an integrator, so a proportional step that removes the whole error
-        in one call is the edge of ringing; a quarter to a third of that is a calm start.
-      * a deadband: one ADC count is 12 mV of V2, and chasing it moves the pulses every call.
-      * the limit: +-cfg.trim_max_q15 (the caller clamps too, but your integrator needs to know).
-    Integers only, division truncating toward zero (tdiv), so the C port can match exactly.
+    Proportional plus integral. Unequal gate delays act like a constant push on V(C2); proportional
+    control alone would settle off target, where its trim cancels that push. The integrator finds the
+    cancelling trim instead. It stops at the trim limit, so it cannot wind up beyond what the pulses
+    can deliver. No current input is needed: the trim acts the same way at any current.
     """
-    # TODO(Alek): write the flying-capacitor balance step (about 5-10 lines).
-    raise NotImplementedError("balance_step: Alek's flying-capacitor balance step goes here")
+    e = 2 * vh_mv // 3 - v2_mv
+    if -cfg.bal_dead_mv <= e <= cfg.bal_dead_mv:
+        e = 0
+    top = cfg.trim_max_q15
+    st.integ = clamp(st.integ + cfg.ki_bal * e, -top * 256, top * 256)
+    return clamp(tdiv(cfg.kp_bal * e + st.integ, 256), -top, top)
 
 
 @dataclass

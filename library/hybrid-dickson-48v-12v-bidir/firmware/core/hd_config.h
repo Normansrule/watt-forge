@@ -21,6 +21,9 @@
 #define HD_DT_HARD        14
 #define HD_RIPPLE_K       2421
 #define HD_BAL_DIV        16
+#define HD_KP_BAL         45
+#define HD_KI_BAL         3
+#define HD_BAL_DEAD_MV    24
 #define HD_TRIM_MAX_Q15   655
 #define HD_I_TRIP_MA      45000
 #define HD_V2_WIN_MV      4000

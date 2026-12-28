@@ -137,22 +137,22 @@ def measured(m, refs):
 
 
 def reversal():
-    """Closed-loop run with a change of power direction, balance trim held at zero (Alek's step is open)."""
+    """Closed-loop run with a change of power direction, with and without the balance step."""
     from watt_forge.library import hd_control as hc
     fig, axs = plt.subplots(3, 1, figsize=(8.6, 6.6), sharex=True)
 
     def profile(k):
         return (hc.STEP_DOWN, 25.0) if k < 900 else (hc.STEP_UP, 6.0) if k < 1800 else (hc.STEP_DOWN, 8.0)
-    runs = [("matched gate delays", 0.0, S[0]), ("A pulses 10 ns too long", 0.0045, S[1])]
-    for name, skew, c in runs:
-        r = hc.bench(profile, balance=hc.no_trim, cycles=2700, skew=skew)["rows"]
+    runs = [("balance step on", hc.balance_step, S[0]), ("balance trim held at zero", hc.no_trim, S[1])]
+    for name, step, c in runs:
+        r = hc.bench(profile, balance=step, cycles=2700, skew=0.0045)["rows"]
         t = [1000 * x[0] for x in r]
         axs[0].plot(t, [x[4] for x in r], color=c, lw=1.6, label=name)
         axs[1].plot(t, [x[2] / 12 * 100 for x in r], color=c, lw=1.6)
         axs[2].plot(t, [x[3] - 2 / 3 * x[1] for x in r], color=c, lw=1.6)
         if r[-1][7] == hc.FAULT:
             axs[2].plot(t[-1], r[-1][3] - 2 / 3 * r[-1][1], "o", ms=8, color=c)
-            axs[2].annotate("flying-capacitor fault:\nswitched off", (t[-1], r[-1][3] - 2 / 3 * r[-1][1]), (t[-1] + 1.2, -3.6),
+            axs[2].annotate("flying-capacitor\nfault: switched off", (t[-1], r[-1][3] - 2 / 3 * r[-1][1]), (t[-1] + 1.2, -3.6),
                             fontsize=9, color=T["text2"], arrowprops=dict(arrowstyle="-", color=T["muted"], lw=1))
     axs[0].axhline(0, color=T["muted"], lw=0.8)
     axs[0].set_ylabel("Inductor\ncurrent (A)")
@@ -167,11 +167,11 @@ def reversal():
         ax.axvline(6, color=T["muted"], lw=0.8)
         ax.axvline(12, color=T["muted"], lw=0.8)
     fig.legend(loc="upper left", bbox_to_anchor=(0.0, 0.955), ncol=2, fontsize=9)
-    fig.suptitle("SIMULATED: power reversal without the balance step", x=0.01, ha="left", fontsize=12.5,
+    fig.suptitle("SIMULATED: power reversal with A pulses 10 ns too long", x=0.01, ha="left", fontsize=12.5,
                  fontweight="semibold", y=0.99)
     fig.subplots_adjust(top=0.89, left=0.13)
     note(fig, "Integer controller and switching power stage together, one step per 150 kHz cycle. The load on the regulated side "
-              "changes at once.\nBalance trim held at zero because balance_step is not written yet.", y=0.03)
+              "changes at once.\nBoth runs have the same 10 ns gate-delay mismatch; the only difference is the balance step.", y=0.03)
     save(fig, "reversal")
 
 

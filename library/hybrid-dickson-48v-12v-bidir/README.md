@@ -12,7 +12,7 @@ power in either direction.
 | [RESULTS.md](RESULTS.md) | magnetic, capacitive, hybrid and piezoelectric conversion compared, with loss charts |
 | `measured.json` | the published measurements and every condition |
 | `watt_forge/library/hybrid_dickson.py` | loss models, switching simulator, ngspice netlists |
-| `watt_forge/library/hd_control.py` | the controller, **including the step left to write** |
+| `watt_forge/library/hd_control.py` | the controller, with the balance step |
 | `watt_forge/library/piezo.py` | the piezoelectric stage |
 
 ## How it works
@@ -40,8 +40,8 @@ side (16 V), so one small inductor (0.47 uH) is enough. C1 rests at a third of t
 - **Dead time.** Each edge gets the time its own current needs to move about 168 nC, between 5 and 60 ns. A
   hard edge gets a fixed 10 ns, because waiting would only add reverse-conduction loss.
 - **Balance.** State A forces V(C1) + V(C2) = V(48 V side), which leaves one voltage to control. The trim moves
-  time from the second A pulse to the first. **`balance_step` is not written yet: it is Alek's.** Until it is,
-  the firmware stops before switching.
+  time from the second A pulse to the first. `balance_step` sets it with a proportional-integral loop, once every 16 cycles; the integral finds
+  the trim that cancels unequal gate delays.
 
 ## Figures at a glance
 

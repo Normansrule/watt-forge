@@ -201,7 +201,7 @@ void DMA1_Channel1_IRQHandler(void)
     if (hd_tick(&ctrl, adc_buf[2], adc_buf[1], v2, adc_buf[0], request()) == HD_RUN) {
         pwm_set(ctrl.w1_q15, ctrl.w2_q15, ctrl.d_q15, ctrl.dt_rise, ctrl.dt_fall);
     } else {
-        outputs(0);                                         /* off, pre-charge, fault, or balance unwritten */
+        outputs(0);                                         /* off, pre-charge or fault */
         started = 0u;
     }
     cycles++;

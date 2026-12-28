@@ -50,7 +50,6 @@ int32_t hd_tick(hd_ctrl_t *c, int32_t vh_adc, int32_t vl_adc, int32_t v2_adc, in
         c->acc_v2 = c->acc_vh = c->acc_n = 0;
         c->bal.integ = c->bal.trim_q15 = 0;
         t = hd_balance_step(&c->bal, v2, vh);
-        if (t == HD_BALANCE_TODO) return fail(c, HD_F_TODO);
         c->bal.trim_q15 = hd_clamp(t, -HD_TRIM_MAX_Q15, HD_TRIM_MAX_Q15);
     }
 
@@ -84,7 +83,6 @@ int32_t hd_tick(hd_ctrl_t *c, int32_t vh_adc, int32_t vl_adc, int32_t v2_adc, in
     c->acc_vh += vh;
     if (++c->acc_n == HD_BAL_DIV) {
         t = hd_balance_step(&c->bal, c->acc_v2 / c->acc_n, c->acc_vh / c->acc_n);
-        if (t == HD_BALANCE_TODO) return fail(c, HD_F_TODO);
         c->bal.trim_q15 = hd_clamp(t, -HD_TRIM_MAX_Q15, HD_TRIM_MAX_Q15);
         c->acc_v2 = c->acc_vh = c->acc_n = 0;
     }

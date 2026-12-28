@@ -134,8 +134,9 @@ Resonator loss: {pz['sim']['loss']:.3f} W simulated, {pz['sim_model_loss']:.3f} 
 1. **Soft charging: pass.** With matched capacitors the switching simulation loses {mm['1']:.2f} W at 25 A, within 2 % of
    conduction alone. A 10 % smaller C2 costs {100 * (mm['0.9'] / mm['1'] - 1):.0f} % more, 20 % smaller {100 * (mm['0.8'] / mm['1'] - 1):.0f} %, 40 % smaller {100 * (mm['0.6'] / mm['1'] - 1):.0f} %.
 2. **Model against simulation: pass** within 10 % in both directions, in Python and in ngspice.
-3. **Flying-capacitor balance: OPEN.** `balance_step` is left for the author to write. What is known so far:
-   without it, 10 ns of gate-delay mismatch trips the flying-capacitor fault during a power reversal.
+3. **Flying-capacitor balance: pass in simulation.** With 10 ns of gate-delay mismatch either way, and with C2 20 %
+   small, a power reversal keeps V(C2) within 3 V of its target (the fault window is 4 V), and it settles
+   within 0.2 V. With the trim held at zero, the same 10 ns trips the fault. Not tested on hardware.
 4. **Hybrid beats magnetic at equal inductor volume: pass up to about 2.5 cm^3, fail from 4 cm^3 up.**
 
 ## A finding on the balance trim
@@ -171,7 +172,7 @@ power in either direction.
 | [RESULTS.md](RESULTS.md) | magnetic, capacitive, hybrid and piezoelectric conversion compared, with loss charts |
 | `measured.json` | the published measurements and every condition |
 | `watt_forge/library/hybrid_dickson.py` | loss models, switching simulator, ngspice netlists |
-| `watt_forge/library/hd_control.py` | the controller, **including the step left to write** |
+| `watt_forge/library/hd_control.py` | the controller, with the balance step |
 | `watt_forge/library/piezo.py` | the piezoelectric stage |
 
 ## How it works
@@ -199,8 +200,8 @@ side (16 V), so one small inductor ({s['l'] * 1e6:g} uH) is enough. C1 rests at 
 - **Dead time.** Each edge gets the time its own current needs to move about 168 nC, between 5 and 60 ns. A
   hard edge gets a fixed 10 ns, because waiting would only add reverse-conduction loss.
 - **Balance.** State A forces V(C1) + V(C2) = V(48 V side), which leaves one voltage to control. The trim moves
-  time from the second A pulse to the first. **`balance_step` is not written yet: it is Alek's.** Until it is,
-  the firmware stops before switching.
+  time from the second A pulse to the first. `balance_step` sets it with a proportional-integral loop, once every 16 cycles; the integral finds
+  the trim that cancels unequal gate delays.
 
 ## Figures at a glance
 
@@ -249,7 +250,7 @@ def manifest(hw):
                 "piezoelectric": {"path": "watt_forge/library/piezo.py", "status": "simulated"},
                 "simulation": {"path": f"sim/{CID}-step-down.cir", "status": "simulated"},
                 "firmware": {"path": "firmware/", "status": "in_progress",
-                             "note": "integer core matches Python bit for bit; balance_step left for Alek; "
+                             "note": "integer core matches Python bit for bit; "
                                      "STM32G474 layer compile-checked only"}, **hw},
             "verification": "unbuilt: model and simulation only"}
 

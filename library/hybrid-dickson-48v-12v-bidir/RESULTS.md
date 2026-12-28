@@ -121,8 +121,9 @@ Resonator loss: 0.127 W simulated, 0.126 W by formula.
 1. **Soft charging: pass.** With matched capacitors the switching simulation loses 2.77 W at 25 A, within 2 % of
    conduction alone. A 10 % smaller C2 costs 2 % more, 20 % smaller 7 %, 40 % smaller 37 %.
 2. **Model against simulation: pass** within 10 % in both directions, in Python and in ngspice.
-3. **Flying-capacitor balance: OPEN.** `balance_step` is left for the author to write. What is known so far:
-   without it, 10 ns of gate-delay mismatch trips the flying-capacitor fault during a power reversal.
+3. **Flying-capacitor balance: pass in simulation.** With 10 ns of gate-delay mismatch either way, and with C2 20 %
+   small, a power reversal keeps V(C2) within 3 V of its target (the fault window is 4 V), and it settles
+   within 0.2 V. With the trim held at zero, the same 10 ns trips the fault. Not tested on hardware.
 4. **Hybrid beats magnetic at equal inductor volume: pass up to about 2.5 cm^3, fail from 4 cm^3 up.**
 
 ## A finding on the balance trim

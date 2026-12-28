@@ -25,9 +25,9 @@ $(BUILD)/hd_g474.bin: $(BUILD)/hd_g474.elf
 	arm-none-eabi-objcopy -O binary $< $@
 
 host: $(BUILD)/hd_host
-$(BUILD)/hd_host: core/hd.c core/hd.h core/hd_config.h host/hd_host.c host/hd_balance_none.c
+$(BUILD)/hd_host: core/hd.c core/hd.h core/hd_config.h host/hd_host.c core/hd_balance.c
 	mkdir -p $(BUILD)
-	cc -std=c99 -O2 -Wall -Wextra -Werror -Wconversion -Icore -o $@ core/hd.c host/hd_balance_none.c host/hd_host.c
+	cc -std=c99 -O2 -Wall -Wextra -Werror -Wconversion -Icore -o $@ core/hd.c core/hd_balance.c host/hd_host.c
 
 clean:
 	rm -rf $(BUILD)

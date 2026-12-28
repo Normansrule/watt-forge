@@ -9,9 +9,7 @@
 #define HD_Q15 32768
 enum { HD_OFF, HD_PRECHARGE, HD_RUN, HD_FAULT };
 enum { HD_STOP, HD_STEP_DOWN, HD_STEP_UP };
-enum { HD_F_NONE, HD_F_CURRENT, HD_F_FLYCAP, HD_F_VL_HIGH, HD_F_VH_HIGH, HD_F_VH_LOW, HD_F_TODO };
-
-#define HD_BALANCE_TODO INT32_MIN    /* hd_balance_step is not written yet: switching stays disabled */
+enum { HD_F_NONE, HD_F_CURRENT, HD_F_FLYCAP, HD_F_VL_HIGH, HD_F_VH_HIGH, HD_F_VH_LOW };
 
 typedef struct { int32_t integ, trim_q15; } hd_balance_t;
 
