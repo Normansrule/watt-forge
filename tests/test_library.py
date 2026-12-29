@@ -329,7 +329,7 @@ from watt_forge.library import loop  # noqa: E402
 
 from watt_forge.library import cascade, wave2  # noqa: E402
 
-LOOP_IDS = sorted(set(wave1.SPECS) - wave2.CASCADE)
+LOOP_IDS = sorted(set(wave1.SPECS) - wave2.CASCADE - wave2.NO_LOOP)
 CASCADE_IDS = sorted(wave2.CASCADE)
 _TUNED = {}
 
@@ -627,3 +627,76 @@ def test_sc_resc_matches_ngspice():
     r = spice.run(sc_models.resc_netlist(), timeout_s=300)
     v = sc_models.RESC["vin"] / 4
     assert (v - r["vout"]) == pytest.approx(v - p["vout"], rel=0.10)
+
+
+# ---------------------------------------------------------------- switched-capacitor control
+from watt_forge.library import sc_control  # noqa: E402
+
+
+def test_dickson_loop_regulates():
+    s = sc_models.DICKSON
+    r = sc_control.dickson_simulate()
+    assert not r["fault"]
+
+    def w(a, b):
+        return [v for t, v, _, _ in r["trace"] if a <= t < b]
+    assert abs(sum(w(0.39, 0.4)) / len(w(0.39, 0.4)) / s["vout"] - 1) < 0.005
+    assert max(w(0, 0.15)) < 1.03 * s["vout"]
+    assert min(w(0.15, 0.25)) > 0.93 * s["vout"] and min(w(0.25, 0.4)) > 0.93 * s["vout"]
+
+
+def test_sc_control_headers_are_fresh():
+    assert (ROOT / "library/dickson-bias-15v/firmware/dk_config.h").read_text() == sc_control.dickson_c_header()
+    assert (ROOT / "library/ladder-cell-balancer/firmware/lb_config.h").read_text() == sc_control.ladder_c_header()
+
+
+def test_ladder_enable_hysteresis_and_limits():
+    c = sc_control.LadderCfg()
+    assert sc_control.ladder_step(c, 0, [3700, 3730, 3700, 3700]) == 1
+    assert sc_control.ladder_step(c, 1, [3700, 3710, 3700, 3700]) == 1        # inside the band: keep
+    assert sc_control.ladder_step(c, 0, [3700, 3710, 3700, 3700]) == 0
+    assert sc_control.ladder_step(c, 1, [3700, 3703, 3700, 3700]) == 0
+    assert sc_control.ladder_step(c, 1, [2700, 3730, 3700, 3700]) == 0        # a cell out of range
+
+
+def _sc_host(tmp_path, folder, name):
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not installed")
+    src = ROOT / "library" / folder / "firmware"
+    exe = tmp_path / name
+    subprocess.run(["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-Wconversion", f"-I{src / 'core'}", "-o",
+                    str(exe), *[str(p) for p in (src / "core").glob("*.c")], str(src / "host" / f"{name}.c")], check=True)
+    return exe
+
+
+def test_dickson_loop_c_matches_python(tmp_path):
+    import random
+    exe = _sc_host(tmp_path, "dickson-bias-15v", "dk_host")
+    c = sc_control.dickson_cfg()
+    rng = random.Random(3)
+    meas = [m for _, _, _, m in sc_control.dickson_simulate(c)["trace"]][:400]
+    meas += [rng.randint(0, 3700) for _ in range(300)] + [rng.randint(3000, 4095) for _ in range(50)]
+    st = sc_control.DicksonState()
+    want = []
+    for m in meas:
+        want.append(f"{sc_control.dickson_step(c, st, m)} {st.fault}")
+    args = [str(getattr(c, k)) for k in c.__dataclass_fields__]
+    r = subprocess.run([str(exe), *args], input="\n".join(map(str, meas)) + "\n", capture_output=True, text=True)
+    assert r.stdout.split("\n")[:-1] == want
+
+
+def test_ladder_enable_c_matches_python(tmp_path):
+    import random
+    exe = _sc_host(tmp_path, "ladder-cell-balancer", "lb_host")
+    c = sc_control.LadderCfg()
+    rng = random.Random(4)
+    rows = [[rng.randint(3650, 3760) for _ in range(4)] for _ in range(500)]
+    rows += [[rng.randint(2600, 4400) for _ in range(4)] for _ in range(200)]
+    en, want = 0, []
+    for v in rows:
+        en = sc_control.ladder_step(c, en, v)
+        want.append(str(en))
+    args = [str(getattr(c, k)) for k in c.__dataclass_fields__]
+    r = subprocess.run([str(exe), *args], input="".join(" ".join(map(str, v)) + "\n" for v in rows),
+                       capture_output=True, text=True)
+    assert r.stdout.split("\n")[:-1] == want

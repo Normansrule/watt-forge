@@ -6,9 +6,23 @@
  "model": "watt_forge/library/wave2.py",
  "artifacts": {
   "model": {
+   "path": "design.json",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/pv-string-boost-sic.cir",
+   "status": "simulated"
+  },
+  "firmware": {
    "status": "planned",
-   "blocked": "800 V out needs 1200 V SiC switches; data/devices.json holds only 650 V SiC parts. Waits for a verified 1200 V SiC device entry."
+   "note": "input-voltage (MPPT) control not written"
+  },
+  "schematic": {
+   "status": "planned"
+  },
+  "layout": {
+   "status": "planned"
   }
  },
- "verification": "not started"
+ "verification": "unbuilt: first-order model and open-loop simulation only"
 }

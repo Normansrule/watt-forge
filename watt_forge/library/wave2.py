@@ -11,17 +11,21 @@ Every efficiency is an ESTIMATE from a first-order model. REFERENCE ONLY.
 """
 from __future__ import annotations
 
-SI, SIC = "ISC030N10NM6", "C3M0015065K"
+SI, SIC, SIC12 = "ISC030N10NM6", "C3M0015065K", "C3M0032120K"
 
 SPECS = {
     "vrm-4ph-12v-1v":     dict(topology="buck", vin=12.0, vout=1.0, pout=120.0, fs=500e3, device=SI, phases=4),
     "fuelcell-boost-2ph": dict(topology="boost", vin=220.0, vout=400.0, pout=1500.0, fs=100e3, device=SIC, phases=2),
+    "pv-string-boost-sic": dict(topology="boost", vin=500.0, vout=800.0, pout=5000.0, fs=50e3, device=SIC12, phases=2),
     "zeta-3v3":           dict(topology="zeta", vin=3.7, vout=3.3, pout=3.0, fs=500e3, device=SI),
     "bidir-48v-12v-auto": dict(topology="buck", vin=48.0, vout=13.0, pout=3000.0, fs=150e3, device=SI, phases=4),
     "series-cap-buck-12v-1v": dict(topology="series_cap_buck", vin=12.0, vout=1.0, pout=30.0, fs=500e3,
                                    device=SI, phases=2),
 }
 WHY = {
+    "pv-string-boost-sic": "A string of panels gives 200-600 V depending on sun and temperature; a boost lifts it "
+                           "to the inverter's 800 V bus and sets the string's operating point for maximum power. "
+                           "800 V needs 1200 V SiC switches; two interleaved phases share 5 kW.",
     "vrm-4ph-12v-1v": "120 A at 1 V is too much for one inductor; four interleaved phases share the current and "
                       "cancel most of the output ripple, so the output capacitor and each inductor stay small.",
     "fuelcell-boost-2ph": "A vehicle fuel-cell stack (150-300 V here) gives a low, load-dependent voltage and wants a smooth input current; "
@@ -38,6 +42,10 @@ WHY = {
                               "the duty cycle and cuts switching loss.",
 }
 NOTES = {
+    "pv-string-boost-sic": "Switches: Wolfspeed C3M0032120K (1200 V, 32 mOhm), added to data/devices.json from its "
+                           "datasheet. Its output-capacitance charge is an ESTIMATE (the datasheet text gives "
+                           "Eoss without its voltage), so the switching-loss part of this efficiency is the "
+                           "least certain.",
     "vrm-4ph-12v-1v": "A digital loop at 200 kHz is far slower than a production processor regulator (which "
                       "crosses over near 100 kHz with an adaptive voltage position); here the slow loop is "
                       "paid for with a large bulk capacitor.",
@@ -53,10 +61,10 @@ NOTES = {
 }
 # entries whose loop is cascaded (outer voltage, inner average current): watt_forge/library/cascade.py
 CASCADE = {"fuelcell-boost-2ph"}
+# entries whose regulated quantity is not the output: no output loop is generated
+NO_LOOP = {"pv-string-boost-sic"}
 # entries this wave cannot model yet, and why
 DEFERRED = {
-    "pv-string-boost-sic": "800 V out needs 1200 V SiC switches; data/devices.json holds only 650 V SiC parts. "
-                           "Waits for a verified 1200 V SiC device entry.",
 }
 
 # boards not drawn yet: why, and what would unblock them
