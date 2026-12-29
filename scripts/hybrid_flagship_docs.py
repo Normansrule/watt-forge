@@ -278,4 +278,8 @@ def generate(write, rnd, lib, refs):
         write(folder / "sim" / f"{CID}-{name}.cir", hd.netlist(i, **kw))
 
 
-HW_DRAWN = ""
+HW_DRAWN = """Drawn, unbuilt: schematic, bill of materials and a routed four-layer board, all made from
+[hardware/circuit.py](hardware/circuit.py). KiCad's electrical and design rule checks are clean. That says the
+drawing is consistent, not that the board works or is safe. The EPC2302 symbol and land pattern come from the
+maker's datasheet. [hardware/README.md](hardware/README.md) has the gate-drive scheme, the losses this board
+adds to the model, and the known weaknesses."""

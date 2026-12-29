@@ -6,8 +6,8 @@
  *   PA9  HRTIM1_CHA2 (AF13)  gA_n  drives S5, S6   (complement, adaptive dead time)
  *   PA10 HRTIM1_CHB1 (AF13)  gB    drives S2       (the B pulse)
  *   PA11 HRTIM1_CHB2 (AF13)  gB_n  drives S4, S7
- *   PA12 HRTIM1_FLT1 (AF13)  high = over-current comparator tripped; forces all four outputs low
- *                            in hardware, without the processor
+ *   PA12 HRTIM1_FLT1 (AF13)  LOW = over-current comparator tripped, or cable unplugged (pull-down on);
+ *                            forces all four outputs low in hardware, without the processor
  *   PA0  ADC1_IN1            inductor current (bidirectional amplifier, 1.65 V at 0 A, +-66 A full scale)
  *   PA1  ADC1_IN2            12 V side       (divider, 16.5 V full scale)
  *   PC0  ADC1_IN6            48 V side       (divider, 66 V full scale)

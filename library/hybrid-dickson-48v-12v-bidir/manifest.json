@@ -28,12 +28,12 @@
    "note": "integer core matches Python bit for bit; STM32G474 layer compile-checked only"
   },
   "schematic": {
-   "status": "planned",
-   "blocked": "EPC2302 datasheet drawing"
+   "path": "hardware/hybrid-dickson-48v-12v-bidir.kicad_sch",
+   "status": "drawn"
   },
   "layout": {
-   "status": "planned",
-   "blocked": "EPC2302 datasheet drawing"
+   "path": "hardware/hybrid-dickson-48v-12v-bidir.kicad_pcb",
+   "status": "drawn"
   }
  },
  "verification": "unbuilt: model and simulation only"

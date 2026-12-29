@@ -75,5 +75,8 @@ faster outer loop would be the next improvement.
 
 ## Hardware
 
-Not drawn yet. The EPC2302 land pattern and pin drawing have to come from the maker's datasheet, which is
-not readable from the build machine, and guessing a footprint is worse than having none.
+Drawn, unbuilt: schematic, bill of materials and a routed four-layer board, all made from
+[hardware/circuit.py](hardware/circuit.py). KiCad's electrical and design rule checks are clean. That says the
+drawing is consistent, not that the board works or is safe. The EPC2302 symbol and land pattern come from the
+maker's datasheet. [hardware/README.md](hardware/README.md) has the gate-drive scheme, the losses this board
+adds to the model, and the known weaknesses.

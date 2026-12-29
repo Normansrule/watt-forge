@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import math
+import re
 import pcbnew
 
 from schematic import load
@@ -23,15 +24,17 @@ OX, OY = 100.0, 100.0           # board origin in KiCad coordinates (mm)
 W = H = 0.0                     # set by setup() from the circuit module and the placement
 circuit = PCB = POWER_NETS = PLACE = None
 POWER_ZONES: list = []
+ZONES_FIRST = False             # True: pour the power zones before routing (hand-placed boards)
 
 
 def setup(hw: str):
-    global circuit, PCB, POWER_NETS, PLACE, POWER_ZONES, W, H
+    global circuit, PCB, POWER_NETS, PLACE, POWER_ZONES, ZONES_FIRST, W, H
     hw = Path(hw).resolve()
     circuit = load(hw)
     PCB = hw / f"{circuit.NAME}.kicad_pcb"
     POWER_NETS = circuit.POWER_NETS
     POWER_ZONES = getattr(circuit, "POWER_ZONES", [])
+    ZONES_FIRST = getattr(circuit, "ZONES_FIRST", False)
     W = circuit.W
     PLACE = getattr(circuit, "PLACE", None)
 
@@ -123,15 +126,15 @@ def place():
     nets = {}
     for _, _, _, _, m, _ in circuit.PARTS:
         for n in m.values():
-            if n not in nets:
+            if n and n not in nets:
                 nets[n] = pcbnew.NETINFO_ITEM(board, n)
                 board.Add(nets[n])
     nsets = ds.m_NetSettings
     power = pcbnew.NETCLASS("Power")
-    power.SetTrackWidth(mm(1.0))
-    power.SetClearance(mm(0.3))
-    power.SetViaDiameter(mm(1.2))
-    power.SetViaDrill(mm(0.6))
+    power.SetTrackWidth(mm(getattr(circuit, "POWER_TRACK", 1.0)))
+    power.SetClearance(mm(getattr(circuit, "POWER_CLEARANCE", 0.3)))
+    power.SetViaDiameter(mm(getattr(circuit, "POWER_VIA", (1.2, 0.6))[0]))
+    power.SetViaDrill(mm(getattr(circuit, "POWER_VIA", (1.2, 0.6))[1]))
     nsets.SetNetclass("Power", power)
     default = nsets.GetDefaultNetclass()
     default.SetTrackWidth(mm(0.3))
@@ -143,13 +146,15 @@ def place():
     fps = []
     for ref, _, value, fp, m, _ in circuit.PARTS:
         lib, name = fp.split(":")
-        f = pcbnew.FootprintLoad(str(FPDIR / f"{lib}.pretty"), name)
+        own = Path(__file__).resolve().parent / "lib" / f"{lib}.pretty"      # parts KiCad does not ship (EPC2302)
+        f = pcbnew.FootprintLoad(str(own if own.exists() else FPDIR / f"{lib}.pretty"), name)
+        f.SetFPID(pcbnew.LIB_ID(lib, name))
         f.SetReference(ref)
         f.SetValue(value)
         f.SetPosition(vec(0, 0))
         for pad in f.Pads():
             num = pad.GetNumber()
-            if num in m:
+            if m.get(num):
                 pad.SetNet(nets[m[num]])
         fps.append((f, set(m.values())))
     global H
@@ -160,15 +165,49 @@ def place():
         x, y, rot = place_at[f.GetReference()]
         f.SetPosition(vec(x, y))
         f.SetOrientationDegrees(rot)
+        if getattr(circuit, "REFS_ON_FAB", False):
+            f.Reference().SetLayer(pcbnew.F_Fab)
+            f.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.6), mm(0.6)))
+            f.Reference().SetTextThickness(mm(0.1))
+            f.Reference().SetPosition(f.GetPosition())
         board.Add(f)
     outline(board)
     zone(board, "GND", pcbnew.In1_Cu, (0.5, 0.5, W - 0.5, H - 0.5))   # ground plane, known to the router
+    if ZONES_FIRST:                                  # let the router see the power pours as copper
+        for net, prio, pts in POWER_ZONES:
+            zone(board, net, pcbnew.F_Cu, pts, prio)
+        for net, x, y in getattr(circuit, "VIAS", []):
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(vec(x, y))
+            v.SetWidth(mm(0.6))
+            v.SetDrill(mm(0.3))
+            v.SetNet(board.FindNet(net))
+            board.Add(v)
+        board.Save(str(PCB))                         # the filler needs a board loaded from a file
+        board = pcbnew.LoadBoard(str(PCB))
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.BuildConnectivity()
     for n in POWER_NETS:
         board.FindNet(n).SetNetClass(power)
     fanout(board, {f.GetReference() for f, _ in fps})   # a ground via by every SMD ground pad, before routing
     board.Save(str(PCB))
-    pcbnew.ExportSpecctraDSN(board, str(PCB.with_suffix(".dsn")))
+    for x0, y0, x1, y1 in getattr(circuit, "NO_TRACKS", []):   # keep signal tracks from cutting the power pours
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(False)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowFootprints(False)
+        z.SetDoNotAllowCopperPour(False)
+        z.SetLayer(pcbnew.F_Cu)
+        z.Outline().NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            z.Outline().Append(vec(x, y))
+        board.Add(z)                                  # in the router's file only, not in the saved board
+    dsn = PCB.with_suffix(".dsn")
+    pcbnew.ExportSpecctraDSN(board, str(dsn))
+    for n in getattr(circuit, "PLANE_ONLY", []):      # already joined by the plane, vias and pours: nothing to route
+        dsn.write_text(re.sub(r"(\(net " + re.escape(n) + r"\n)\s*\(pins [^()]*\)\n", r"\1", dsn.read_text()))
 
 
 def fanout(board, refs, clearance=0.25):
@@ -190,9 +229,12 @@ def fanout(board, refs, clearance=0.25):
     boxes = []
     for f in board.GetFootprints():
         for p in f.Pads():
+            if not p.IsOnCopperLayer():              # mask and paste openings
+                continue
             bb = p.GetBoundingBox()
             boxes.append((p, [pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]))
-    placed = []
+    placed = [(pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y))
+              for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
 
     def free(x, y, own, vr, gap):
         if not (1.5 < x - OX < W - 1.5 and 1.5 < y - OY < H - 1.5):
@@ -223,7 +265,7 @@ def fanout(board, refs, clearance=0.25):
     for f in board.GetFootprints():
         fc = f.GetPosition()
         for p in f.Pads():
-            if f.GetReference() not in refs or p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+            if f.GetReference() not in refs or f.GetReference() in getattr(circuit, "NO_FANOUT", ()) or p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                 continue
             pc = p.GetPosition()
             px, py = pcbnew.ToMM(pc.x), pcbnew.ToMM(pc.y)
@@ -270,7 +312,6 @@ def fanout(board, refs, clearance=0.25):
 def drop_doubled_wires(ses: str) -> str:
     """Freerouting sometimes leaves a dead-end stub written twice (once reversed). Drop every wire
     that appears twice; the design-rule check afterwards proves nothing needed was removed."""
-    import re
     wires = re.findall(r"\(wire\s*\(path (\S+) (\d+)\s+([-\d\s]+?)\)\s*\)", ses)
     count = {}
     for layer, width, pts in wires:
@@ -320,7 +361,7 @@ def finish():
             w = pcbnew.ToMM(v.GetWidth(pcbnew.F_Cu))
             if w < d + 0.2:                       # keep the diameter the router planned with; shrink the drill
                 v.SetDrill(mm(round(w - 0.3, 2)))
-    for net, prio, pts in POWER_ZONES:
+    for net, prio, pts in [] if ZONES_FIRST else POWER_ZONES:
         zone(board, net, pcbnew.F_Cu, pts, prio)
     for layer in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):   # ground pours around the routing
         zone(board, "GND", layer, (0.5, 0.5, W - 0.5, H - 0.5))

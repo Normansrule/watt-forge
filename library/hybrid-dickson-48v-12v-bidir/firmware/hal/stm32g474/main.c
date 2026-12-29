@@ -54,8 +54,9 @@ static void gpio_init(void)
 {
     RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN | RCC_AHB2ENR_GPIOBEN | RCC_AHB2ENR_GPIOCEN;
     (void)RCC->AHB2ENR;
-    /* Pull the gate signals down first: they must be low whenever the timer does not drive them. */
-    GPIOA->PUPDR = (GPIOA->PUPDR & ~(0xFFu << 16)) | (0xAAu << 16);
+    /* Pull the gate signals down first: they must be low whenever the timer does not drive them. PA12, the
+     * over-current input, is pulled down too: low means tripped, so an unplugged cable stops the bridge. */
+    GPIOA->PUPDR = (GPIOA->PUPDR & ~(0x3FFu << 16)) | (0x2AAu << 16);
     GPIOA->AFR[1] = (GPIOA->AFR[1] & ~0xFFFFFu) | 0xDDDDDu;                     /* PA8..PA12: AF13 */
     GPIOA->OSPEEDR |= 0xFFu << 16;
     GPIOA->MODER = (GPIOA->MODER & ~(0x3FFu << 16 | 3u << 10)) | (0x2AAu << 16) | (1u << 10);
@@ -109,8 +110,8 @@ static void hrtim_init(void)
     tb->RSTx1R = HRTIM_RST1R_CMP2;
     /* Output 2 is the complement of output 1 with dead time. Idle and fault levels are all low. */
     ta->OUTxR = tb->OUTxR = HRTIM_OUTR_DTEN | HRTIM_OUTR_FAULT1_1 | HRTIM_OUTR_FAULT2_1;
-    /* Fault input 1: active-high pin, short digital filter, then enabled on both timers. */
-    HRTIM1->sCommonRegs.FLTINR1 = HRTIM_FLTINR1_FLT1P | (2u << HRTIM_FLTINR1_FLT1F_Pos);
+    /* Fault input 1: active-low pin (FLT1P clear), short digital filter, then enabled on both timers. */
+    HRTIM1->sCommonRegs.FLTINR1 = 2u << HRTIM_FLTINR1_FLT1F_Pos;
     HRTIM1->sCommonRegs.FLTINR1 |= HRTIM_FLTINR1_FLT1E;
     ta->FLTxR = tb->FLTxR = HRTIM_FLTR_FLT1EN;
 

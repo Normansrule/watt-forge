@@ -265,3 +265,38 @@ def test_balance_survives_a_reversal_with_mismatch(skew, c2):
 def test_balance_holds_across_the_input_range(vh):
     r = hc.bench(_down(20.0), cycles=2500, vh=vh, skew=0.0045)
     assert r["ctrl"].mode == hc.RUN and abs(OFF_TARGET(r["rows"][-1])) < 0.15
+
+
+# ---------------------------------------------------------------- the drawn board
+def _board():
+    import importlib.util
+    p = ROOT / "library/hybrid-dickson-48v-12v-bidir/hardware/circuit.py"
+    spec = importlib.util.spec_from_file_location("hd_circuit", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_board_switches_follow_the_model():
+    """Each transistor sits between the nets the model says, and is driven by the signal the firmware sends it."""
+    pins = {p[0]: p[4] for p in _board().PARTS}
+    want = {1: ("C1T", "X", "GA"), 2: ("C2T", "C1T", "GB"), 3: ("VH", "C2T", "GA"), 4: ("X", "C2B", "GB_N"),
+            5: ("C2B", "GND", "GA_N"), 6: ("X", "C1B", "GA_N"), 7: ("C1B", "GND", "GB_N")}
+    for n, (d, s, pwm) in want.items():
+        q = pins[f"Q{n}"]                                                 # datasheet: 1 gate, 2 4 6 source, 3 5 7 drain
+        assert q == {"1": f"G{n}", "2": s, "4": s, "6": s, "3": d, "5": d, "7": d}
+        assert pins[f"R{10 * n + 4}"]["1"] == pwm
+        assert pins[f"NT{n}"] == {"1": s, "2": f"K{n}"} and pins[f"U{n}"]["2"] == f"K{n}"
+
+
+def test_board_sense_scales_match_the_controller():
+    val = {p[0]: p[2].split()[0] for p in _board().PARTS}
+
+    def ohm(ref):
+        a, b = val[ref].split("k")
+        return 1000 * float(f"{a}.{b or 0}")
+    for top, bot, fs in (("R94", "R95", 66.0), ("R96", "R97", 16.5), ("R98", "R99", 49.5)):
+        assert 3.3 * (ohm(top) + ohm(bot)) / ohm(bot) == pytest.approx(fs, rel=0.002)
+    hi = 3.3 * (ohm("R91") + ohm("R92")) / (ohm("R9") + ohm("R91") + ohm("R92"))
+    assert (hi - 1.65) / (50 * 0.5e-3) == pytest.approx(hc.Cfg().i_trip_ma / 1000, rel=0.01)
+    assert 1.22 * (1 + ohm("R37") / ohm("R38")) == pytest.approx(5.0, rel=0.01)
