@@ -114,11 +114,12 @@ crossover {t['f_cross']:.0f} Hz, phase margin {t['pm']:.0f} deg, gain margin {t[
                 "charge and output capacitance dominate, so this efficiency is pessimistic.") if s["device"] == wave1.SI else ""
     l2 = f"| L2 | {_henry(d['l2'])} |\n" if d.get("l2") else ""
     has_hw = (folder / "hardware" / "circuit.py").exists()
+    hand = has_hw and "PLACE = " in (folder / "hardware" / "circuit.py").read_text().replace("PARTS, PLACE = ", "PLACE = ")
     hw_text = (f"""**Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
 `hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
 
 **Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), and an engineer's pass over
-the auto-placed layout.""" if has_hw else (f"""**Hardware{'' if wave1.HARDWARE_BLOCKED[cid].startswith('Not drawn') else ': blocked'}.** {wave1.HARDWARE_BLOCKED[cid]}""" if cid in wave1.HARDWARE_BLOCKED
+the {'hand-placed, auto-routed' if hand else 'auto-placed'} layout.""" if has_hw else (f"""**Hardware{'' if wave1.HARDWARE_BLOCKED[cid].startswith('Not drawn') else ': blocked'}.** {wave1.HARDWARE_BLOCKED[cid]}""" if cid in wave1.HARDWARE_BLOCKED
     else f"""**Still to do.** The {e['mcu']} hardware layer (PWM, ADC, fault input), schematic and layout,
 following solar-12v-mppt."""))
     write(folder / "README.md", f"""# {cid}: {e['name']}

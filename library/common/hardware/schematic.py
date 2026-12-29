@@ -16,6 +16,8 @@ from sexpr import Q, dump, find, first, parse
 
 NS = uuid.UUID("6b1f3a52-8f2e-4c55-9d7b-3c1d2a0e5f11")
 GRID = 2.54
+NO_CONNECT = ""          # circuit.py gives this "net" to pins the maker leaves unconnected
+OWN_LIBS = Path(__file__).resolve().parent / "lib"
 
 
 def root_uuid(name: str) -> str:
@@ -32,7 +34,8 @@ class Libs:
 
     def _lib(self, lib):
         if lib not in self.cache:
-            self.cache[lib] = parse((self.path / f"{lib}.kicad_sym").read_text())
+            own = OWN_LIBS / f"{lib}.kicad_sym"               # parts KiCad does not ship (EPC2302)
+            self.cache[lib] = parse((own if own.exists() else self.path / f"{lib}.kicad_sym").read_text())
         return self.cache[lib]
 
     def raw(self, lib, name):
@@ -114,7 +117,7 @@ def main(hw: str, symdir: str = "/usr/share/kicad/symbols"):
     items, used = [], {}
     flags = [(f"#FLG{n + 1:02d}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, None)
              for n, net in enumerate(circuit.POWER_FLAGS)]
-    cols = 10
+    cols = getattr(circuit, "COLS", 10)
     for k, (ref, lib_id, value, fp, nets, mpn) in enumerate(circuit.PARTS + flags):
         used[lib_id] = libs.flat(lib_id)
         sx = 25.4 + (k % cols) * 38.1
@@ -132,6 +135,8 @@ def main(hw: str, symdir: str = "/usr/share/kicad/symbols"):
         for num, px, py, ang in libs.pins(lib_id):
             inst.append(["pin", Q(num), ["uuid", Q(uid(circuit.NAME, ref, "pin", num))]])
             net = nets.get(num)
+            if net == NO_CONNECT:                    # the symbol already marks the pin as not connected
+                continue
             if net is None:
                 raise ValueError(f"{ref} pin {num} has no net")
             x, y = round(sx + px, 2), round(sy - py, 2)
@@ -154,7 +159,7 @@ def main(hw: str, symdir: str = "/usr/share/kicad/symbols"):
     note = (f"{circuit.NAME} power board. REFERENCE ONLY, unbuilt: a design and simulation aid, not a "
             "build-and-energize guide. Generated from circuit.py; every pin carries its net label.")
     sch = ["kicad_sch", ["version", 20230121], ["generator", "eeschema"], ["uuid", Q(root_uuid(circuit.NAME))],
-           ["paper", "A3"],
+           ["paper", getattr(circuit, "PAPER", "A3")],
            ["title_block", ["title", Q(circuit.TITLE)],
             ["rev", Q("0.1 (unbuilt)")], ["comment", 1, Q("Power Efficiency Studio converter library")]],
            ["lib_symbols"] + list(used.values()),
