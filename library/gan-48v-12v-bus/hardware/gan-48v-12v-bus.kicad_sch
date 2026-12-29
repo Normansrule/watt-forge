@@ -4,7 +4,7 @@
   (uuid "505b9a30-39b2-5328-ad65-9cd18450ccf9")
   (paper A2)
   (title_block
-    (title "gan-48v-12v-bus: 48 V to 12 V synchronous buck, GaN, 300 W")
+    (title "gan-48v-12v-bus: 48 V to 12 V synchronous buck, GaN, 250 W")
     (rev "0.1 (unbuilt)")
     (comment 1 "Power Efficiency Studio converter library")
   )
@@ -4963,7 +4963,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "330u 16V polymer"
+    (property "Value" "270u 16V polymer"
       (at 256.54 144.78 0)
       (effects
         (font (size 1.27 1.27))
@@ -5032,7 +5032,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "330u 16V polymer"
+    (property "Value" "270u 16V polymer"
       (at 294.64 144.78 0)
       (effects
         (font (size 1.27 1.27))

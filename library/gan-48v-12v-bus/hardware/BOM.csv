@@ -4,7 +4,7 @@ references,quantity,value,footprint,manufacturer_part
 "C13",1,"1u 50V","Capacitor_SMD:C_0805_2012Metric",""
 "C2 C8",2,"100n","Capacitor_SMD:C_0603_1608Metric",""
 "C30",1,"100u 80V","Capacitor_SMD:CP_Elec_10x10",""
-"C40 C41",2,"330u 16V polymer","Capacitor_SMD:CP_Elec_10x10",""
+"C40 C41",2,"270u 16V polymer","Capacitor_SMD:CP_Elec_10x10",""
 "C50 C51 C52 C53 C54 C55",6,"47u 25V X5R","Capacitor_SMD:C_1210_3225Metric",""
 "C6 C7",2,"10u 25V X7R","Capacitor_SMD:C_1210_3225Metric",""
 "C60 C61 C62 C63 C64 C65 C66 C67",8,"4u7 100V X7R","Capacitor_SMD:C_1210_3225Metric",""

@@ -7,11 +7,11 @@
 #define WF_F_CTRL_HZ   200000u
 #define WF_F_SW_HZ     500000u
 /* ADC full scale 15 V = 4096 counts; target 12 V.
- * PID (double zero at 9533 Hz) from tune(): worst-case crossover 6913 Hz,
+ * PID (double zero at 9533 Hz) from tune(): worst-case crossover 7239 Hz,
  * phase margin 50 deg, gain margin 6.0 dB over the input range and 10-100 % load
  * (linearised averaged model). */
 static const wf_loop_cfg WF_LOOP_CFG = {
-    .k0 = 46561, .k1 = -69021, .k2 = 25579,
+    .k0 = 40378, .k1 = -59855, .k2 = 22182,
     .ref = 3277, .ref_step = 4,
     .duty_min = 655, .duty_max = 31130, .ovp = 3769,
 };

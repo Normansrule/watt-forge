@@ -1,4 +1,4 @@
-"""gan-48v-12v-bus power board: synchronous buck, two EPC2302 GaN transistors, 48 V to 12 V at 300 W,
+"""gan-48v-12v-bus power board: synchronous buck, two EPC2302 GaN transistors, 48 V to 12 V at 250 W,
 500 kHz. REFERENCE ONLY, unbuilt. Values from watt_forge/library/wave1.py (design) and loop.py (control,
 bulk damper); see ../README.md and README.md here.
 
@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common" / "hardwar
 from parts import C0805, C1210, R0805, R1206, TB2, header, two  # noqa: E402
 
 NAME = "gan-48v-12v-bus"
-TITLE = "gan-48v-12v-bus: 48 V to 12 V synchronous buck, GaN, 300 W"
+TITLE = "gan-48v-12v-bus: 48 V to 12 V synchronous buck, GaN, 250 W"
 W, H = 92.0, 76.0
 PAPER, COLS = "A2", 12
 ZONES_FIRST = True
@@ -80,16 +80,17 @@ add("C30", "Device:C_Polarized", "100u 80V", CP10, two("VIN", "GND"), 60.0, 18.0
 lug("J1", "48V IN +", "VIN", 72.0, 7.0)
 lug("J2", "48V IN -", "GND", 86.0, 22.0)
 # 2.2 uH, Isat 28 A typ. (20 % drop), heat rating 43.5 A, DCR 1.98 mOhm max (Vishay datasheet).
-# Peak current at 300 W is about 29 A: the inductance sags near full load (see README.md here).
+# Peak current at 250 W is 25.0 A (25.2 A at 60 V in): 10 % under the saturation rating. The entry is rated
+# 250 W for this reason: at 300 W the peak would reach 29 A, past saturation (see README.md here).
 add("L1", "Device:L", "2u2 28A", "Inductor_SMD:L_Vishay_IHLP-6767", two("SW", "LX"), 60.0, 34.0, 0,
     "IHLP6767GZER2R2M11")
 add("R1", "Device:R", "0R0005 3W", "Resistor_SMD:R_2512_6332Metric", two("LX", "VOUT"), 73.0, 45.5, 270)
-for j in range(6):                                  # ripple capacitors (design: 15.6 uF effective)
+for j in range(6):                                  # ripple capacitors (design: 17.4 uF effective)
     add(f"C{50 + j}", "Device:C", "47u 25V X5R", C1210, two("VOUT", "GND"), 38.0 + 3.3 * j, 59.5, 270)
-# damper from loop.bulk_cap: 663 uF with 60 mOhm in total -> two 330 uF polymer capacitors whose ESR
-# must come to about 120 mOhm each (or add a series resistor); placeholder 10 x 10 mm footprint
+# damper from loop.bulk_cap: 553 uF with 62 mOhm in total -> two 270 uF polymer capacitors whose ESR
+# must come to about 124 mOhm each (or add a series resistor); placeholder 10 x 10 mm footprint
 for j in range(2):
-    add(f"C{40 + j}", "Device:C_Polarized", "330u 16V polymer", CP10, two("VOUT", "GND"), 62.0 + 12.0 * j, 66.0, 270)
+    add(f"C{40 + j}", "Device:C_Polarized", "270u 16V polymer", CP10, two("VOUT", "GND"), 62.0 + 12.0 * j, 66.0, 270)
 lug("J3", "12V OUT +", "VOUT", 86.0, 52.3)
 lug("J4", "12V OUT -", "GND", 86.0, 66.0)
 

@@ -4,7 +4,7 @@ REFERENCE ONLY. Unbuilt and unmeasured: a design and simulation aid, not a build
 (see SAFETY.md). A clean design rule check says the copper meets its own rules, not that the board
 works, survives a fault or is safe. A 48 V bus can deliver very large fault currents.
 
-**What it is.** A synchronous buck from 48 V (36-60 V) to 12 V at 300 W and 500 kHz, on a 92 x 76 mm
+**What it is.** A synchronous buck from 48 V (36-60 V) to 12 V at 250 W and 500 kHz, on a 92 x 76 mm
 four-layer board. Two EPC2302 gallium nitride (GaN) transistors, each with its own 1EDN7550B driver
 whose ground is the transistor's source through a Kelvin net tie. Header J7 goes to a NUCLEO-G474RE;
 J6 takes a separate 12 V supply for the gate drives.
@@ -26,14 +26,15 @@ The driver's undervoltage lockout is 4.2 V typical, 4.5 V maximum.
 | L1 | Vishay IHLP6767GZER2R2M11, 2.2 uH, 1.98 mOhm max, saturation 28 A typ. (about 20 % drop), heat rating 43.5 A | Vishay IHLP-6767GZ-11, revision 07-Oct-2026 |
 | R1 | 0.5 mOhm 2512 shunt | placeholder part |
 | C60-C67 | 8 x 4.7 uF 100 V X7R | placeholder part, check DC bias |
-| C50-C55 | 6 x 47 uF 25 V X5R (design: 15.6 uF effective) | placeholder part, check DC bias |
-| C40, C41 | 330 uF polymer, ESR about 120 mOhm each: the damper `loop.py` asks for (663 uF with 60 mOhm) | placeholder part |
+| C50-C55 | 6 x 47 uF 25 V X5R (design: 17.4 uF effective) | placeholder part, check DC bias |
+| C40, C41 | 270 uF polymer, ESR about 124 mOhm each: the damper `loop.py` asks for (553 uF with 62 mOhm) | placeholder part |
 
-**The inductor is marginal at full load.** The design asks for 2.43 uH; the nearest IHLP-6767 is
-2.2 uH, which raises the ripple to about 8.3 A peak to peak and the peak current to about 29 A. That is
-past the 28 A typical saturation rating, where the inductance has already dropped about 20 %. Up to
-about 280 W it stays below. A larger core, or two phases, is the fix; the averaged model and the loop
-tuning assume the full inductance.
+**Why 250 W, not 300 W.** The largest verified inductor that fits is the 2.2 uH IHLP-6767, rated
+28 A typical for saturation (the current at which inductance has dropped about 20 %). At 300 W its
+peak current would be about 29 A, past that rating. The entry is therefore rated 250 W, designed with
+40 % ripple so that the designer itself picks 2.2 uH: peak 25.0 A at 48 V in and 25.2 A at 60 V,
+10 % under the rating. Getting back to 300 W needs a larger core (an IHLP-8787, whose datasheet and
+land pattern this build could not verify) or two interleaved phases.
 
 **Sense.** INA240A4 (gain 200) on the 0.5 mOhm shunt: 100 mV/A from 0 V, so 33 A reads 3.3 V and
 negative current at light load reads 0. Over-current must be caught by the controller's comparator on

@@ -329,8 +329,9 @@ is in the model's comments, and ngspice showed 70 % more voltage drop than its c
              sc.resc_netlist(),
              "Open loop by design (a DCX): fixed 50 % phases at the resonant frequency. Planned: an STM32G474 "
              "start-up sequence (pre-charging the flying and intermediate capacitors) and over-current trip.",
-             "Start-up and protection firmware, the EPC2302 gate drive (blocked on the same datasheets as "
-             "gan-48v-12v-bus), schematic and layout.")
+             "Start-up and protection firmware, schematic and layout. The EPC2302 land pattern and 1EDN7550B "
+             "drive are now verified (see gan-48v-12v-bus/hardware), but the 10 nH tank inductance is about "
+             "the size of a board's own loop inductance, so the layout waits for a way to estimate that.")
 
 
 def deferred(cid, why):

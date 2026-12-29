@@ -20,7 +20,8 @@ SI, GAN = "ISC030N10NM6", "EPC2302"
 
 # id -> designer spec at the nominal operating point (the catalog holds the full ranges)
 SPECS: Dict[str, dict] = {
-    "gan-48v-12v-bus":    dict(topology="buck", vin=48.0, vout=12.0, pout=300.0, fs=500e3, device=GAN),
+    "gan-48v-12v-bus":    dict(topology="buck", vin=48.0, vout=12.0, pout=250.0, fs=500e3, device=GAN,
+                              ripple_frac=0.40),   # 40 % ripple: L comes to the 2.2 uH part on the board
     "led-buck-24v":       dict(topology="buck", vin=24.0, vout=15.0, pout=18.0, fs=300e3, device=SI),
     "powerbank-boost-5v": dict(topology="boost", vin=3.7, vout=5.0, pout=10.0, fs=500e3, device=SI),
     "neg-rail-12v":       dict(topology="buck_boost", vin=12.0, vout=12.0, pout=6.0, fs=400e3, device=SI),
@@ -30,7 +31,7 @@ SPECS: Dict[str, dict] = {
 }
 # one line per entry: why this topology for this application
 WHY = {
-    "gan-48v-12v-bus": "A 4:1 step-down at 300 W: a synchronous buck is the simplest stage, and GaN keeps "
+    "gan-48v-12v-bus": "A 4:1 step-down at 250 W: a synchronous buck is the simplest stage, and GaN keeps "
                        "switching loss low enough to run at 500 kHz with a small inductor.",
     "led-buck-24v": "LED strings want a controlled current, not a voltage; a buck from a 24 V bus regulates the "
                     "string current directly through its inductor.",
