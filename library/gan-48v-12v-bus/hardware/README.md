@@ -57,8 +57,12 @@ layers, In1 a solid ground plane; 50 ground vias under Q2's source.
 **Known weaknesses.**
 - Placement is hand-planned, routing is automatic. The input capacitors sit about 9 mm from the
   switch cell: a GaN layout would put them right against Q1 and Q2 with the loop closed through the
-  ground plane underneath. Loop inductance, gate-loop inductance and copper heating have not been
-  extracted or simulated. Someone who lays out GaN converters should review it.
+  ground plane underneath. The power loop (Q1, Q2, C60-C67) is about 0.85 nH (0.84-0.91 nH with
+  0.2-0.5 mm tiles), an ESTIMATE from the hybrid flagship's `watt_forge/library/board.py` (not yet on
+  this branch): fast-edge value, top copper over the In1 plane only, an assumed 0.2 mm from top copper
+  to the plane (0.1 mm would nearly halve it), package inductance and plane holes left out, and no
+  measurement or second field solver to compare against. Gate-loop inductance and copper heating have
+  not been estimated. Someone who lays out GaN converters should review it.
 - No heatsink is drawn. The EPC2302's exposed top is connected to its source, so the two transistors
   need an insulating thermal interface (their sources sit at 0 V and at the switch node).
 - No input fuse, reverse-polarity protection, inrush limit or input clamp.
