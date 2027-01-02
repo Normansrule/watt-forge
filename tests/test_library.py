@@ -700,3 +700,40 @@ def test_ladder_enable_c_matches_python(tmp_path):
     r = subprocess.run([str(exe), *args], input="".join(" ".join(map(str, v)) + "\n" for v in rows),
                        capture_output=True, text=True)
     assert r.stdout.split("\n")[:-1] == want
+
+
+# ---------------------------------------------------------------- STM32G474 hardware layer
+G474_IDS = sorted(p.parent.parent.parent.parent.name for p in (ROOT / "library").glob("*/firmware/hal/stm32g474/board.h")
+                  if p.parent.parent.parent.parent.name != "solar-12v-mppt")
+
+
+def test_g474_layer_covers_every_stm32_board():
+    boards = {b for b in WAVE1_BOARDS if catalog.by_id(b)["mcu"] == "stm32g474"}
+    assert boards and boards <= set(G474_IDS)
+
+
+@pytest.mark.parametrize("cid", G474_IDS)
+def test_g474_board_h_matches_design_loop_and_board(cid):
+    import re
+    h = (ROOT / "library" / cid / "firmware/hal/stm32g474/board.h").read_text()
+    val = {k: int(v) for k, v in re.findall(r"#define (WF_\w+)\s+(\d+)u", h)}
+    cfg = (ROOT / "library" / cid / "firmware/wf_config.h").read_text()
+    tick = int(re.search(r"WF_TICK_PERIODS (\d+)u", cfg).group(1))
+    fs = wave1.SPECS[cid]["fs"]
+    assert val["WF_PWM_HZ"] == fs and tick == loop.tick_periods(cid)
+    assert fs / tick == pytest.approx(loop.f_ctrl(cid)) and loop.f_ctrl(cid) <= loop.F_CTRL_BY_MCU["stm32g474"]
+    assert val["WF_PHASES"] == wave1.SPECS[cid].get("phases", 1)
+    assert 170e6 * 32 / fs == int(170e6 * 32 / fs)            # whole HRTIM period counts
+    # every PWM net named in board.h is on the power board's controller header, and so is the sense net
+    sch = _common_hw()
+    nets = {n for p in sch.load(ROOT / "library" / cid / "hardware").PARTS if p[2] == "TO MCU" for n in p[4].values()}
+    named = set(re.findall(r"\*\s+(\w+): P[A-C]\d+", h)) - {"LD2"}
+    assert named <= nets, named - nets
+    assert ("PWM_L" in nets or "PWML1" in nets) == bool(val["WF_COMPLEMENTARY"])
+
+
+@pytest.mark.parametrize("cid", G474_IDS)
+def test_g474_image_compiles(cid):
+    if shutil.which("arm-none-eabi-gcc") is None or not (ROOT / "library/solar-12v-mppt/firmware/.cache/cmsis/.ok").exists():
+        pytest.skip("arm-none-eabi-gcc or the CMSIS headers not present")
+    subprocess.run(["make", "-s", "-C", str(ROOT / "library" / cid / "firmware")], check=True, capture_output=True)

@@ -25,11 +25,11 @@ first-order designer (`watt_forge/topologies.py`):
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
 **Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
-at 200 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
+at 166.667 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
 of target. An RC damper on the output, 9.55 mF in series with 4.62 mOhm (a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC resonance and carries the load step; the ceramic output capacitor above is sized for ripple only. Tuned on the averaged model across the input range and 10-100 % load: worst-case
-crossover 6913 Hz, phase margin 64 deg, gain margin 6.0 dB. Closed-loop simulation
+crossover 5938 Hz, phase margin 65 deg, gain margin 6.0 dB. Closed-loop simulation
 (averaged model, 12-bit measurement): start-up overshoot 0.1 %, 50 to 100 % load step
--5.1 %, input ramped to 13.2 V in 1 ms +0.2 %, settles within
-0.00 % of target. Peak current limit is not modelled and must be in hardware.
+-5.3 %, input ramped to 13.2 V in 1 ms +0.2 %, settles within
+0.01 % of target. Peak current limit is not modelled and must be in hardware.
 
 **Hardware: blocked.** The first phase's high-side switch has its source on the series capacitor, which sits at half the input while the second phase conducts, so a standard bootstrap half-bridge driver (HIP2101) cannot be assumed to refresh its supply; the gate-drive scheme needs a datasheet-backed design (TI's integrated series-capacitor buck, TPS54A20, is not in the KiCad 9 libraries).

@@ -36,5 +36,10 @@ crossover 741 Hz, phase margin 47 deg, gain margin 16.0 dB. Closed-loop simulati
 **Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
 `hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
 
-**Still to do.** The stm32g474 hardware layer (PWM, ADC, fault input), and an engineer's pass over
+**Hardware layer** (`firmware/Makefile`, `firmware/hal/stm32g474/board.h`, shared code
+`library/common/firmware/hal/stm32g474/wf_g474.c`). NUCLEO-G474RE: HRTIM PWM at 400 kHz
+(1 phase), one ADC sample of the output per period at mid on-time,
+the loop every 2 periods on their average. Compile-checked (`make firmware`), never run.
+
+**Still to do.** A hardware over-current trip into the HRTIM fault input, and an engineer's pass over
 the auto-placed layout.

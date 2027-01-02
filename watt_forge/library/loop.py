@@ -110,7 +110,7 @@ def bulk_cap(cid: str) -> dict:
     if cid == "led-buck-24v":
         return {"c": 0.0, "esr": 0.0}           # current-regulated LED string: the LED's own slope damps it
     di = 0.5 * d["pout"] / d["vout"]
-    c = di / (2 * math.pi * f_ctrl(cid) / 40 * 0.05 * d["vout"])
+    c = di / (2 * math.pi * F_CTRL_BY_MCU[catalog.by_id(cid)["mcu"]] / 40 * 0.05 * d["vout"])   # nominal rate
     n = d.get("phases", 1)
     l_eff = d["l"] / n if s["topology"] in ("buck", "series_cap_buck") else d["l"] / n / (1 - d["d"]) ** 2
     return {"c": c, "esr": math.sqrt(l_eff / (c + d["c_out"]))}
@@ -287,8 +287,21 @@ def _solve(A, b):
 
 
 # ---------------------------------------------------------------- loop gain and tuning
+def tick_periods(cid: str) -> int:
+    """PWM periods per control tick on the STM32G474, whose HRTIM triggers one ADC sample per PWM period
+    and whose hardware layer runs the loop every tick_periods samples (their average): the tick must be
+    a whole number of PWM periods, at or below the MCU's nominal rate. 1 for the other MCUs (no
+    hardware layer yet: they tick at the nominal rate)."""
+    mcu = catalog.by_id(cid)["mcu"]
+    if mcu != "stm32g474" or cid not in wave1.SPECS:
+        return 1
+    return math.ceil(round(wave1.SPECS[cid]["fs"] / F_CTRL_BY_MCU[mcu], 9))
+
+
 def f_ctrl(cid: str) -> float:
-    return F_CTRL_BY_MCU[catalog.by_id(cid)["mcu"]]
+    mcu = catalog.by_id(cid)["mcu"]
+    n = tick_periods(cid)
+    return wave1.SPECS[cid]["fs"] / n if mcu == "stm32g474" and cid in wave1.SPECS else F_CTRL_BY_MCU[mcu]
 
 
 def counts_per_unit(pl: Plant) -> float:
@@ -517,7 +530,8 @@ def c_header(cid: str, cfg: LoopCfg, t: dict) -> str:
 #define WF_CONFIG_H
 #include "wf_loop.h"
 
-#define WF_F_CTRL_HZ   {int(f_ctrl(cid))}u
+#define WF_F_CTRL_HZ   {round(f_ctrl(cid))}u
+#define WF_TICK_PERIODS {tick_periods(cid)}u   /* PWM periods per control tick */
 #define WF_F_SW_HZ     {int(wave1.SPECS[cid]['fs'])}u
 /* ADC full scale {pl.fs_y:.4g} {pl.unit} = {ADC_MAX + 1} counts; target {pl.y_nom:.4g} {pl.unit}.
  * PID (double zero at {t['fz']:.0f} Hz) from tune(): worst-case crossover {t['f_cross']:.0f} Hz,

@@ -14,9 +14,9 @@
    "status": "simulated"
   },
   "firmware": {
-   "path": "firmware/wf_config.h",
-   "status": "in_progress",
-   "note": "loop constants + shared integer loop (library/common/firmware); no hardware layer yet"
+   "path": "firmware/Makefile",
+   "status": "compiled",
+   "note": "loop constants + shared integer loop + STM32G474 hardware layer (library/common/firmware/hal/stm32g474); compile-checked, never run"
   },
   "schematic": {
    "path": "hardware/gan-48v-12v-bus.kicad_sch",

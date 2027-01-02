@@ -5,6 +5,7 @@
 #include "wf_loop.h"
 
 #define WF_F_CTRL_HZ   200000u
+#define WF_TICK_PERIODS 2u   /* PWM periods per control tick */
 #define WF_F_SW_HZ     400000u
 /* ADC full scale 25 V = 4096 counts; target 20 V.
  * PID (double zero at 1818 Hz) from tune(): worst-case crossover 347 Hz,

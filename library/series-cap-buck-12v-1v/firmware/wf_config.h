@@ -4,14 +4,15 @@
 #define WF_CONFIG_H
 #include "wf_loop.h"
 
-#define WF_F_CTRL_HZ   200000u
+#define WF_F_CTRL_HZ   166667u
+#define WF_TICK_PERIODS 3u   /* PWM periods per control tick */
 #define WF_F_SW_HZ     500000u
 /* ADC full scale 1.25 V = 4096 counts; target 1 V.
- * PID (double zero at 9533 Hz) from tune(): worst-case crossover 6913 Hz,
- * phase margin 64 deg, gain margin 6.0 dB over the input range and 10-100 % load
+ * PID (double zero at 8340 Hz) from tune(): worst-case crossover 5938 Hz,
+ * phase margin 65 deg, gain margin 6.0 dB over the input range and 10-100 % load
  * (linearised averaged model). */
 static const wf_loop_cfg WF_LOOP_CFG = {
-    .k0 = 41084, .k1 = -60902, .k2 = 22570,
+    .k0 = 34648, .k1 = -50601, .k2 = 18475,
     .ref = 3277, .ref_step = 4,
     .duty_min = 655, .duty_max = 15729, .ovp = 3769,
 };

@@ -25,15 +25,20 @@ first-order designer (`watt_forge/topologies.py`):
 `tests/test_library.py` checks its output voltage against the designer's within 1 %.
 
 **Control** (`firmware/wf_config.h`, shared loop `library/common/firmware/wf_loop.c`). Integer PID
-at 200 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
+at 166.667 kHz on the output voltage, soft start over 5 ms, latch-off above 115 %
 of target. An RC damper on the output, 553 uF in series with 61.9 mOhm (a bulk capacitor whose ESR, or an added resistor, makes up that value), damps the LC resonance and carries the load step; the ceramic output capacitor above is sized for ripple only. Tuned on the averaged model across the input range and 10-100 % load: worst-case
-crossover 7239 Hz, phase margin 50 deg, gain margin 6.0 dB. Closed-loop simulation
+crossover 6354 Hz, phase margin 50 deg, gain margin 6.0 dB. Closed-loop simulation
 (averaged model, 12-bit measurement): start-up overshoot 0.0 %, 50 to 100 % load step
--4.1 %, input ramped to 60 V in 1 ms +0.5 %, settles within
+-4.2 %, input ramped to 60 V in 1 ms +0.6 %, settles within
 0.02 % of target. Peak current limit is not modelled and must be in hardware.
 
 **Hardware** (`hardware/`, see its README). KiCad 9 schematic and 4-layer board generated from
 `hardware/circuit.py`; electrical and design rule checks clean. Unbuilt.
 
-**Still to do.** The stm32g474 hardware layer (PWM, ADC, fault input), and an engineer's pass over
+**Hardware layer** (`firmware/Makefile`, `firmware/hal/stm32g474/board.h`, shared code
+`library/common/firmware/hal/stm32g474/wf_g474.c`). NUCLEO-G474RE: HRTIM PWM at 500 kHz
+(1 phase, complementary with dead time), one ADC sample of the output per period at mid on-time,
+the loop every 3 periods on their average. Compile-checked (`make firmware`), never run.
+
+**Still to do.** A hardware over-current trip into the HRTIM fault input, and an engineer's pass over
 the hand-placed, auto-routed layout.

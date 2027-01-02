@@ -40,6 +40,15 @@ firmware match it decision for decision, with parity tests.
 | stm32u0 | NUCLEO-U031R8 | ultra-low-power harvesting entries |
 | controller-ic | none | entries where a dedicated controller chip is the honest choice |
 
+**Hardware layers written so far.** STM32G474 only: `library/common/firmware/hal/stm32g474/wf_g474.c`
+(HRTIM PWM for one to four interleaved phases, complementary with dead time where the board has a
+half-bridge driver; one ADC sample of the output per PWM period; the shared loop every few periods on
+their average), used by `gan-48v-12v-bus`, `auto-led-sepic` and `vrm-4ph-12v-1v` through a generated
+`firmware/hal/stm32g474/board.h`. The control tick on this MCU is a whole number of PWM periods
+(`loop.tick_periods`), so the loop is tuned at the rate the hardware runs. Compile-checked in
+`make firmware`; never run. No hardware over-current trip yet. The RP2040 and C2000 entries have loop
+constants and the shared integer loop, but no hardware layer.
+
 ## Hazard tiers
 
 `SELV` (at most 60 V DC), `high_voltage` (above 60 V DC), `mains`. Higher tiers carry stronger
