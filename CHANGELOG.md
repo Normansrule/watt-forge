@@ -2,6 +2,14 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Bidirectional hybrid GaN flagship** (`library/hybrid-dickson-48v-12v-bidir/`): a 3:1 hybrid Dickson converter, 48 V to 12 V, 300 W in either direction, with seven EPC2302 transistors. It has loss models, a switching simulator, ngspice netlists, integer control in Python and C (soft charging, adaptive dead time, flying-capacitor balance, reversal of power flow), STM32G474 firmware, a schematic and a routed board. Simulated and compile-checked only; unbuilt.
+- **Comparison of magnetic, capacitive, hybrid and piezoelectric conversion**: the rules were written before any result, and published measurements with their conditions are kept apart from our own estimates. Includes a loss breakdown per topology and a piezoelectric stage model checked against a time-stepped simulation.
+- EPC2302 KiCad symbol and land pattern, drawn from the maker's datasheet (`library/common/hardware/lib/`).
+- Ten verified references for hybrid, switched-capacitor and piezoelectric converters.
+
 ## [0.2.1] - 2026-11-29
 
 Maintenance release. No change to any model, figure or page content.

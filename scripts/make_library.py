@@ -5,12 +5,15 @@
   ngspice netlist for every two-level entry.
 """
 import json
+import sys
 from pathlib import Path
 
 from watt_forge import pv
 from watt_forge.library import cascade, catalog, cp_direct, loop, sc_control, sc_models as sc, solar_12v as s12, wave1, wave2
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import hybrid_flagship_docs  # noqa: E402
 LIB = ROOT / "library"
 
 
@@ -19,6 +22,8 @@ def _r(x):
         return float(f"{x:.6g}")
     if isinstance(x, dict):
         return {k: _r(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_r(v) for v in x]
     return x
 
 
@@ -351,6 +356,8 @@ def main():
     sc_entries()
     for cid, why in wave2.DEFERRED.items():
         deferred(cid, why)
+    refs = {x["id"]: x for x in json.loads((ROOT / "data" / "references.json").read_text())["references"]}
+    hybrid_flagship_docs.generate(write, _r, LIB, refs)
     pointer("flagship-3lfc-48v", "watt_forge/flagship/",
             "the existing 400 W flagship; its schematic, SPICE, HDL and C controller live in hardware/flagship/")
 

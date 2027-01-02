@@ -426,6 +426,26 @@
    "model": "new"
   },
   {
+   "id": "hybrid-dickson-48v-12v-bidir",
+   "name": "Bidirectional 3:1 hybrid Dickson (GaN flagship)",
+   "topology": "hybrid_dickson",
+   "family": "hybrid_switched_capacitor",
+   "application": "48 V to 12 V bus converter that also runs backwards, where the inductor must be small",
+   "vin_v": [
+    40,
+    60
+   ],
+   "vout_v": 12,
+   "pout_w": 300,
+   "semiconductors": [
+    "GaN"
+   ],
+   "mcu": "stm32g474",
+   "hazard": "SELV",
+   "wave": 3,
+   "model": "new"
+  },
+  {
    "id": "hybrid-dickson-48v-1v",
    "name": "Hybrid Dickson 48 V to 1 V",
    "topology": "hybrid_dickson",

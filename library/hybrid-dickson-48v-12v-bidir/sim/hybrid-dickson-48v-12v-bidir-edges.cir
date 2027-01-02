@@ -1,0 +1,60 @@
+* 3:1 hybrid Dickson, 48 V to 12 V, 25 A into the 12 V side (REFERENCE ONLY)
+.model SWM SW(VT=0.5 VH=0 RON=2.443500e-03 ROFF=100000)
+VH vh 0 DC 48
+VL vlx 0 DC 9.5
+RPORT vl vlx 0.1
+VGA ga 0 PWL(0.000000e+00 0 2.222222e-07 0 2.224222e-07 1 1.902764e-06 1 1.902964e-06 0 2.444444e-06 0 2.444644e-06 1 4.124987e-06 1 4.125187e-06 0 6.666667e-06 0) r=0
+VGAN gan 0 PWL(0.000000e+00 1 2.102222e-07 1 2.104222e-07 0 1.914764e-06 0 1.914964e-06 1 2.432444e-06 1 2.432644e-06 0 4.136987e-06 0 4.137187e-06 1 6.666667e-06 1) r=0
+VGB gb 0 PWL(0.000000e+00 0 4.666667e-06 0 4.666867e-06 1 6.347209e-06 1 6.347409e-06 0 6.666667e-06 0) r=0
+VGBN gbn 0 PWL(0.000000e+00 1 4.654667e-06 1 4.654867e-06 0 6.359209e-06 0 6.359409e-06 1 6.666667e-06 1) r=0
+S1 c1t x ga 0 SWM
+RCS1 c1t S1c 20m
+CS1 S1c x 2.6241e-09 IC=16.000
+DS1 x S1k DR
+VS1k S1k c1t DC 1.4
+S2 c2t c1t gb 0 SWM
+RCS2 c2t S2c 20m
+CS2 S2c c1t 2.0151e-09 IC=16.000
+DS2 c1t S2k DR
+VS2k S2k c2t DC 1.4
+S3 vh c2t ga 0 SWM
+RCS3 vh S3c 20m
+CS3 S3c c2t 2.6241e-09 IC=16.000
+DS3 c2t S3k DR
+VS3k S3k vh DC 1.4
+S4 x c2b gbn 0 SWM
+RCS4 x S4c 20m
+CS4 S4c c2b 2.6241e-09 IC=0.000
+DS4 c2b S4k DR
+VS4k S4k x DC 1.4
+S5 c2b 0 gan 0 SWM
+RCS5 c2b S5c 20m
+CS5 S5c 0 2.6241e-09 IC=0.000
+DS5 0 S5k DR
+VS5k S5k c2b DC 1.4
+S6 x c1b gan 0 SWM
+RCS6 x S6c 20m
+CS6 S6c c1b 2.6241e-09 IC=0.000
+DS6 c1b S6k DR
+VS6k S6k x DC 1.4
+S7 c1b 0 gbn 0 SWM
+RCS7 c1b S7c 20m
+CS7 S7c 0 2.6241e-09 IC=0.000
+DS7 0 S7k DR
+VS7k S7k c1b DC 1.4
+.model DR D(IS=1e-9 N=1 RS=2m)
+.options method=gear reltol=2e-3 abstol=1e-6 vntol=1e-4
+C1 c1t c1m 2e-05 IC=16.0000
+RC1 c1m c1b 0.0005
+C2 c2t c2m 2e-05 IC=32.0000
+RC2 c2m c2b 0.0005
+L1 x vl 4.7e-07 IC=19.4233
+.tran 5.5556e-09 1.000000e-03 8.000000e-04 2.7778e-09 uic
+.meas tran ph AVG par('-v(vh)*i(VH)') FROM=8.000000e-04 TO=1.000000e-03
+.meas tran pl AVG par('v(vl)*i(VL)') FROM=8.000000e-04 TO=1.000000e-03
+.meas tran il AVG i(L1) FROM=8.000000e-04 TO=1.000000e-03
+.meas tran v2 AVG par('v(c2t)-v(c2m)') FROM=8.000000e-04 TO=1.000000e-03
+.meas tran v1 AVG par('v(c1t)-v(c1m)') FROM=8.000000e-04 TO=1.000000e-03
+.meas tran vx_rise FIND v(x) AT=9.935552556e-04
+.meas tran vx_fall FIND v(x) AT=9.952479977e-04
+.end

@@ -5,7 +5,7 @@ application and ships the same six artifacts, so a user can pick an entry, chang
 a consistent design package. REFERENCE ONLY: design and simulation aids, not build-and-energize
 guides (see SAFETY.md). Nothing here has been built and measured unless its manifest says so.
 
-`catalog.json` is the single source of truth (37 entries). `watt_forge/library/catalog.py` loads and
+`catalog.json` is the single source of truth (38 entries). `watt_forge/library/catalog.py` loads and
 validates it; `tests/test_library.py` enforces the rules.
 
 ## One folder per entry
@@ -50,6 +50,14 @@ warnings on every page and never ship a "first power-up" procedure.
 `solar-12v-mppt`: generic 36-cell ~100 W panel to a 12 V battery through a synchronous buck,
 integer perturb-and-observe on an STM32G474. Model and tests are in place; the perturb-and-observe
 step (`watt_forge/library/solar_12v.py::po_step`) is deliberately left for the author to write.
+
+## Bidirectional GaN flagship
+
+`hybrid-dickson-48v-12v-bidir`: 48 V to 12 V, 300 W, both directions, seven GaN switches, one small
+inductor, an STM32G474, and a comparison of magnetic, capacitive, hybrid and piezoelectric conversion
+against published measurements (`COMPARISON.md` for the rules, `RESULTS.md` for the outcome). The
+flying-capacitor balance step (`watt_forge/library/hd_control.py::balance_step`) is deliberately left
+for the author to write; until then the firmware never enables its outputs.
 
 ## Wave 2 (started)
 

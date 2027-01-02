@@ -1,0 +1,21 @@
+{
+ "_about": "PUBLISHED hardware measurements for the comparison in COMPARISON.md, with their conditions. None of them is this project's own hardware. ref: id in data/references.json. null means the source does not state it. mechanism: M magnetic, C capacitive, H hybrid, P piezoelectric. tier: see COMPARISON.md section 5.",
+ "checked": "2026-12-28",
+ "rows": [
+  {"ref": "epc9165", "mechanism": "M", "tier": "A", "vin": 48, "vout": 14.3, "pout_w": 2002, "f_khz": 500, "eta_peak": null, "eta_full": 96.1, "gate_drive": null, "density_w_in3": 108, "density_basis": "board box with heatsink, derived here from 108 x 70 x 40 mm", "regulated": true, "directions": "both, step-up only plotted", "stage": "maker's evaluation board"},
+  {"ref": "ge2023", "mechanism": "H", "tier": "A", "vin": 48, "vout": 12, "pout_w": 960, "f_khz": 100, "eta_peak": 99.0, "eta_full": 97.3, "gate_drive": null, "density_w_in3": 3115, "density_basis": null, "regulated": true, "directions": "step-down", "stage": "research"},
+  {"ref": "ye2020", "mechanism": "C", "tier": "B", "vin": 48, "vout": 12, "pout_w": null, "f_khz": null, "eta_peak": 99.0, "eta_full": null, "gate_drive": null, "density_w_in3": 2500, "density_basis": null, "regulated": false, "directions": "step-down", "stage": "research"},
+  {"ref": "abramson2020", "mechanism": "C", "tier": "B", "vin": 48, "vout": 8, "pout_w": 310, "f_khz": 68, "eta_peak": 98.5, "eta_full": 97.0, "gate_drive": true, "density_w_in3": 2230, "density_basis": "converter box", "regulated": false, "directions": "step-down", "stage": "research"},
+  {"ref": "ellis2021", "mechanism": "H", "tier": "B", "vin": 48, "vout": 3, "pout_w": 150, "f_khz": 750, "eta_peak": 93.8, "eta_full": 91.1, "gate_drive": false, "density_w_in3": 524, "density_basis": "converter box", "regulated": true, "directions": "step-down", "stage": "research"},
+  {"ref": "ellis2022", "mechanism": "H", "tier": "B", "vin": 48, "vout": 3, "pout_w": 135, "f_khz": null, "eta_peak": 89.8, "eta_full": 88.0, "gate_drive": false, "density_w_in3": 768, "density_basis": "converter box", "regulated": true, "directions": "step-down", "stage": "research"},
+  {"ref": "ko2026", "mechanism": "P", "tier": "B", "vin": 48, "vout": 4.8, "pout_w": 0.72, "f_khz": 122, "eta_peak": 96.2, "eta_full": null, "gate_drive": null, "density_w_in3": null, "density_basis": null, "regulated": null, "directions": "step-down", "stage": "research"},
+  {"ref": "boles2023", "mechanism": "P", "tier": "C", "vin": 275, "vout": 150, "pout_w": 12, "f_khz": 493, "eta_peak": null, "eta_full": 93.3, "gate_drive": false, "density_w_in3": 16551, "density_basis": "resonator only, NOT comparable with converter boxes", "regulated": null, "directions": "step-down", "stage": "research"},
+  {"ref": "braun2021", "mechanism": "P", "tier": "C", "vin": null, "vout": null, "pout_w": 30.9, "f_khz": null, "eta_peak": 95.2, "eta_full": null, "gate_drive": null, "density_w_in3": null, "density_basis": null, "regulated": null, "directions": "step-down", "stage": "research"},
+  {"ref": "stolt2023", "mechanism": "P", "tier": "C", "vin": 450, "vout": 220, "pout_w": 3200, "f_khz": null, "eta_peak": 97.7, "eta_full": null, "gate_drive": null, "density_w_in3": 93406, "density_basis": "component only, NOT comparable with converter boxes", "regulated": null, "directions": "step-down", "stage": "research"}
+ ],
+ "prices": {
+  "_about": "Distributor list prices seen on 2026-12-28 through stored page copies (status PARTIAL: check before use). Taxes and shipping excluded. No dated price was found for the resonators, inductors or capacitors.",
+  "EPC2302": {"usd_each_at_1": 8.58, "usd_each_at_100": 4.2798, "distributor": "DigiKey", "status": "PARTIAL"},
+  "EPC2066": {"usd_each_at_1": 7.98, "usd_each_at_100": 3.9499, "distributor": "DigiKey", "status": "PARTIAL"}
+ }
+}

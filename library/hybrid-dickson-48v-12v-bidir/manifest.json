@@ -1,0 +1,40 @@
+{
+ "id": "hybrid-dickson-48v-12v-bidir",
+ "topology": "hybrid_dickson",
+ "application": "48 V to 12 V bus converter that also runs backwards, where the inductor must be small",
+ "mcu": "stm32g474",
+ "model": "watt_forge/library/hybrid_dickson.py",
+ "artifacts": {
+  "model": {
+   "path": "watt_forge/library/hybrid_dickson.py",
+   "status": "simulated"
+  },
+  "comparison": {
+   "path": "RESULTS.md",
+   "status": "simulated",
+   "note": "ESTIMATE and SIMULATED figures beside published measurements by others"
+  },
+  "piezoelectric": {
+   "path": "watt_forge/library/piezo.py",
+   "status": "simulated"
+  },
+  "simulation": {
+   "path": "sim/hybrid-dickson-48v-12v-bidir-step-down.cir",
+   "status": "simulated"
+  },
+  "firmware": {
+   "path": "firmware/",
+   "status": "in_progress",
+   "note": "integer core matches Python bit for bit; STM32G474 layer compile-checked only"
+  },
+  "schematic": {
+   "path": "hardware/hybrid-dickson-48v-12v-bidir.kicad_sch",
+   "status": "drawn"
+  },
+  "layout": {
+   "path": "hardware/hybrid-dickson-48v-12v-bidir.kicad_pcb",
+   "status": "drawn"
+  }
+ },
+ "verification": "unbuilt: model and simulation only"
+}
